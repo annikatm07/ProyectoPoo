@@ -1,4 +1,4 @@
-package Lógica.Entindades;
+package logica.entidades;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -16,13 +16,13 @@ public abstract class Persona {
 		this.setDireccion(direccion);
 	}
 	
-	
+
+
 	public String getCi() {
 		return ci;
 	}
 	public void setCi(String ci) {
 		boolean esValido=false;
-		System.out.println(ci);
 		if(ci == null || ci.isEmpty()){
 			throw new IllegalArgumentException("ERROR : El carnet de identidad no puede ser nulo o vacío.");
 		}if(ci.length() != 11){

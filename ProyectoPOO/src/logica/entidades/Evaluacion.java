@@ -1,10 +1,11 @@
-package Lógica.Entindades;
+package logica.entidades;
 
-import Lógica.EstadoAsignatura;
+import logica.enumerados.*;
 
 public class Evaluacion {
 	private int nota1;//Son de 2 a 5?
 	private int nota2;
+	private Asignatura asignatura;
 	private EstadoAsignatura estadoAsignatura; //Los enum llevan get y set?
 	
 	
