@@ -23,6 +23,7 @@ public abstract class Persona {
 	}
 	public void setCi(String ci) {
 		boolean esValido=false;
+		System.out.println(ci);
 		if(ci == null || ci.isEmpty()){
 			throw new IllegalArgumentException("ERROR : El carnet de identidad no puede ser nulo o vacío.");
 		}if(ci.length() != 11){

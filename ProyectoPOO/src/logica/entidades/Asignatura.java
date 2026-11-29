@@ -5,13 +5,6 @@ public class Asignatura {
 	private int año;
 	private int semestre;
 	private int horasClase;
-	
-	public Asignatura(String nombre, int año, int semestre, int horasClase) {
-		this.setNombre(nombre);
-		this.setAño(año);
-		this.setSemestre(semestre);
-		this.setHorasClase(horasClase);
-	}
 	public String getNombre() {
 		return nombre;
 	}
