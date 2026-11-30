@@ -11,6 +11,15 @@ public class Profesor extends Persona{
 	private CategoriaDocente categoriaDocente;
 	private CargoConsejo cargoConsejo;
 	private CategoriaCientifica categoriaCientifica;
+	
+	public Profesor(String nombre, String ci, String direccion, String organismoCentro,float salario,CategoriaDocente categoriaDocente,CargoConsejo cargoConsejo,CategoriaCientifica categoriaCientifica ) {
+		super(nombre, ci, direccion);
+		this.setOrganismoCentro(organismoCentro);
+		this.setSalario(salario);
+		this.setCategoriaDocente (categoriaDocente);
+		this.setCargoConsejo (cargoConsejo);
+		this.setCategoriaCientifica (categoriaCientifica);
+	}
     
 	public CategoriaCientifica getCategoriaCientifica() {
 		return categoriaCientifica;
