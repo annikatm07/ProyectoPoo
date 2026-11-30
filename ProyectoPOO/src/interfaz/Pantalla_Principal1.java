@@ -1,0 +1,164 @@
+package interfaz;
+
+import java.awt.BorderLayout;
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+
+import java.awt.SystemColor;
+
+import javax.swing.border.MatteBorder;
+
+import java.awt.Color;
+
+import javax.swing.UIManager;
+import javax.swing.JLabel;
+
+import java.awt.Font;
+
+import javax.swing.JButton;
+import javax.swing.JList;
+import javax.swing.AbstractListModel;
+import javax.swing.JPopupMenu;
+
+import java.awt.Component;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
+import javax.swing.JMenuItem;
+
+import java.awt.List;
+
+import javax.swing.JMenuBar;
+import javax.swing.JMenu;
+import javax.swing.border.SoftBevelBorder;
+import javax.swing.border.BevelBorder;
+
+public class Pantalla_Principal1 extends JFrame {
+
+	private JPanel contentPane;
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					Pantalla_Principal1 frame = new Pantalla_Principal1();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 * Create the frame.
+	 */
+	public Pantalla_Principal1() {
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 827, 611);
+		
+		JMenuBar menuBar = new JMenuBar();
+		setJMenuBar(menuBar);
+		
+		JMenu mnReportes = new JMenu("Reportes");
+		mnReportes.setBorder(new BevelBorder(BevelBorder.LOWERED, SystemColor.windowBorder, null, null, null));
+		mnReportes.setFont(new Font("Ravie", Font.PLAIN, 18));
+		menuBar.add(mnReportes);
+		
+		JMenuItem mntmmostrarNmina = new JMenuItem("1-Mostrar n\u00F3mina");
+		mntmmostrarNmina.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnReportes.add(mntmmostrarNmina);
+		
+		JMenuItem mntmNewMenuItem = new JMenuItem("2-Mostrar notas finales...\r\n");
+		mntmNewMenuItem.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mntmNewMenuItem.setToolTipText("Mostrar las notas finales por asignatura de un grupo de estudiantes");
+		mnReportes.add(mntmNewMenuItem);
+		
+		JMenuItem mntmNewMenuItem_1 = new JMenuItem("3-Mostrar estudiantes...");
+		mntmNewMenuItem_1.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mntmNewMenuItem_1.setToolTipText("Mostrar estudiantes agrupados por cantidad de asignaturas de arrastre");
+		mnReportes.add(mntmNewMenuItem_1);
+		
+		JMenuItem mntmNewMenuItem_2 = new JMenuItem("3-Mostrar estudiantes...");
+		mntmNewMenuItem_2.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mntmNewMenuItem_2.setToolTipText("Mostrar estudiantes agrupados por cantidad de asignaturas de arrastre");
+		mnReportes.add(mntmNewMenuItem_2);
+		
+		JMenu mnAgregar = new JMenu("Agregar");
+		mnAgregar.setBorder(new BevelBorder(BevelBorder.LOWERED, SystemColor.windowBorder, null, null, null));
+		mnAgregar.setFont(new Font("Ravie", Font.PLAIN, 18));
+		menuBar.add(mnAgregar);
+
+		JMenuItem mntmEstudiante = new JMenuItem("Estudiante");
+		mnAgregar.add(mntmEstudiante);
+		
+		JMenuItem mntmProfesor = new JMenuItem("Profesor");
+		mntmProfesor.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+			Agregar_Profesor ventana = new Agregar_Profesor();
+			ventana.setVisible(true);
+			}
+		});
+		mnAgregar.add(mntmProfesor);
+		
+		JMenuItem mntmNodocente = new JMenuItem("NoDocente");
+		mnAgregar.add(mntmNodocente);
+		
+		JMenuItem mntmGrupo = new JMenuItem("Grupo");
+		mnAgregar.add(mntmGrupo);
+		
+		
+		JMenuItem mntmPlandocente = new JMenuItem("PlanDocente");
+		mnAgregar.add(mntmPlandocente);
+		
+		JMenuItem mntmPlanestudio = new JMenuItem("PlanEstudio");
+		mnAgregar.add(mntmPlanestudio);
+		
+		JMenuItem mntmAsignatura = new JMenuItem("Asignatura");
+		mnAgregar.add(mntmAsignatura);
+		
+		JMenuItem mntmEvaluacin = new JMenuItem("Evaluaci\u00F3n\r\n");
+		mnAgregar.add(mntmEvaluacin);
+		contentPane = new JPanel();
+		contentPane.setBackground(new Color(230, 230, 250));
+		contentPane.setBorder(new MatteBorder(2, 2, 2, 2, (Color) SystemColor.controlShadow));
+		setContentPane(contentPane);
+		contentPane.setLayout(null);
+		
+		
+		JLabel lblNewLabel = new JLabel("Cujae");
+		lblNewLabel.setFont(new Font("Chiller", Font.ITALIC, 49));
+		lblNewLabel.setBounds(689, 464, 101, 60);
+		contentPane.add(lblNewLabel);
+		
+		JLabel lblNewLabel_1 = new JLabel("Control App");
+		lblNewLabel_1.setFont(new Font("Ravie", Font.ITALIC, 34));
+		lblNewLabel_1.setBounds(266, 196, 291, 76);
+		contentPane.add(lblNewLabel_1);
+	}
+	private static void addPopup(Component component, final JPopupMenu popup) {
+		component.addMouseListener(new MouseAdapter() {
+			public void mousePressed(MouseEvent e) {
+				if (e.isPopupTrigger()) {
+					showMenu(e);
+				}
+			}
+			public void mouseReleased(MouseEvent e) {
+				if (e.isPopupTrigger()) {
+					showMenu(e);
+				}
+			}
+			private void showMenu(MouseEvent e) {
+				popup.show(e.getComponent(), e.getX(), e.getY());
+			}
+		});
+	}
+}
