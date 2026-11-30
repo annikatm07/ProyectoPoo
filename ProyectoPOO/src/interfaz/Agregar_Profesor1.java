@@ -17,6 +17,7 @@ import javax.swing.DefaultComboBoxModel;
 
 import java.awt.Font;
 import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class Agregar_Profesor1 extends JDialog {
 
@@ -139,13 +140,25 @@ public class Agregar_Profesor1 extends JDialog {
 		contentPanel.add(comboBox_2);
 		
 		JButton button = new JButton("Aceptar");
+		button.setFont(new Font("Sylfaen", Font.PLAIN, 16));
 		button.setBounds(697, 472, 115, 29);
 		contentPanel.add(button);
 		
 		JButton button_1 = new JButton("Cancelar");
+		button_1.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				
+			}
+		});
+		button_1.setFont(new Font("Sylfaen", Font.PLAIN, 16));
 		button_1.setBounds(551, 472, 115, 29);
 		
 		contentPanel.add(button_1);
+		
+		JLabel lblAgregarProfesor = new JLabel("Agregar Profesor");
+		lblAgregarProfesor.setFont(new Font("Ravie", Font.PLAIN, 16));
+		lblAgregarProfesor.setBounds(304, 16, 202, 20);
+		contentPanel.add(lblAgregarProfesor);
 		
 	}		
 }
