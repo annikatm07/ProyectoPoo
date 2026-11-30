@@ -22,7 +22,7 @@ public class UtilesDeValidaciones {
 		}for(int i = 0;i<ci.length();i++){
 			char c = ci.charAt(i);
 			if(c < '0' || c > '9'){
-				throw new IllegalArgumentException("ERROR : Caracter inv·lido en posiciÛn" + i + ":" + c + ".Solo se permiten dÌgitos del 0-9.");
+				throw new IllegalArgumentException("ERROR : Caracter inv√°lido en posici√≥n" + i + ":" + c + ".Solo se permiten d√≠gitos del 0-9.");
 			}
 		}try{
 			DateTimeFormatter formatter = DateTimeFormatter.ofPattern(ci).withResolverStyle(ResolverStyle.STRICT);
@@ -33,6 +33,8 @@ public class UtilesDeValidaciones {
 		
 		return ci;
 	}
+	
+	
 
 }
 

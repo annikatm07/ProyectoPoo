@@ -1,16 +1,11 @@
 package logica.entidades;
 
-import java.util.ArrayList;
-
-import logica.entidades.*;
-import logica.enumerados.CantidadArrastres;
+import logica.entidades.*;;
 
 public class Estudiante extends Persona {
 	private String centroLaboral;
 	private int año;
 	private String organismoCentro;
-	private ArrayList<Evaluacion>evaluaciones;
-	private CantidadArrastres cantArrastres;
 	
 	public Estudiante(String nombre, String ci, String direccion, String centroLaboral, int año, String organismoCentro){
 		super(nombre, ci, direccion);

@@ -1,10 +1,6 @@
 package logica.entidades;
 import java.util.ArrayList;
 
-import logica.enumerados.CargoConsejo;
-import logica.enumerados.CategoriaCientifica;
-import logica.enumerados.CategoriaDocente;
-
 public class FTC {
 	private ArrayList<Grupo> grupos;
 	private ArrayList<Estudiante>estudiantes;
@@ -79,3 +75,4 @@ public class FTC {
 	
 
 
+}
