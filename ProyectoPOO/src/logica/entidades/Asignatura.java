@@ -8,6 +8,14 @@ public class Asignatura {
 	public String getNombre() {
 		return nombre;
 	}
+	
+	public Asignatura(String nombre, int año, int semestre, int horasClase) {
+		this.setNombre(nombre);
+		this.setAño(año);
+		this.setSemestre(semestre);
+		this.setHorasClase(horasClase);
+	}
+	
 	public void setNombre(String nombre) {
 		this.nombre = nombre;
 	}

@@ -6,7 +6,7 @@ import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 
 public abstract class Persona {
-	protected String nombre;//nombre completo?Preguntar
+	protected String nombre;
 	protected String ci;
 	protected String direccion;
 	
