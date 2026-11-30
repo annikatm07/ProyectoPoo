@@ -15,6 +15,9 @@ import javax.swing.JMenuItem;
 import javax.swing.JTabbedPane;
 import javax.swing.JScrollPane;
 import javax.swing.ScrollPaneConstants;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+
 
 public class Pantalla_Principal extends JFrame {
 
@@ -23,22 +26,7 @@ public class Pantalla_Principal extends JFrame {
 	/**
 	 * Launch the application.
 	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					Pantalla_Principal frame = new Pantalla_Principal();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
-
-	/**
-	 * Create the frame.
-	 */
+	
 	public Pantalla_Principal() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 841, 645);
@@ -72,6 +60,12 @@ public class Pantalla_Principal extends JFrame {
 		mnAgregar.add(mntmEstudiante);
 		
 		JMenuItem mntmProfesor = new JMenuItem("Profesor");
+		mntmProfesor.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+			Agregar_Profesor ventana = new Agregar_Profesor();
+			ventana.setVisible(true);
+			}
+		});
 		mnAgregar.add(mntmProfesor);
 		
 		JMenuItem mntmNodocente = new JMenuItem("NoDocente");

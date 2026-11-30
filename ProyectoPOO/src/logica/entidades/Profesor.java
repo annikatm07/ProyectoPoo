@@ -6,14 +6,16 @@ import logica.enumerados.CategoriaDocente;
 
 public class Profesor extends Persona{
 	
+	private String centroLaboral;
 	private String organismoCentro;
 	private float salario;
 	private CategoriaDocente categoriaDocente;
 	private CargoConsejo cargoConsejo;
 	private CategoriaCientifica categoriaCientifica;
 	
-	public Profesor(String nombre, String ci, String direccion, String organismoCentro,float salario,CategoriaDocente categoriaDocente,CargoConsejo cargoConsejo,CategoriaCientifica categoriaCientifica ) {
+	public Profesor(String nombre, String ci, String direccion, String centroLaboral, String organismoCentro,float salario,CategoriaDocente categoriaDocente,CargoConsejo cargoConsejo,CategoriaCientifica categoriaCientifica ) {
 		super(nombre, ci, direccion);
+		this.setCentroLaboral(centroLaboral);
 		this.setOrganismoCentro(organismoCentro);
 		this.setSalario(salario);
 		this.setCategoriaDocente (categoriaDocente);
@@ -50,6 +52,14 @@ public class Profesor extends Persona{
 	}
 	public void setCargoConsejo(CargoConsejo cargoConsejo) {
 		this.cargoConsejo = cargoConsejo;
+	}
+
+	public String getCentroLaboral() {
+		return centroLaboral;
+	}
+
+	public void setCentroLaboral(String centroLaboral) {
+		this.centroLaboral = centroLaboral;
 	}
 	
 }

@@ -8,13 +8,27 @@ public class FTC {
 	private ArrayList<NoDocente>noDocentes;
 	private ArrayList<PlanDocente>planesDocentes;
 	private PlanEstudio planEstudio;
-	public FTC(){
+	static private FTC instancia = null;
+	
+	private FTC(){
 		planesDocentes= new ArrayList<PlanDocente>();
 		noDocentes= new ArrayList<NoDocente>();
 		profesores= new ArrayList<Profesor>();
 		estudiantes= new ArrayList<Estudiante>();
 		grupos= new ArrayList<Grupo>();
+		this.setPlanEstudio(new PlanEstudio());
+	
 	}
+	
+	public static FTC getInstancia() throws Exception{
+		if(instancia == null){
+			instancia = new FTC();
+			System.out.println("Se creo una instancia.");
+		}else{
+				throw new Exception("Existe una instancia.");
+			}
+			return instancia;
+		}
 	
 	
 	public ArrayList<Grupo> getGrupos() {
@@ -71,8 +85,63 @@ public class FTC {
 		this.planEstudio = planEstudio;
 	}
 	
+
+	//Reportes
+
+
+
+	public ArrayList<PlanDocente> PlanDocentePorProfesor (Profesor profesor) {
+	ArrayList<PlanDocente>pD= new ArrayList<PlanDocente>();
+	for(int i=0; i<getPlanesDocentes().size(); i++){
+		if(getPlanesDocentes().get(i).getProfesor() == profesor){
+			pD.add(getPlanesDocentes().get(i));	
+		}
+	}
+
+	return pD;
+	}
 	
+
+	//Reporte1
+	public float calcularSalario(Profesor p){
+		float salariof = 0;
+		switch(p.getCategoriaCientifica()){
+		case MASTER:
+			 salariof=this.salarioXcategoriaDocente(p) + 380;
+			break;
+		case DOCTOR:
+			salariof=this.salarioXcategoriaDocente(p) + 550;
+			break;
+		case NINGUNA:
+			salariof=this.salarioXcategoriaDocente(p);
+			break;
+		}
+		
+		return salariof;
+	}
+	//FuncionAux Reporte1
+	public float salarioXcategoriaDocente(Profesor p){
+		float salario = 0;
+		switch(p.getCategoriaDocente()){
+		case INSTRUCTOR:
+			salario = p.getSalario();
+			break;
+		case ASISTENTE:
+			salario = p.getSalario() + 200;
+			break;
+		case PROFESOR_AUXILIAR:
+			salario = p.getSalario() + 300;
+			break;
+		case  PROFESOR_TITULAR:
+			salario = p.getSalario() + 540;
+			break;
+		}
+		return salario;
+	}
+	
+	
+	}
+
 	
 
 
-}
