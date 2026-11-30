@@ -74,9 +74,8 @@ public class FTC {
 	public void setPlanEstudio(PlanEstudio planEstudio) {
 		this.planEstudio = planEstudio;
 	}
-	}
 	
-			
+	
 	
 
 

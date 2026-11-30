@@ -3,6 +3,11 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter; 
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
+import java.util.ArrayList;
+
+import logica.entidades.FTC;
+import logica.entidades.PlanDocente;
+import logica.entidades.Profesor;
 
 public class UtilesDeValidaciones {
 	public String validarCI(String ci){
@@ -29,6 +34,22 @@ public class UtilesDeValidaciones {
 		return ci;
 	}
 
+}
+
+//Reportes
+
+
+
+public ArrayList<PlanDocente> PlanDocentePorProfesor (Profesor profesor, FTC ftc) {
+ArrayList<PlanDocente>pD= new ArrayList<PlanDocente>();
+for(int i=0; i<ftc.getPlanesDocentes().size(); i++){
+	if(ftc.getPlanesDocentes().get(i).getProfesor()==profesor){
+		pD.add(ftc.getPlanesDocentes().get(i));	
+	}
+}
+
+return pD;
+}
 }
 
 
