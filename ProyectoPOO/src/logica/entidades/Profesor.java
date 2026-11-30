@@ -5,11 +5,7 @@ import logica.enumerados.CategoriaCientifica;
 import logica.enumerados.CategoriaDocente;
 
 public class Profesor extends Persona{
-	//BORRAR ESTE CONSTRUCTOR
-
-	public Profesor(String nombre, String ci, String direccion) {
-		super(nombre, ci, direccion);
-	}
+	
 	private String organismoCentro;
 	private float salario;
 	private CategoriaDocente categoriaDocente;
