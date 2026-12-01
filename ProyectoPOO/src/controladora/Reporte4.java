@@ -3,7 +3,7 @@ import java.util.ArrayList;
 import logica.entidades.FTC;
 import logica.entidades.*;
 
-public class Reporte2 {
+public class Reporte4 {
 	public Profesor buscarProfesor(String nombre){  //Interfaz manda un nombre y se revisa ese profesor
 		Profesor profesor = null;
 		for (int i=0; i< FTC.getInstancia().getProfesores().size();i++){
