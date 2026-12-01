@@ -1,0 +1,34 @@
+[33mcommit cc729ac5b4f099ecc8f289d6c71e05509320f0bc[m[33m ([m[1;31morigin/cambios[m[33m)[m
+Merge: d4b8aa4 3efe396
+Author: annikatm07 <annikatm07@gmail.com>
+Date:   Sun Nov 29 16:41:39 2026 -0500
+
+    Merge pull request #1 from annikatm07/fix-class
+    
+    Fix class
+
+ ProyectoPOO/.settings/org.eclipse.jdt.core.prefs   | 11 [32m+++[m
+ .../src/L\303\263gica/Entindades/FTC.java"         |  6 [31m--[m
+ .../src/L\303\263gica/Entindades/PlanDocente.java" | 14 [31m----[m
+ .../src/L\303\263gica/Entindades/main.java"        | 14 [31m----[m
+ .../src/L\303\263gica/EstadoAsignatura.java"       |  5 [31m--[m
+ ProyectoPOO/src/logica/PlanDocProfesor.java        | 18 [32m+++++[m
+ .../src/logica/UtilesDeValidaciones.java           |  4 [32m+[m[31m-[m
+ ProyectoPOO/src/logica/entidades/Asignatura.java   | 39 [32m++++++++++[m
+ .../src/logica/entidades/Estudiante.java           |  9 [32m++[m[31m-[m
+ .../src/logica/entidades/Evaluacion.java           |  5 [32m+[m[31m-[m
+ ProyectoPOO/src/logica/entidades/FTC.java          | 82 [32m++++++++++++++++++++++[m
+ .../src/logica/entidades/Grupo.java                | 12 [32m+++[m[31m-[m
+ ProyectoPOO/src/logica/entidades/NoDocente.java    | 27 [32m+++++++[m
+ .../src/logica/entidades/Persona.java              |  6 [32m+[m[31m-[m
+ ProyectoPOO/src/logica/entidades/PlanDocente.java  | 50 [32m+++++++++++++[m
+ ProyectoPOO/src/logica/entidades/PlanEstudio.java  | 18 [32m+++++[m
+ ProyectoPOO/src/logica/entidades/Profesor.java     | 61 [32m++++++++++++++++[m
+ ProyectoPOO/src/logica/enumerados/AreaLaboral.java |  8 [32m+++[m
+ .../src/logica/enumerados/CantidadArrastres.java   |  9 [32m+++[m
+ .../src/logica/enumerados/CargoConsejo.java        | 10 [32m+++[m
+ .../src/logica/enumerados/CategoriaCientifica.java |  7 [32m++[m
+ .../src/logica/enumerados/CategoriaDocente.java    |  8 [32m+++[m
+ .../src/logica/enumerados/EstadoAsignatura.java    |  7 [32m++[m
+ ProyectoPOO/src/main.java                          | 39 [32m++++++++[m[31m--[m
+ 24 files changed, 418 insertions(+), 51 deletions(-)
