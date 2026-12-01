@@ -27,22 +27,22 @@ import java.util.ArrayList;
 
 import javax.swing.JScrollPane;
 
-import logica.entidades.FTC;
 import logica.entidades.PlanDocente;
-import controladora.Reporte2;
+import controladora.Reporte4;
 
-public class Reporte2int extends JDialog {
+public class Reporte4int extends JDialog {
+	
 
 	private final JPanel contentPanel = new JPanel();
 	private JTextField textField;
 	private JScrollPane scrollPane;
 	private JTable tablaPlanes;
-	private Reporte2 reporte2;
+	private Reporte4 reporte2;
 
 		
 	
-	public Reporte2int( Reporte2 reporte2) {
-		  this.reporte2 = reporte2;
+	public Reporte4int(Reporte4 objetoReporte) {
+	    this.reporte2 = objetoReporte;
 		setBounds(100, 100, 825, 617);
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBackground(new Color(230, 230, 250));
@@ -71,17 +71,17 @@ public class Reporte2int extends JDialog {
 				String nombre = textField.getText().trim();
 
 				if (nombre.isEmpty()) {
-				    JOptionPane.showMessageDialog(null,
-				            "Debe introducir el nombre del profesor");
+					JOptionPane.showMessageDialog(Reporte4int.this,
+					        "Debe introducir el nombre del profesor");
 				} else {
 				    ArrayList<PlanDocente> planes =
-				            reporte2.reportePorProfesor(nombre, FTC.getInstancia());
+				            reporte2.reportePorProfesor(nombre);
 
 				    if (planes == null) {
-				        JOptionPane.showMessageDialog(null,
+				        JOptionPane.showMessageDialog(Reporte4int.this,
 				                "El profesor no existe");
 				    } else if (planes.isEmpty()) {
-				        JOptionPane.showMessageDialog(null,
+				        JOptionPane.showMessageDialog(Reporte4int.this,
 				                "El profesor no tiene planes docentes");
 				    } else {
 				        DefaultTableModel modelo =
@@ -109,6 +109,11 @@ public class Reporte2int extends JDialog {
 		JButton btnAtrs = new JButton("Atr\u00E1s");
 		btnAtrs.setFont(new Font("Sylfaen", Font.PLAIN, 16));
 		btnAtrs.setBounds(660, 516, 115, 29);
+		btnAtrs.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent arg0) {
+		        dispose();
+		    }
+		});
 		contentPanel.add(btnAtrs);
 		
 		tablaPlanes = new JTable();
