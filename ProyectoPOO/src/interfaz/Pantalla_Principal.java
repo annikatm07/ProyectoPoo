@@ -64,7 +64,7 @@ public class Pantalla_Principal extends JFrame {
 	 */
 	public Pantalla_Principal() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 827, 611);
+		setBounds(100, 100, 817, 611);
 		
 		JMenuBar menuBar = new JMenuBar();
 		menuBar.setBackground(SystemColor.activeCaptionBorder);
