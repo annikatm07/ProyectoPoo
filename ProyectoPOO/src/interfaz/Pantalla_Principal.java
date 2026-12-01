@@ -43,9 +43,7 @@ public class Pantalla_Principal extends JFrame {
 
 	private JPanel contentPane;
 
-	/**
-	 * Launch the application.
-	 */
+	
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
@@ -59,12 +57,12 @@ public class Pantalla_Principal extends JFrame {
 		});
 	}
 
-	/**
-	 * Create the frame.
-	 */
+	
 	public Pantalla_Principal() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 817, 611);
+
+		setBounds(100, 100, 826, 610);
+
 		
 		JMenuBar menuBar = new JMenuBar();
 		menuBar.setBackground(SystemColor.activeCaptionBorder);
@@ -80,13 +78,7 @@ public class Pantalla_Principal extends JFrame {
 		mnReportes.add(mntmmostrarNmina);
 		
 		JMenuItem mntmNewMenuItem = new JMenuItem("2-Mostrar notas finales...\r\n");
-		mntmNewMenuItem.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
-				Reporte2 ventana = new Reporte2();   /////Aqui va ventana.setLocationRelativeTo(null);???
-				ventana.setVisible(true);
-				
-			}
-		});
+		
 		mntmNewMenuItem.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mntmNewMenuItem.setToolTipText("Mostrar las notas finales por asignatura de un grupo de estudiantes");
 		mnReportes.add(mntmNewMenuItem);

@@ -5,7 +5,7 @@ import logica.enumerados.*;
 public class main {
 
 
-	public static void main(String[] args) throws Exception {
+	public static void main(String[] args){
 
 		Profesor profesor1 = new Profesor("Juan Perez", "99021200111", "Santa Catalina y Milagros", "Cujae", "MES",15000,CategoriaDocente.ASISTENTE,CargoConsejo.JEFE_DE_LABORATORIOS,CategoriaCientifica.NINGUNA);
 		Profesor profesor2 = new Profesor("Maria Luisa", "99021201110", "Santa Catalina y Milagros", "Cujae", "MES",15000,CategoriaDocente.ASISTENTE,CargoConsejo.JEFE_DE_LABORATORIOS,CategoriaCientifica.NINGUNA);
