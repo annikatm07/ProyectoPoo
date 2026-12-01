@@ -37,6 +37,7 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenu;
 import javax.swing.border.SoftBevelBorder;
 import javax.swing.border.BevelBorder;
+import logica.entidades.*;
 
 public class Pantalla_Principal extends JFrame {
 
@@ -79,6 +80,13 @@ public class Pantalla_Principal extends JFrame {
 		mnReportes.add(mntmmostrarNmina);
 		
 		JMenuItem mntmNewMenuItem = new JMenuItem("2-Mostrar notas finales...\r\n");
+		mntmNewMenuItem.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				Reporte2 ventana = new Reporte2();   /////Aqui va ventana.setLocationRelativeTo(null);???
+				ventana.setVisible(true);
+				
+			}
+		});
 		mntmNewMenuItem.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mntmNewMenuItem.setToolTipText("Mostrar las notas finales por asignatura de un grupo de estudiantes");
 		mnReportes.add(mntmNewMenuItem);

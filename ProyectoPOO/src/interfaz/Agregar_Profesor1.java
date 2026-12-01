@@ -146,9 +146,11 @@ public class Agregar_Profesor1 extends JDialog {
 		
 		JButton button_1 = new JButton("Cancelar");
 		button_1.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
-				
-			}
+			public void actionPerformed(ActionEvent e) {
+			
+					dispose();
+				}
+			
 		});
 		button_1.setFont(new Font("Sylfaen", Font.PLAIN, 16));
 		button_1.setBounds(551, 472, 115, 29);

@@ -86,7 +86,7 @@ public class FTC {
 	}
 	
 
-	//Reportes
+	//Reporte2
 
 
 
