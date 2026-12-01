@@ -1,0 +1,125 @@
+package interfaz;
+
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.MatteBorder;
+import javax.swing.table.DefaultTableModel;
+
+import java.awt.Color;
+import java.awt.SystemColor;
+
+import javax.swing.JLabel;
+
+import java.awt.Font;
+
+import javax.swing.JTextField;
+import javax.swing.JTable;
+
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import java.util.ArrayList;
+
+import javax.swing.JScrollPane;
+
+import logica.entidades.FTC;
+import logica.entidades.PlanDocente;
+import controladora.Reporte2;
+
+public class Reporte2int extends JDialog {
+
+	private final JPanel contentPanel = new JPanel();
+	private JTextField textField;
+	private JScrollPane scrollPane;
+	private JTable tablaPlanes;
+	private Reporte2 reporte2;
+
+		
+	
+	public Reporte2int( Reporte2 reporte2) {
+		  this.reporte2 = reporte2;
+		setBounds(100, 100, 825, 617);
+		getContentPane().setLayout(new BorderLayout());
+		contentPanel.setBackground(new Color(230, 230, 250));
+		contentPanel.setBorder(new MatteBorder(2, 2, 2, 2, (Color) SystemColor.controlShadow));
+		getContentPane().add(contentPanel, BorderLayout.CENTER);
+		contentPanel.setLayout(null);
+		
+		JLabel lblBsquedaDePlanes = new JLabel("B\u00FAsqueda de Planes Docentes");
+		lblBsquedaDePlanes.setFont(new Font("Ravie", Font.PLAIN, 16));
+		lblBsquedaDePlanes.setBounds(257, 30, 335, 20);
+		contentPanel.add(lblBsquedaDePlanes);
+		
+		JLabel lblNewLabel = new JLabel("Introduzca el nombre del profesor cuyos Planes Docentes desea conocer :)");
+		lblNewLabel.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		lblNewLabel.setBounds(40, 98, 568, 20);
+		contentPanel.add(lblNewLabel);
+		
+		textField = new JTextField();
+		textField.setBounds(40, 134, 313, 26);
+		contentPanel.add(textField);
+		textField.setColumns(10);
+		
+		JButton btnBuscar = new JButton("Buscar");
+		btnBuscar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				String nombre = textField.getText().trim();
+
+				if (nombre.isEmpty()) {
+				    JOptionPane.showMessageDialog(null,
+				            "Debe introducir el nombre del profesor");
+				} else {
+				    ArrayList<PlanDocente> planes =
+				            reporte2.reportePorProfesor(nombre, FTC.getInstancia());
+
+				    if (planes == null) {
+				        JOptionPane.showMessageDialog(null,
+				                "El profesor no existe");
+				    } else if (planes.isEmpty()) {
+				        JOptionPane.showMessageDialog(null,
+				                "El profesor no tiene planes docentes");
+				    } else {
+				        DefaultTableModel modelo =
+				                (DefaultTableModel) tablaPlanes.getModel();
+
+				        modelo.setRowCount(0);
+
+				        for (int i = 0; i < planes.size(); i++) {
+				            PlanDocente p = planes.get(i);
+
+				            modelo.addRow(new Object[] {
+				                p.getSemestre(),
+				                p.getAsignatura().getNombre(),
+				                p.getGrupo().getNombre()
+				            });
+				        }
+				    }
+				}
+			}
+		});
+		btnBuscar.setFont(new Font("Sylfaen", Font.PLAIN, 17));
+		btnBuscar.setBounds(554, 135, 115, 29);
+		contentPanel.add(btnBuscar);
+		
+		JButton btnAtrs = new JButton("Atr\u00E1s");
+		btnAtrs.setFont(new Font("Sylfaen", Font.PLAIN, 16));
+		btnAtrs.setBounds(660, 516, 115, 29);
+		contentPanel.add(btnAtrs);
+		
+		tablaPlanes = new JTable();
+
+		tablaPlanes.setModel(new DefaultTableModel(
+		    new Object[][] {},
+		    new String[] {"Semestre", "Asignatura", "Grupo"}
+		));
+
+		scrollPane = new JScrollPane(tablaPlanes);
+		scrollPane.setBounds(40, 200, 735, 280);
+		contentPanel.add(scrollPane);
+	}
+}

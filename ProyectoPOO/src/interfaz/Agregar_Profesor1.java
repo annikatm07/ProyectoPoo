@@ -28,24 +28,8 @@ public class Agregar_Profesor1 extends JDialog {
 	private JTextField textField_3;
 	private JTextField textField_4;
 
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		try {
-			Agregar_Profesor1 dialog = new Agregar_Profesor1();
-			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-			dialog.setVisible(true);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
-
-	/**
-	 * Create the dialog.
-	 */
 	public Agregar_Profesor1() {
-		setBounds(100, 100, 852, 580);
+		setBounds(100, 100, 826, 616);
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBackground(new Color(230, 230, 250));
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -140,8 +124,12 @@ public class Agregar_Profesor1 extends JDialog {
 		contentPanel.add(comboBox_2);
 		
 		JButton button = new JButton("Aceptar");
+		button.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+			}
+		});
 		button.setFont(new Font("Sylfaen", Font.PLAIN, 16));
-		button.setBounds(697, 472, 115, 29);
+		button.setBounds(675, 474, 115, 29);
 		contentPanel.add(button);
 		
 		JButton button_1 = new JButton("Cancelar");
@@ -153,7 +141,7 @@ public class Agregar_Profesor1 extends JDialog {
 			
 		});
 		button_1.setFont(new Font("Sylfaen", Font.PLAIN, 16));
-		button_1.setBounds(551, 472, 115, 29);
+		button_1.setBounds(529, 474, 115, 29);
 		
 		contentPanel.add(button_1);
 		

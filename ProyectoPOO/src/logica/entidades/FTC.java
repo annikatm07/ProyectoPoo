@@ -20,15 +20,14 @@ public class FTC {
 	
 	}
 	
-	public static FTC getInstancia() throws Exception{
-		if(instancia == null){
-			instancia = new FTC();
-			System.out.println("Se creo una instancia.");
-		}else{
-				throw new Exception("Existe una instancia.");
-			}
-			return instancia;
-		}
+	public static FTC getInstancia() {
+	    if (instancia == null) {
+	        instancia = new FTC();
+	        System.out.println("Se creo una instancia.");
+	    }
+
+	    return instancia;
+	}
 	
 	
 	public ArrayList<Grupo> getGrupos() {
