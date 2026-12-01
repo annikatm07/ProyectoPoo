@@ -3,7 +3,7 @@ import java.util.ArrayList;
 import logica.entidades.*;
 import logica.enumerados.*;
 public class main {
-//UN SOLO MAIN BORRAR LOS DE LOS JFRAME, SOLO LA OPANTALLA PRINCIPAL ES UN JFRAME,INICIALIZARLOS jframe
+
 
 	public static void main(String[] args) throws Exception {
 
