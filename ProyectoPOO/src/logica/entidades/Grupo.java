@@ -6,6 +6,7 @@ public class Grupo {
 	private String nombre;
 	private int año;
 	private boolean grupoDeArrastre;
+	private ArrayList<Estudiante> estudiantes;
 	public String getNombre() {
 		return nombre;
 	}
@@ -15,7 +16,9 @@ public class Grupo {
 		this.setNombre(nombre);
 		this.setAño(año);
 		this.setGrupoDeArrastre(isGrupoDeArrastre());
-		ArrayList<Estudiante>estudiantesGrupo= new ArrayList<Estudiante>();
+		this.setGrupoDeArrastre(grupoArrastre);
+		this.estudiantes = estudiantes;
+		
 	}
 	
 	public void setNombre(String nombre) {

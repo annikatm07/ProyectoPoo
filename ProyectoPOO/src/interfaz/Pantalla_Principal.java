@@ -38,33 +38,18 @@ import javax.swing.JMenu;
 import javax.swing.border.SoftBevelBorder;
 import javax.swing.border.BevelBorder;
 import logica.entidades.*;
-
+import controladora.Reporte4;
 public class Pantalla_Principal extends JFrame {
 
 	private JPanel contentPane;
 
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					Pantalla_Principal frame = new Pantalla_Principal();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
 
-	/**
-	 * Create the frame.
-	 */
+	
 	public Pantalla_Principal() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 817, 611);
+
+		setBounds(100, 100, 826, 610);
+
 		
 		JMenuBar menuBar = new JMenuBar();
 		menuBar.setBackground(SystemColor.activeCaptionBorder);
@@ -80,13 +65,7 @@ public class Pantalla_Principal extends JFrame {
 		mnReportes.add(mntmmostrarNmina);
 		
 		JMenuItem mntmNewMenuItem = new JMenuItem("2-Mostrar notas finales...\r\n");
-		mntmNewMenuItem.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
-				Reporte2 ventana = new Reporte2();   /////Aqui va ventana.setLocationRelativeTo(null);???
-				ventana.setVisible(true);
-				
-			}
-		});
+
 		mntmNewMenuItem.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mntmNewMenuItem.setToolTipText("Mostrar las notas finales por asignatura de un grupo de estudiantes");
 		mnReportes.add(mntmNewMenuItem);
@@ -96,9 +75,18 @@ public class Pantalla_Principal extends JFrame {
 		mntmNewMenuItem_1.setToolTipText("Mostrar estudiantes agrupados por cantidad de asignaturas de arrastre");
 		mnReportes.add(mntmNewMenuItem_1);
 		
-		JMenuItem mntmNewMenuItem_2 = new JMenuItem("3-Mostrar estudiantes...");
+		JMenuItem mntmNewMenuItem_2 = new JMenuItem("4-Mostrar la planificaci\u00F3n...");
+		mntmNewMenuItem_2.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				 Reporte4int ventana = new Reporte4int(new Reporte4());
+			        ventana.setLocationRelativeTo(null);
+			        ventana.setVisible(true);
+			}
+		});
 		mntmNewMenuItem_2.setFont(new Font("Sylfaen", Font.PLAIN, 18));
-		mntmNewMenuItem_2.setToolTipText("Mostrar estudiantes agrupados por cantidad de asignaturas de arrastre");
+		
+		  
+		mntmNewMenuItem_2.setToolTipText("Mostrar la planificaci\u00F3n docente por profesor");
 		mnReportes.add(mntmNewMenuItem_2);
 		
 		JMenu mnAgregar = new JMenu("Agregar");
