@@ -16,15 +16,15 @@ public static void main(String[] args) {
     // PROFESORES
 
     Profesor p1 = new Profesor("Juan Perez", "99021200111", "Santa Catalina", "Cujae", "MES", 15000, CategoriaDocente.ASISTENTE, CargoConsejo.JEFE_DE_LABORATORIOS, CategoriaCientifica.NINGUNA);
-    Profesor p2 = new Profesor("Maria Luisa", "99021201110", "La Lisa", "Cujae", "MES", 16000, CategoriaDocente.ASISTENTE, CargoConsejo.JEFE_DE_LABORATORIOS, CategoriaCientifica.NINGUNA);
+    Profesor p2 = new Profesor("Maria Luisa", "99021201110", "La Lisa", "Cujae", "MES", 16000, CategoriaDocente.INSTRUCTOR, CargoConsejo.SUBDIRECTOR_DE_INVESTIGACIONES_Y_POSGRADO, CategoriaCientifica.MASTER);
     Profesor p3 = new Profesor("Carlos Rodriguez", "88031500121", "Vedado", "Cujae", "MES", 18000, CategoriaDocente.ASISTENTE, CargoConsejo.JEFE_DE_LABORATORIOS, CategoriaCientifica.NINGUNA);
     Profesor p4 = new Profesor("Ana Fernandez", "90042000222", "Marianao", "Cujae", "MES", 17000, CategoriaDocente.ASISTENTE, CargoConsejo.JEFE_DE_LABORATORIOS, CategoriaCientifica.NINGUNA);
-    Profesor p5 = new Profesor("Luis Gonzalez", "85061000333", "Playa", "Cujae", "MES", 19000, CategoriaDocente.ASISTENTE, CargoConsejo.JEFE_DE_LABORATORIOS, CategoriaCientifica.NINGUNA);
+    Profesor p5 = new Profesor("Luis Gonzalez", "85061000333", "Playa", "Cujae", "MES", 19000, CategoriaDocente.ASISTENTE, CargoConsejo.JEFE_DE_LABORATORIOS, CategoriaCientifica.DOCTOR);
     Profesor p6 = new Profesor("Elena Martinez", "92071100444", "Centro Habana", "Cujae", "MES", 15500, CategoriaDocente.ASISTENTE, CargoConsejo.JEFE_DE_LABORATORIOS, CategoriaCientifica.NINGUNA);
-    Profesor p7 = new Profesor("Pedro Alvarez", "87081200555", "Boyeros", "Cujae", "MES", 16500, CategoriaDocente.ASISTENTE, CargoConsejo.JEFE_DE_LABORATORIOS, CategoriaCientifica.NINGUNA);
+    Profesor p7 = new Profesor("Pedro Alvarez", "87081200555", "Boyeros", "Cujae", "MES", 16500, CategoriaDocente.INSTRUCTOR, CargoConsejo.JEFE_DE_LABORATORIOS, CategoriaCientifica.DOCTOR);
     Profesor p8 = new Profesor("Laura Torres", "91092300666", "Arroyo Naranjo", "Cujae", "MES", 17500, CategoriaDocente.ASISTENTE, CargoConsejo.JEFE_DE_LABORATORIOS, CategoriaCientifica.NINGUNA);
-    Profesor p9 = new Profesor("Miguel Suarez", "86011400777", "Diez de Octubre", "Cujae", "MES", 18500, CategoriaDocente.ASISTENTE, CargoConsejo.JEFE_DE_LABORATORIOS, CategoriaCientifica.NINGUNA);
-    Profesor p10 = new Profesor("Sofia Ramirez", "93022500888", "Cerro", "Cujae", "MES", 15000, CategoriaDocente.ASISTENTE, CargoConsejo.JEFE_DE_LABORATORIOS, CategoriaCientifica.NINGUNA);
+    Profesor p9 = new Profesor("Miguel Suarez", "86011400777", "Diez de Octubre", "Cujae", "MES", 18500, CategoriaDocente.ASISTENTE, CargoConsejo.JEFE_DE_LABORATORIOS, CategoriaCientifica.MASTER);
+    Profesor p10 = new Profesor("Sofia Ramirez", "93022500888", "Cerro", "Cujae", "MES", 15000, CategoriaDocente.PROFESOR_TITULAR, CargoConsejo.DIRECTOR, CategoriaCientifica.NINGUNA);
 
     FTC.getInstancia().agregarProfesor(p1);
     FTC.getInstancia().agregarProfesor(p2);

@@ -37,7 +37,9 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenu;
 import javax.swing.border.SoftBevelBorder;
 import javax.swing.border.BevelBorder;
+
 import logica.entidades.*;
+import controladora.ControladoraReporte1;
 import controladora.Reporte4;
 public class Pantalla_Principal extends JFrame {
 
@@ -61,6 +63,14 @@ public class Pantalla_Principal extends JFrame {
 		menuBar.add(mnReportes);
 		
 		JMenuItem mntmmostrarNmina = new JMenuItem("1-Mostrar n\u00F3mina");
+		mntmmostrarNmina.addActionListener(new ActionListener() {
+			    public void actionPerformed(ActionEvent arg0) {
+			        Reporte1 ventana = new Reporte1(null, new ControladoraReporte1());
+			        ventana.setLocationRelativeTo(null);
+			        ventana.setVisible(true);
+			    }
+			});
+		
 		mntmmostrarNmina.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnReportes.add(mntmmostrarNmina);
 		
