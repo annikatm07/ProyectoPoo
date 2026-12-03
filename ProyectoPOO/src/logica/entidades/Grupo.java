@@ -17,7 +17,7 @@ public class Grupo {
 		this.setAño(año);
 		this.setGrupoDeArrastre(isGrupoDeArrastre());
 		this.setGrupoDeArrastre(grupoArrastre);
-		this.estudiantes = estudiantes;
+		this.setEstudiantes(estudiantes);
 		
 	}
 	
@@ -35,6 +35,16 @@ public class Grupo {
 	}
 	public void setGrupoDeArrastre(boolean grupoDeArrastre) {
 		this.grupoDeArrastre = grupoDeArrastre;
+	}
+
+
+	public ArrayList<Estudiante> getEstudiantes() {
+		return estudiantes;
+	}
+
+
+	public void setEstudiantes(ArrayList<Estudiante> estudiantes) {
+		this.estudiantes = estudiantes;
 	}
 
 }

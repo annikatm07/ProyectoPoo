@@ -28,20 +28,20 @@ import java.util.ArrayList;
 import javax.swing.JScrollPane;
 
 import logica.entidades.PlanDocente;
-import controladora.Reporte4;
+import controladora.ControladoraReporte4;
 
-public class Reporte4int extends JDialog {
+public class Reporte4 extends JDialog {
 	
 
 	private final JPanel contentPanel = new JPanel();
 	private JTextField textField;
 	private JScrollPane scrollPane;
 	private JTable tablaPlanes;
-	private Reporte4 reporte2;
+	private ControladoraReporte4 reporte2;
 
 		
 	
-	public Reporte4int(Reporte4 objetoReporte) {
+	public Reporte4(ControladoraReporte4 objetoReporte) {
 	    this.reporte2 = objetoReporte;
 		setBounds(100, 100, 825, 617);
 		getContentPane().setLayout(new BorderLayout());
@@ -71,17 +71,17 @@ public class Reporte4int extends JDialog {
 				String nombre = textField.getText().trim();
 
 				if (nombre.isEmpty()) {
-					JOptionPane.showMessageDialog(Reporte4int.this,
+					JOptionPane.showMessageDialog(Reporte4.this,
 					        "Debe introducir el nombre del profesor");
 				} else {
 				    ArrayList<PlanDocente> planes =
 				            reporte2.reportePorProfesor(nombre);
 
 				    if (planes == null) {
-				        JOptionPane.showMessageDialog(Reporte4int.this,
+				        JOptionPane.showMessageDialog(Reporte4.this,
 				                "El profesor no existe");
 				    } else if (planes.isEmpty()) {
-				        JOptionPane.showMessageDialog(Reporte4int.this,
+				        JOptionPane.showMessageDialog(Reporte4.this,
 				                "El profesor no tiene planes docentes");
 				    } else {
 				        DefaultTableModel modelo =

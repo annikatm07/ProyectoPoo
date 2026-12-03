@@ -40,7 +40,7 @@ import javax.swing.border.BevelBorder;
 
 import logica.entidades.*;
 import controladora.ControladoraReporte1;
-import controladora.Reporte4;
+import controladora.ControladoraReporte4;
 public class Pantalla_Principal extends JFrame {
 
 	private JPanel contentPane;
@@ -88,7 +88,7 @@ public class Pantalla_Principal extends JFrame {
 		JMenuItem mntmNewMenuItem_2 = new JMenuItem("4-Mostrar la planificaci\u00F3n...");
 		mntmNewMenuItem_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				 Reporte4int ventana = new Reporte4int(new Reporte4());
+				 Reporte4 ventana = new Reporte4(new ControladoraReporte4());
 			        ventana.setLocationRelativeTo(null);
 			        ventana.setVisible(true);
 			}
