@@ -1,6 +1,8 @@
 package logica.entidades;
 import java.util.ArrayList;
 
+import logica.enumerados.EstadoAsignatura;
+
 public class FTC {
 	private ArrayList<Grupo> grupos;
 	private ArrayList<Estudiante>estudiantes;
@@ -138,6 +140,90 @@ public class FTC {
 		return salario;
 	}
 	
+	
+	//Reporte4
+	
+	public Object[][] NotasFinalesPorGrupo(Grupo grupo) {
+
+	    ArrayList<Object[]> filas = new ArrayList<Object[]>();
+
+	    for (int i = 0; i < grupo.getEstudiantes().size(); i++) {
+
+	        Estudiante estudiante = grupo.getEstudiantes().get(i);
+
+	        for (int j = 0; j < estudiante.getEvaluaciones().size(); j++) {
+
+	            Evaluacion evaluacion = estudiante.getEvaluaciones().get(j);
+
+	            String nombreEstudiante = estudiante.getNombre();
+
+	            String nombreAsignatura = evaluacion.getAsignatura().getNombre();
+
+	            int nota1 = evaluacion.getNota1();
+	            int nota2 = evaluacion.getNota2();
+
+	            int notaFinal;
+
+	            EstadoAsignatura estado = evaluacion.getEstadoAsignatura();
+
+	            if (estado == EstadoAsignatura.ABONADA) {
+	                notaFinal = 0;
+	            }
+	            else if (nota1 ==0 || nota2 == 0) {
+	                notaFinal = 2;
+	            }
+	            else if (nota1 == 5 && nota2 == 5) {
+	                notaFinal = 5;
+	            }
+	            else if (nota1 == 4 && nota2 == 5) {
+	                notaFinal = 5;
+	            }
+	            else if (nota1 == 3 && nota2 == 5) {
+	                notaFinal = 4;
+	            }
+	            else if (nota1 == 2 && nota2 == 5) {
+	                notaFinal = 3;
+	            }
+	            else if (nota1 == 4 && nota2 == 4) {
+	                notaFinal = 4;
+	            }
+	            else if (nota1 == 3 && nota2 == 4) {
+	                notaFinal = 3;
+	            }
+	            else if (nota1 == 2 && nota2 == 4) {
+	                notaFinal = 3;
+	            }
+	            else if (nota1 == 3 && nota2 == 3) {
+	                notaFinal = 3;
+	            }
+	            else if (nota1 == 2 && nota2 == 3) {
+	                notaFinal = 2;
+	            }
+	            else {
+	                notaFinal = 2;
+	            }
+
+	            Object[] fila = {
+	                nombreEstudiante,
+	                nombreAsignatura,
+	                nota1,
+	                nota2 == 0 ? "-" : nota2,
+	                estado == EstadoAsignatura.ABONADA ? "-" : notaFinal,
+	                estado.toString()
+	            };
+
+	            filas.add(fila);
+	        }
+	    }
+
+	    Object[][] tabla = new Object[filas.size()][6];
+
+	    for (int i = 0; i < filas.size(); i++) {
+	        tabla[i] = filas.get(i);
+	    }
+
+	    return tabla;
+	}
 	
 	}
 

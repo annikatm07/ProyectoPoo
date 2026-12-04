@@ -36,7 +36,7 @@ public class Reporte1 extends JDialog {
 	 * Create the dialog.
 	 
 	 */
-	public Reporte1(java.awt.Frame parent ,ControladoraReporte1 controlR1) throws Exception {
+	public Reporte1(java.awt.Frame parent ,ControladoraReporte1 controlR1) {
 		setBounds(100, 100, 817, 612);
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBackground(new Color(230, 230, 250));

@@ -37,8 +37,10 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenu;
 import javax.swing.border.SoftBevelBorder;
 import javax.swing.border.BevelBorder;
+
 import logica.entidades.*;
-import controladora.Reporte4;
+import controladora.ControladoraReporte1;
+import controladora.ControladoraReporte4;
 public class Pantalla_Principal extends JFrame {
 
 	private JPanel contentPane;
@@ -61,6 +63,14 @@ public class Pantalla_Principal extends JFrame {
 		menuBar.add(mnReportes);
 		
 		JMenuItem mntmmostrarNmina = new JMenuItem("1-Mostrar n\u00F3mina");
+		mntmmostrarNmina.addActionListener(new ActionListener() {
+			    public void actionPerformed(ActionEvent arg0) {
+			        Reporte1 ventana = new Reporte1(null, new ControladoraReporte1());
+			        ventana.setLocationRelativeTo(null);
+			        ventana.setVisible(true);
+			    }
+			});
+		
 		mntmmostrarNmina.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnReportes.add(mntmmostrarNmina);
 		
@@ -78,7 +88,7 @@ public class Pantalla_Principal extends JFrame {
 		JMenuItem mntmNewMenuItem_2 = new JMenuItem("4-Mostrar la planificaci\u00F3n...");
 		mntmNewMenuItem_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				 Reporte4int ventana = new Reporte4int(new Reporte4());
+				 Reporte4 ventana = new Reporte4(new ControladoraReporte4());
 			        ventana.setLocationRelativeTo(null);
 			        ventana.setVisible(true);
 			}
