@@ -47,7 +47,9 @@ public class Pantalla_Principal extends JFrame {
 	
 	public Pantalla_Principal() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
 		setBounds(100, 100, 826, 610);
+
 		
 		JMenuBar menuBar = new JMenuBar();
 		menuBar.setBackground(SystemColor.activeCaptionBorder);
@@ -63,6 +65,7 @@ public class Pantalla_Principal extends JFrame {
 		mnReportes.add(mntmmostrarNmina);
 		
 		JMenuItem mntmNewMenuItem = new JMenuItem("2-Mostrar notas finales...\r\n");
+
 		mntmNewMenuItem.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mntmNewMenuItem.setToolTipText("Mostrar las notas finales por asignatura de un grupo de estudiantes");
 		mnReportes.add(mntmNewMenuItem);
