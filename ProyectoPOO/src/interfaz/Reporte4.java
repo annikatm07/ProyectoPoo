@@ -37,12 +37,12 @@ public class Reporte4 extends JDialog {
 	private JTextField textField;
 	private JScrollPane scrollPane;
 	private JTable tablaPlanes;
-	private ControladoraReporte4 reporte2;
+	private ControladoraReporte4 reporte4;
 
 		
 	
 	public Reporte4(ControladoraReporte4 objetoReporte) {
-	    this.reporte2 = objetoReporte;
+	    this.reporte4 = objetoReporte;
 		setBounds(100, 100, 825, 617);
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBackground(new Color(230, 230, 250));
@@ -75,7 +75,7 @@ public class Reporte4 extends JDialog {
 					        "Debe introducir el nombre del profesor");
 				} else {
 				    ArrayList<PlanDocente> planes =
-				            reporte2.reportePorProfesor(nombre);
+				            reporte4.reportePorProfesor(nombre);
 
 				    if (planes == null) {
 				        JOptionPane.showMessageDialog(Reporte4.this,
@@ -103,7 +103,7 @@ public class Reporte4 extends JDialog {
 			}
 		});
 		btnBuscar.setFont(new Font("Sylfaen", Font.PLAIN, 17));
-		btnBuscar.setBounds(554, 135, 115, 29);
+		btnBuscar.setBounds(550, 134, 115, 29);
 		contentPanel.add(btnBuscar);
 		
 		JButton btnAtrs = new JButton("Atr\u00E1s");
