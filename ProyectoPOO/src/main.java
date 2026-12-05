@@ -68,164 +68,164 @@ public static void main(String[] args) {
  // ESTUDIANTES Y SUS EVALUACIONES
  // ==========================================
 
- // ESTUDIANTE 1
- Estudiante e1 = new Estudiante("Daniel Perez", "05010100111", "La Lisa", "ETECSA", 1, "MINCOM");
+    // ESTUDIANTE 1
+    Estudiante e1 = new Estudiante("Daniel Perez", "05010100111", "La Lisa", "ETECSA", 1, "MINCOM");
 
- e1.getEvaluaciones().add(new Evaluacion(3, 5, EstadoAsignatura.NORMAL, a1));
- e1.getEvaluaciones().add(new Evaluacion(4, 5, EstadoAsignatura.NORMAL, a2));
- e1.getEvaluaciones().add(new Evaluacion(5, 5, EstadoAsignatura.NORMAL, a3));
-
-
- // ESTUDIANTE 2
- Estudiante e2 = new Estudiante("Laura Garcia", "05020200222", "Playa", "CUPET", 1, "MINEM");
-
- e2.getEvaluaciones().add(new Evaluacion(2, 4, EstadoAsignatura.NORMAL, a1));
- e2.getEvaluaciones().add(new Evaluacion(5, 0, EstadoAsignatura.NORMAL, a2));
- e2.getEvaluaciones().add(new Evaluacion(4, 4, EstadoAsignatura.NORMAL, a3));
+    e1.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CINCO, EstadoAsignatura.NORMAL, a1));
+    e1.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CINCO, EstadoAsignatura.NORMAL, a2));
+    e1.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.CINCO, EstadoAsignatura.NORMAL, a3));
 
 
- // ESTUDIANTE 3
- Estudiante e3 = new Estudiante("Andres Lopez", "05030300333", "Vedado", "Correos", 1, "MINCOM");
+    // ESTUDIANTE 2
+    Estudiante e2 = new Estudiante("Laura Garcia", "05020200222", "Playa", "CUPET", 1, "MINEM");
 
- e3.getEvaluaciones().add(new Evaluacion(4, 4, EstadoAsignatura.NORMAL, a1));
- e3.getEvaluaciones().add(new Evaluacion(3, 5, EstadoAsignatura.NORMAL, a2));
- e3.getEvaluaciones().add(new Evaluacion(2, 3, EstadoAsignatura.ARRASTRE, a4));
-
-
- // ESTUDIANTE 4
- Estudiante e4 = new Estudiante("Camila Torres", "05040400444", "Marianao", "ETECSA", 1, "MINCOM");
-
- e4.getEvaluaciones().add(new Evaluacion(0, 5, EstadoAsignatura.NORMAL, a1));
- e4.getEvaluaciones().add(new Evaluacion(0, 0, EstadoAsignatura.ABONADA, a2));
- e4.getEvaluaciones().add(new Evaluacion(3, 4, EstadoAsignatura.NORMAL, a3));
+    e2.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.CUATRO, EstadoAsignatura.NORMAL, a1));
+    e2.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.NE, EstadoAsignatura.NORMAL, a2));
+    e2.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CUATRO, EstadoAsignatura.NORMAL, a3));
 
 
- // ESTUDIANTE 5
- Estudiante e5 = new Estudiante("Roberto Diaz", "04050500555", "Cerro", "CUPET", 2, "MINEM");
+    // ESTUDIANTE 3
+    Estudiante e3 = new Estudiante("Andres Lopez", "05030300333", "Vedado", "Correos", 1, "MINCOM");
 
- e5.getEvaluaciones().add(new Evaluacion(4, 5, EstadoAsignatura.NORMAL, a9));
- e5.getEvaluaciones().add(new Evaluacion(3, 4, EstadoAsignatura.NORMAL, a10));
- e5.getEvaluaciones().add(new Evaluacion(5, 5, EstadoAsignatura.NORMAL, a11));
-
-
- // ESTUDIANTE 6
- Estudiante e6 = new Estudiante("Valeria Cruz", "04060600666", "Playa", "Correos", 2, "MINCOM");
-
- e6.getEvaluaciones().add(new Evaluacion(2, 5, EstadoAsignatura.NORMAL, a9));
- e6.getEvaluaciones().add(new Evaluacion(5, 0, EstadoAsignatura.NORMAL, a10));
- e6.getEvaluaciones().add(new Evaluacion(4, 4, EstadoAsignatura.NORMAL, a11));
+    e3.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CUATRO, EstadoAsignatura.NORMAL, a1));
+    e3.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CINCO, EstadoAsignatura.NORMAL, a2));
+    e3.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.TRES, EstadoAsignatura.ARRASTRE, a4));
 
 
- // ESTUDIANTE 7
- Estudiante e7 = new Estudiante("David Morales", "04070700777", "Boyeros", "ETECSA", 2, "MINCOM");
+    // ESTUDIANTE 4
+    Estudiante e4 = new Estudiante("Camila Torres", "05040400444", "Marianao", "ETECSA", 1, "MINCOM");
 
- e7.getEvaluaciones().add(new Evaluacion(3, 3, EstadoAsignatura.NORMAL, a9));
- e7.getEvaluaciones().add(new Evaluacion(0, 0, EstadoAsignatura.ABONADA, a10));
- e7.getEvaluaciones().add(new Evaluacion(2, 3, EstadoAsignatura.ARRASTRE, a12));
-
-
- // ESTUDIANTE 8
- Estudiante e8 = new Estudiante("Isabel Castro", "04080800888", "Centro Habana", "CUPET", 2, "MINEM");
-
- e8.getEvaluaciones().add(new Evaluacion(2, 3, EstadoAsignatura.ARRASTRE, a9));
- e8.getEvaluaciones().add(new Evaluacion(4, 4, EstadoAsignatura.NORMAL, a10));
- e8.getEvaluaciones().add(new Evaluacion(3, 5, EstadoAsignatura.NORMAL, a11));
+    e4.getEvaluaciones().add(new Evaluacion(Nota.NE, Nota.CINCO, EstadoAsignatura.NORMAL, a1));
+    e4.getEvaluaciones().add(new Evaluacion(Nota.NE, Nota.NE, EstadoAsignatura.ABONADA, a2));
+    e4.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CUATRO, EstadoAsignatura.NORMAL, a3));
 
 
- // ESTUDIANTE 9
- Estudiante e9 = new Estudiante("Javier Ruiz", "03090900999", "La Lisa", "Correos", 3, "MINCOM");
+    // ESTUDIANTE 5
+    Estudiante e5 = new Estudiante("Roberto Diaz", "04050500555", "Cerro", "CUPET", 2, "MINEM");
 
- e9.getEvaluaciones().add(new Evaluacion(5, 5, EstadoAsignatura.NORMAL, a13));
- e9.getEvaluaciones().add(new Evaluacion(3, 5, EstadoAsignatura.NORMAL, a14));
- e9.getEvaluaciones().add(new Evaluacion(4, 4, EstadoAsignatura.NORMAL, a15));
-
-
- // ESTUDIANTE 10
- Estudiante e10 = new Estudiante("Claudia Leon", "03101000101", "Playa", "ETECSA", 3, "MINCOM");
-
- e10.getEvaluaciones().add(new Evaluacion(3, 4, EstadoAsignatura.NORMAL, a13));
- e10.getEvaluaciones().add(new Evaluacion(0, 4, EstadoAsignatura.NORMAL, a14));
- e10.getEvaluaciones().add(new Evaluacion(2, 5, EstadoAsignatura.NORMAL, a15));
+    e5.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CINCO, EstadoAsignatura.NORMAL, a9));
+    e5.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CUATRO, EstadoAsignatura.NORMAL, a10));
+    e5.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.CINCO, EstadoAsignatura.NORMAL, a11));
 
 
- // ESTUDIANTE 11
- Estudiante e11 = new Estudiante("Fernando Vega", "03111100202", "Marianao", "CUPET", 3, "MINEM");
+    // ESTUDIANTE 6
+    Estudiante e6 = new Estudiante("Valeria Cruz", "04060600666", "Playa", "Correos", 2, "MINCOM");
 
- e11.getEvaluaciones().add(new Evaluacion(2, 5, EstadoAsignatura.NORMAL, a13));
- e11.getEvaluaciones().add(new Evaluacion(0, 0, EstadoAsignatura.ABONADA, a14));
- e11.getEvaluaciones().add(new Evaluacion(3, 3, EstadoAsignatura.NORMAL, a15));
-
-
- // ESTUDIANTE 12
- Estudiante e12 = new Estudiante("Patricia Rojas", "03121200303", "Vedado", "Correos", 3, "MINCOM");
-
- e12.getEvaluaciones().add(new Evaluacion(4, 4, EstadoAsignatura.NORMAL, a13));
- e12.getEvaluaciones().add(new Evaluacion(2, 3, EstadoAsignatura.ARRASTRE, a14));
- e12.getEvaluaciones().add(new Evaluacion(5, 5, EstadoAsignatura.NORMAL, a15));
+    e6.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.CINCO, EstadoAsignatura.NORMAL, a9));
+    e6.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.NE, EstadoAsignatura.NORMAL, a10));
+    e6.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CUATRO, EstadoAsignatura.NORMAL, a11));
 
 
- // ESTUDIANTE 13
- Estudiante e13 = new Estudiante("Alejandro Gil", "02131300404", "Cerro", "ETECSA", 4, "MINCOM");
+    // ESTUDIANTE 7
+    Estudiante e7 = new Estudiante("David Morales", "04070700777", "Boyeros", "ETECSA", 2, "MINCOM");
 
- e13.getEvaluaciones().add(new Evaluacion(3, 5, EstadoAsignatura.NORMAL, a16));
- e13.getEvaluaciones().add(new Evaluacion(4, 5, EstadoAsignatura.NORMAL, a17));
- e13.getEvaluaciones().add(new Evaluacion(5, 5, EstadoAsignatura.NORMAL, a18));
-
-
- // ESTUDIANTE 14
- Estudiante e14 = new Estudiante("Beatriz Soto", "02141400505", "Boyeros", "CUPET", 4, "MINEM");
-
- e14.getEvaluaciones().add(new Evaluacion(2, 4, EstadoAsignatura.NORMAL, a16));
- e14.getEvaluaciones().add(new Evaluacion(5, 0, EstadoAsignatura.NORMAL, a17));
- e14.getEvaluaciones().add(new Evaluacion(3, 4, EstadoAsignatura.NORMAL, a18));
+    e7.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.TRES, EstadoAsignatura.NORMAL, a9));
+    e7.getEvaluaciones().add(new Evaluacion(Nota.NE, Nota.NE, EstadoAsignatura.ABONADA, a10));
+    e7.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.TRES, EstadoAsignatura.ARRASTRE, a12));
 
 
- // ESTUDIANTE 15
- Estudiante e15 = new Estudiante("Ricardo Mena", "02151500606", "Playa", "Correos", 4, "MINCOM");
+    // ESTUDIANTE 8
+    Estudiante e8 = new Estudiante("Isabel Castro", "04080800888", "Centro Habana", "CUPET", 2, "MINEM");
 
- e15.getEvaluaciones().add(new Evaluacion(0, 0, EstadoAsignatura.ABONADA, a16));
- e15.getEvaluaciones().add(new Evaluacion(3, 3, EstadoAsignatura.NORMAL, a17));
- e15.getEvaluaciones().add(new Evaluacion(2, 3, EstadoAsignatura.ARRASTRE, a19));
-
-
- // ESTUDIANTE 16
- Estudiante e16 = new Estudiante("Natalia Rey", "02161600707", "La Lisa", "ETECSA", 4, "MINCOM");
-
- e16.getEvaluaciones().add(new Evaluacion(2, 3, EstadoAsignatura.ARRASTRE, a16));
- e16.getEvaluaciones().add(new Evaluacion(4, 4, EstadoAsignatura.NORMAL, a17));
- e16.getEvaluaciones().add(new Evaluacion(3, 5, EstadoAsignatura.NORMAL, a18));
+    e8.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.TRES, EstadoAsignatura.ARRASTRE, a9));
+    e8.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CUATRO, EstadoAsignatura.NORMAL, a10));
+    e8.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CINCO, EstadoAsignatura.NORMAL, a11));
 
 
- // ESTUDIANTE 17
- Estudiante e17 = new Estudiante("Oscar Perez", "05171700808", "Vedado", "CUPET", 1, "MINEM");
+    // ESTUDIANTE 9
+    Estudiante e9 = new Estudiante("Javier Ruiz", "03090900999", "La Lisa", "Correos", 3, "MINCOM");
 
- e17.getEvaluaciones().add(new Evaluacion(2, 3, EstadoAsignatura.ARRASTRE, a1));
- e17.getEvaluaciones().add(new Evaluacion(5, 5, EstadoAsignatura.NORMAL, a2));
- e17.getEvaluaciones().add(new Evaluacion(3, 5, EstadoAsignatura.NORMAL, a3));
-
-
- // ESTUDIANTE 18
- Estudiante e18 = new Estudiante("Diana Flores", "05181800909", "Cerro", "Correos", 1, "MINCOM");
-
- e18.getEvaluaciones().add(new Evaluacion(3, 4, EstadoAsignatura.NORMAL, a1));
- e18.getEvaluaciones().add(new Evaluacion(4, 0, EstadoAsignatura.NORMAL, a2));
- e18.getEvaluaciones().add(new Evaluacion(0, 0, EstadoAsignatura.ABONADA, a4));
+    e9.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.CINCO, EstadoAsignatura.NORMAL, a13));
+    e9.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CINCO, EstadoAsignatura.NORMAL, a14));
+    e9.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CUATRO, EstadoAsignatura.NORMAL, a15));
 
 
- // ESTUDIANTE 19
- Estudiante e19 = new Estudiante("Manuel Herrera", "05191900110", "Marianao", "ETECSA", 1, "MINCOM");
+    // ESTUDIANTE 10
+    Estudiante e10 = new Estudiante("Claudia Leon", "03101000101", "Playa", "ETECSA", 3, "MINCOM");
 
- e19.getEvaluaciones().add(new Evaluacion(5, 5, EstadoAsignatura.NORMAL, a1));
- e19.getEvaluaciones().add(new Evaluacion(2, 5, EstadoAsignatura.NORMAL, a2));
- e19.getEvaluaciones().add(new Evaluacion(4, 4, EstadoAsignatura.NORMAL, a3));
+    e10.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CUATRO, EstadoAsignatura.NORMAL, a13));
+    e10.getEvaluaciones().add(new Evaluacion(Nota.NE, Nota.CUATRO, EstadoAsignatura.NORMAL, a14));
+    e10.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.CINCO, EstadoAsignatura.NORMAL, a15));
 
 
- // ESTUDIANTE 20
- Estudiante e20 = new Estudiante("Gabriela Ramos", "05202000220", "Playa", "CUPET", 1, "MINEM");
+    // ESTUDIANTE 11
+    Estudiante e11 = new Estudiante("Fernando Vega", "03111100202", "Marianao", "CUPET", 3, "MINEM");
 
- e20.getEvaluaciones().add(new Evaluacion(0, 0, EstadoAsignatura.ABONADA, a1));
- e20.getEvaluaciones().add(new Evaluacion(3, 3, EstadoAsignatura.NORMAL, a2));
- e20.getEvaluaciones().add(new Evaluacion(2, 4, EstadoAsignatura.NORMAL, a3));
+    e11.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.CINCO, EstadoAsignatura.NORMAL, a13));
+    e11.getEvaluaciones().add(new Evaluacion(Nota.NE, Nota.NE, EstadoAsignatura.ABONADA, a14));
+    e11.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.TRES, EstadoAsignatura.NORMAL, a15));
+
+
+    // ESTUDIANTE 12
+    Estudiante e12 = new Estudiante("Patricia Rojas", "03121200303", "Vedado", "Correos", 3, "MINCOM");
+
+    e12.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CUATRO, EstadoAsignatura.NORMAL, a13));
+    e12.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.TRES, EstadoAsignatura.ARRASTRE, a14));
+    e12.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.CINCO, EstadoAsignatura.NORMAL, a15));
+
+
+    // ESTUDIANTE 13
+    Estudiante e13 = new Estudiante("Alejandro Gil", "02131300404", "Cerro", "ETECSA", 4, "MINCOM");
+
+    e13.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CINCO, EstadoAsignatura.NORMAL, a16));
+    e13.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CINCO, EstadoAsignatura.NORMAL, a17));
+    e13.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.CINCO, EstadoAsignatura.NORMAL, a18));
+
+
+    // ESTUDIANTE 14
+    Estudiante e14 = new Estudiante("Beatriz Soto", "02141400505", "Boyeros", "CUPET", 4, "MINEM");
+
+    e14.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.CUATRO, EstadoAsignatura.NORMAL, a16));
+    e14.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.NE, EstadoAsignatura.NORMAL, a17));
+    e14.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CUATRO, EstadoAsignatura.NORMAL, a18));
+
+
+    // ESTUDIANTE 15
+    Estudiante e15 = new Estudiante("Ricardo Mena", "02151500606", "Playa", "Correos", 4, "MINCOM");
+
+    e15.getEvaluaciones().add(new Evaluacion(Nota.NE, Nota.NE, EstadoAsignatura.ABONADA, a16));
+    e15.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.TRES, EstadoAsignatura.NORMAL, a17));
+    e15.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.TRES, EstadoAsignatura.ARRASTRE, a19));
+
+
+    // ESTUDIANTE 16
+    Estudiante e16 = new Estudiante("Natalia Rey", "02161600707", "La Lisa", "ETECSA", 4, "MINCOM");
+
+    e16.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.TRES, EstadoAsignatura.ARRASTRE, a16));
+    e16.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CUATRO, EstadoAsignatura.NORMAL, a17));
+    e16.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CINCO, EstadoAsignatura.NORMAL, a18));
+
+
+    // ESTUDIANTE 17
+    Estudiante e17 = new Estudiante("Oscar Perez", "05171700808", "Vedado", "CUPET", 1, "MINEM");
+
+    e17.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.TRES, EstadoAsignatura.ARRASTRE, a1));
+    e17.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.CINCO, EstadoAsignatura.NORMAL, a2));
+    e17.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CINCO, EstadoAsignatura.NORMAL, a3));
+
+
+    // ESTUDIANTE 18
+    Estudiante e18 = new Estudiante("Diana Flores", "05181800909", "Cerro", "Correos", 1, "MINCOM");
+
+    e18.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CUATRO, EstadoAsignatura.NORMAL, a1));
+    e18.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.NE, EstadoAsignatura.NORMAL, a2));
+    e18.getEvaluaciones().add(new Evaluacion(Nota.NE, Nota.NE, EstadoAsignatura.ABONADA, a4));
+
+
+    // ESTUDIANTE 19
+    Estudiante e19 = new Estudiante("Manuel Herrera", "05191900110", "Marianao", "ETECSA", 1, "MINCOM");
+
+    e19.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.CINCO, EstadoAsignatura.NORMAL, a1));
+    e19.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.CINCO, EstadoAsignatura.NORMAL, a2));
+    e19.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CUATRO, EstadoAsignatura.NORMAL, a3));
+
+
+    // ESTUDIANTE 20
+    Estudiante e20 = new Estudiante("Gabriela Ramos", "05202000220", "Playa", "CUPET", 1, "MINEM");
+
+    e20.getEvaluaciones().add(new Evaluacion(Nota.NE, Nota.NE, EstadoAsignatura.ABONADA, a1));
+    e20.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.TRES, EstadoAsignatura.NORMAL, a2));
+    e20.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.CUATRO, EstadoAsignatura.NORMAL, a3));
 
 
     FTC.getInstancia().agregarEstudiante(e1);
