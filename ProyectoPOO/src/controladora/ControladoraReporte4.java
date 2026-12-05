@@ -15,19 +15,14 @@ public class ControladoraReporte4 {
 		}
 		return profesor; 
 	}
-public ArrayList<PlanDocente>reportePorProfesor(String nombre){  //Si el profesor existe se manda el nombre 
-	ArrayList<PlanDocente>planes= null;                                   //a logica y devuelve su plan docente
-	Profesor profesor= buscarProfesor(nombre);
-	if(profesor!=null){
-		planes= FTC.getInstancia().PlanDocentePorProfesor(profesor);
-	}
-	
-	return planes;
-	
-}
+	public ArrayList<PlanDocente>reportePorProfesor(String nombre){  //Si el profesor existe se manda el nombre 
+		ArrayList<PlanDocente>planes= null;                                   //a logica y devuelve su plan docente
+		Profesor profesor= buscarProfesor(nombre);
+		if(profesor!=null){
+			planes= FTC.getInstancia().PlanDocentePorProfesor(profesor);
+		}
 
-	
-	
-	
+		return planes;
+	}
 }
 
