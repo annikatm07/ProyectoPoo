@@ -116,7 +116,7 @@ public class Pantalla_Principal extends JFrame {
 		mntmProfesor.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mntmProfesor.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-			Agregar_Profesor1 ventana = new Agregar_Profesor1();
+			Agregar_Profesor ventana = new Agregar_Profesor();
 			ventana.setVisible(true);
 			}
 		});
@@ -157,28 +157,111 @@ public class Pantalla_Principal extends JFrame {
 		menuBar.add(mnMostrar);
 		
 		JMenuItem menuItem_2 = new JMenuItem("Profesor");
+		menuItem_2.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnMostrar.add(menuItem_2);
 
 		JMenuItem menuItem_1 = new JMenuItem("Estudiante");
+		menuItem_1.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnMostrar.add(menuItem_1);
 		
 		JMenuItem menuItem_3 = new JMenuItem("NoDocente");
+		menuItem_3.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnMostrar.add(menuItem_3);
 		
 		JMenuItem menuItem_4 = new JMenuItem("Grupo");
+		menuItem_4.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnMostrar.add(menuItem_4);
 		
 		JMenuItem menuItem_5 = new JMenuItem("Asignatura");
+		menuItem_5.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnMostrar.add(menuItem_5);
 		
 		JMenuItem menuItem_6 = new JMenuItem("Evaluacion");
+		menuItem_6.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnMostrar.add(menuItem_6);
 		
 		JMenuItem menuItem_7 = new JMenuItem("PlanDocente");
+		menuItem_7.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnMostrar.add(menuItem_7);
 		
 		JMenuItem menuItem = new JMenuItem("PlanEstudio");
+		menuItem.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnMostrar.add(menuItem);
+		
+		JMenu mnNewMenu = new JMenu("Modificar");
+		mnNewMenu.setBorder(new BevelBorder(BevelBorder.LOWERED, SystemColor.windowBorder, null, null, null));
+		mnNewMenu.setFont(new Font("Ravie", Font.PLAIN, 18));
+		menuBar.add(mnNewMenu);
+		
+		JMenuItem menuItem_8 = new JMenuItem("Profesor");
+		menuItem_8.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu.add(menuItem_8);
+		
+		JMenuItem menuItem_9 = new JMenuItem("Estudiante");
+		menuItem_9.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu.add(menuItem_9);
+		
+		JMenuItem menuItem_10 = new JMenuItem("PlanEstudio");
+		menuItem_10.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu.add(menuItem_10);
+		
+		JMenuItem menuItem_11 = new JMenuItem("Evaluacion");
+		menuItem_11.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu.add(menuItem_11);
+		
+		JMenuItem menuItem_12 = new JMenuItem("Asignatura");
+		menuItem_12.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu.add(menuItem_12);
+		
+		JMenuItem menuItem_13 = new JMenuItem("Grupo");
+		menuItem_13.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu.add(menuItem_13);
+		
+		JMenuItem menuItem_14 = new JMenuItem("NoDocente");
+		menuItem_14.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu.add(menuItem_14);
+		
+		JMenuItem menuItem_15 = new JMenuItem("PlanDocente");
+		menuItem_15.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu.add(menuItem_15);
+		
+		
+		JMenu mnNewMenu_1 = new JMenu("Eliminar");
+		mnNewMenu_1.setBorder(new BevelBorder(BevelBorder.LOWERED, SystemColor.windowBorder, null, null, null));
+		mnNewMenu_1.setFont(new Font("Ravie", Font.PLAIN, 18));
+		menuBar.add(mnNewMenu_1);
+		
+		JMenuItem menuItem_16 = new JMenuItem("Profesor");
+		menuItem_16.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu_1.add(menuItem_16);
+		
+		JMenuItem menuItem_17 = new JMenuItem("Estudiante");
+		menuItem_17.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu_1.add(menuItem_17);
+		
+		JMenuItem menuItem_18 = new JMenuItem("PlanEstudio");
+		menuItem_18.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu_1.add(menuItem_18);
+		
+		JMenuItem menuItem_19 = new JMenuItem("Evaluacion");
+		menuItem_19.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu_1.add(menuItem_19);
+		
+		JMenuItem menuItem_20 = new JMenuItem("Asignatura");
+		menuItem_20.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu_1.add(menuItem_20);
+		
+		JMenuItem menuItem_21 = new JMenuItem("Grupo");
+		menuItem_21.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu_1.add(menuItem_21);
+		
+		JMenuItem menuItem_22 = new JMenuItem("NoDocente");
+		menuItem_22.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu_1.add(menuItem_22);
+		
+		JMenuItem menuItem_23 = new JMenuItem("PlanDocente");
+		menuItem_23.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnNewMenu_1.add(menuItem_23);
 		contentPane = new JPanel();
 		contentPane.setBackground(new Color(230, 230, 250));
 		contentPane.setBorder(new MatteBorder(2, 2, 2, 2, (Color) SystemColor.controlShadow));

@@ -1,7 +1,7 @@
 package logica.entidades;
 import java.util.ArrayList;
+import logica.enumerados.*;
 
-import logica.enumerados.EstadoAsignatura;
 
 public class FTC {
 	private ArrayList<Grupo> grupos;
@@ -11,7 +11,7 @@ public class FTC {
 	private ArrayList<PlanDocente>planesDocentes;
 	private PlanEstudio planEstudio;
 	static private FTC instancia = null;
-	
+
 	private FTC(){
 		planesDocentes= new ArrayList<PlanDocente>();
 		noDocentes= new ArrayList<NoDocente>();
@@ -19,19 +19,19 @@ public class FTC {
 		estudiantes= new ArrayList<Estudiante>();
 		grupos= new ArrayList<Grupo>();
 		this.setPlanEstudio(new PlanEstudio());
-	
-	}
-	
-	public static FTC getInstancia() {
-	    if (instancia == null) {
-	        instancia = new FTC();
-	        System.out.println("Se creo una instancia.");
-	    }
 
-	    return instancia;
 	}
-	
-	
+
+	public static FTC getInstancia() {
+		if (instancia == null) {
+			instancia = new FTC();
+			System.out.println("Se creo una instancia.");
+		}
+
+		return instancia;
+	}
+
+
 	public ArrayList<Grupo> getGrupos() {
 		return grupos;
 	}
@@ -85,30 +85,30 @@ public class FTC {
 	public void setPlanEstudio(PlanEstudio planEstudio) {
 		this.planEstudio = planEstudio;
 	}
-	
 
-	//Reporte2
+
+	//Reporte4
 
 
 
 	public ArrayList<PlanDocente> PlanDocentePorProfesor (Profesor profesor) {
-	ArrayList<PlanDocente>pD= new ArrayList<PlanDocente>();
-	for(int i=0; i<getPlanesDocentes().size(); i++){
-		if(getPlanesDocentes().get(i).getProfesor() == profesor){
-			pD.add(getPlanesDocentes().get(i));	
+		ArrayList<PlanDocente>pD= new ArrayList<PlanDocente>();
+		for(int i=0; i<getPlanesDocentes().size(); i++){
+			if(getPlanesDocentes().get(i).getProfesor() == profesor){
+				pD.add(getPlanesDocentes().get(i));	
+			}
 		}
+
+		return pD;
 	}
 
-	return pD;
-	}
-	
 
 	//Reporte1
 	public float calcularSalario(Profesor p){
 		float salariof = 0;
 		switch(p.getCategoriaCientifica()){
 		case MASTER:
-			 salariof=this.salarioXcategoriaDocente(p) + 380;
+			salariof=this.salarioXcategoriaDocente(p) + 380;
 			break;
 		case DOCTOR:
 			salariof=this.salarioXcategoriaDocente(p) + 550;
@@ -117,7 +117,7 @@ public class FTC {
 			salariof=this.salarioXcategoriaDocente(p);
 			break;
 		}
-		
+
 		return salariof;
 	}
 	//FuncionAux Reporte1
@@ -139,94 +139,104 @@ public class FTC {
 		}
 		return salario;
 	}
-	
-	
-	//Reporte4
-	
+
+
+	//Reporte2
+
 	public Object[][] NotasFinalesPorGrupo(Grupo grupo) {
 
-	    ArrayList<Object[]> filas = new ArrayList<Object[]>();
+		ArrayList<Object[]> filas = new ArrayList<Object[]>();
 
-	    for (int i = 0; i < grupo.getEstudiantes().size(); i++) {
+		for (int i = 0; i < grupo.getEstudiantes().size(); i++) {
 
-	        Estudiante estudiante = grupo.getEstudiantes().get(i);
+			Estudiante estudiante = grupo.getEstudiantes().get(i);
 
-	        for (int j = 0; j < estudiante.getEvaluaciones().size(); j++) {
+			for (int j = 0; j < estudiante.getEvaluaciones().size(); j++) {
 
-	            Evaluacion evaluacion = estudiante.getEvaluaciones().get(j);
+				Evaluacion evaluacion = estudiante.getEvaluaciones().get(j);
 
-	            String nombreEstudiante = estudiante.getNombre();
+				String nombreEstudiante = estudiante.getNombre();
 
-	            String nombreAsignatura = evaluacion.getAsignatura().getNombre();
+				String nombreAsignatura = evaluacion.getAsignatura().getNombre();
 
-	            int nota1 = evaluacion.getNota1();
-	            int nota2 = evaluacion.getNota2();
+				Nota nota1 = evaluacion.getNota1();
+				Nota nota2 = evaluacion.getNota2();
 
-	            int notaFinal;
+				int notaFinal;
 
-	            EstadoAsignatura estado = evaluacion.getEstadoAsignatura();
+				EstadoAsignatura estado = evaluacion.getEstadoAsignatura();
 
-	            if (estado == EstadoAsignatura.ABONADA) {
-	                notaFinal = 0;
-	            }
-	            else if (nota1 ==0 || nota2 == 0) {
-	                notaFinal = 2;
-	            }
-	            else if (nota1 == 5 && nota2 == 5) {
-	                notaFinal = 5;
-	            }
-	            else if (nota1 == 4 && nota2 == 5) {
-	                notaFinal = 5;
-	            }
-	            else if (nota1 == 3 && nota2 == 5) {
-	                notaFinal = 4;
-	            }
-	            else if (nota1 == 2 && nota2 == 5) {
-	                notaFinal = 3;
-	            }
-	            else if (nota1 == 4 && nota2 == 4) {
-	                notaFinal = 4;
-	            }
-	            else if (nota1 == 3 && nota2 == 4) {
-	                notaFinal = 3;
-	            }
-	            else if (nota1 == 2 && nota2 == 4) {
-	                notaFinal = 3;
-	            }
-	            else if (nota1 == 3 && nota2 == 3) {
-	                notaFinal = 3;
-	            }
-	            else if (nota1 == 2 && nota2 == 3) {
-	                notaFinal = 2;
-	            }
-	            else {
-	                notaFinal = 2;
-	            }
 
-	            Object[] fila = {
-	                nombreEstudiante,
-	                nombreAsignatura,
-	                nota1,
-	                nota2 == 0 ? "-" : nota2,
-	                estado == EstadoAsignatura.ABONADA ? "-" : notaFinal,
-	                estado.toString()
-	            };
+				if (nota1 == Nota.NE || nota2 == Nota.NE) {
+					notaFinal = 2;
+				}
+				else if (nota1 == Nota.CINCO && nota2 == Nota.CINCO) {
+					notaFinal = 5;
+				}
+				else if (nota1 == Nota.CUATRO && nota2 == Nota.CINCO) {
+					notaFinal = 5;
+				}
+				else if (nota1 == Nota.TRES && nota2 == Nota.CINCO) {
+					notaFinal = 4;
+				}
+				else if (nota1 == Nota.DOS && nota2 == Nota.CINCO) {
+					notaFinal = 3;
+				}
+				else if (nota1 == Nota.CUATRO && nota2 == Nota.CUATRO) {
+					notaFinal = 4;
+				}
+				else if (nota1 == Nota.TRES && nota2 == Nota.CUATRO) {
+					notaFinal = 3;
+				}
+				else if (nota1 == Nota.DOS && nota2 == Nota.CUATRO) {
+					notaFinal = 3;
+				}
+				else if (nota1 == Nota.TRES && nota2 == Nota.TRES) {
+					notaFinal = 3;
+				}
+				else if (nota1 == Nota.DOS && nota2 == Nota.TRES) {
+					notaFinal = 2;
+				}
+				else {
+					notaFinal = 2;
+				}
 
-	            filas.add(fila);
-	        }
-	    }
+				Object[] fila = {
+						nombreEstudiante,
+						nombreAsignatura,
+						nota1 == Nota.NE ? "-" : nota1,
+								nota2 == Nota.NE ? "-" : nota2,
+										estado == EstadoAsignatura.ABONADA ? "-" : notaFinal,
+												estado.toString()
+				};
 
-	    Object[][] tabla = new Object[filas.size()][6];
+				filas.add(fila);
+			}
+		}
 
-	    for (int i = 0; i < filas.size(); i++) {
-	        tabla[i] = filas.get(i);
-	    }
+		Object[][] tabla = new Object[filas.size()][6];
 
-	    return tabla;
-	}
-	
+		for (int i = 0; i < filas.size(); i++) {
+			tabla[i] = filas.get(i);
+		}
+
+		return tabla;
 	}
 
-	
 
+
+	//crear profesores
+
+	public void crearProfesor(String nombre, String ci, String direccion,
+			String centroLaboral, String organismoCentro, float salario,
+			CategoriaDocente categoriaDocente, CargoConsejo cargoConsejo,
+			CategoriaCientifica categoriaCientifica) {
+
+		Profesor nuevo = new Profesor(nombre, ci, direccion, centroLaboral,
+				organismoCentro, salario, categoriaDocente, cargoConsejo,
+				categoriaCientifica);
+
+		profesores.add(nuevo);
+	}
+}
 

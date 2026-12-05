@@ -5,16 +5,18 @@ import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.ArrayList;
 
-import logica.entidades.FTC;
-import logica.entidades.PlanDocente;
-import logica.entidades.Profesor;
+
+
+
+import logica.entidades.*;
 
 public class UtilesDeValidaciones {
+	static private UtilesDeValidaciones instancia = null;
 	public String validarCI(String ci){
-		
-		
+
+
 		//11 digitos,todos num,fecha nacimiento primeros 6 num, 7 siglo de nacimiento sigloxx=0-5, xxi=6-8,todos positivos,10 sexo par masc impar fem 0 es par
-		
+
 		if(ci == null){
 			throw new IllegalArgumentException("ERROR : El carnet de identidad no puede ser nulo.");
 		}if(ci.length() != 11){
@@ -28,30 +30,49 @@ public class UtilesDeValidaciones {
 			DateTimeFormatter formatter = DateTimeFormatter.ofPattern(ci).withResolverStyle(ResolverStyle.STRICT);
 			LocalDate.parse(ci,formatter);
 		}catch(DateTimeParseException e){
-			
+
 		}
-		
+
 		return ci;
 	}
-	
-	
 
 
+	public static UtilesDeValidaciones getInstancia() {
+		if (instancia == null) {
+			instancia = new UtilesDeValidaciones();
+			System.out.println("Se creo una instancia.");
+		}
 
-
-
-
-
-public ArrayList<PlanDocente> PlanDocentePorProfesor (Profesor profesor, FTC ftc) {
-ArrayList<PlanDocente>pD= new ArrayList<PlanDocente>();
-for(int i=0; i<ftc.getPlanesDocentes().size(); i++){
-	if(ftc.getPlanesDocentes().get(i).getProfesor()==profesor){
-		pD.add(ftc.getPlanesDocentes().get(i));	
+		return instancia;
 	}
+	public boolean validarEspacio(String str){
+		boolean valido=false;
+		if(!str.isEmpty() || !str.trim().isEmpty()){
+			valido=true;	
+		}
+		return valido;
+	}
+
+public boolean validarLetras(String str){
+	boolean valido=false;
+	if(str.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+")){
+		valido=true;
+	}
+	
+	
+	return valido;
 }
 
-return pD;
-}
+public boolean validarNuevo(String str, ArrayList<? extends Persona> arr){
+	boolean valido=true;
+	for(int i=0; i<arr.size(); i++){
+		if(arr.get(i).getNombre().equalsIgnoreCase(str)){
+			valido=false;
+			break;
+		}
+	}
+	return valido;
 }
 
 
+}

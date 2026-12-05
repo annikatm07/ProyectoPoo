@@ -1,6 +1,7 @@
 package interfaz;
 
 import java.awt.BorderLayout;
+
 import java.awt.FlowLayout;
 
 import javax.swing.JButton;
@@ -38,14 +39,18 @@ import java.util.ArrayList;
 import logica.entidades.Grupo;
 import logica.entidades.PlanDocente;
 import controladora.ControladoraReporte2;
+import logica.UtilesDeValidaciones;
+
 public class Reporte2 extends JDialog {
 
 	private final JPanel contentPanel = new JPanel();
 	private JTextField textField;
 	private ControladoraReporte2 reporte2;
+	private UtilesDeValidaciones util;
 	private JScrollPane scroll;
 	public Reporte2(ControladoraReporte2 objetoReporte) {
 		this.reporte2= objetoReporte;
+		this.util= new UtilesDeValidaciones();
 		setBounds(100, 100, 826, 610);
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBackground(new Color(230, 230, 250));
@@ -77,11 +82,12 @@ public class Reporte2 extends JDialog {
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				String nombre = textField.getText().trim();
-
-				if (nombre.isEmpty()) {
+				boolean valido=util.validarEspacio(nombre);
+				if (valido==false) {
 					JOptionPane.showMessageDialog(Reporte2.this,
-					        "Debe introducir un grupo");
+							"Debe introducir un grupo");
 				} else {
+					
 					Grupo grupo =reporte2.BuscarGrupo(nombre);
 				            
 				    if (grupo == null) {
