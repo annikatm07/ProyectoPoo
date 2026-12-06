@@ -14,7 +14,14 @@ import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.border.MatteBorder;
 
+import controladora.ControladoraGestion;
 import controladora.ControladoraReporte1;
+import controladora.ControladoraReporte2;
+import controladora.ControladoraReporte4;
+
+import javax.swing.border.BevelBorder;
+
+import logica.UtilesDeValidaciones;
 import controladora.ControladoraReporte3;
 
 public class Pantalla_Inicial extends JFrame {
@@ -48,6 +55,7 @@ public class Pantalla_Inicial extends JFrame {
 		contentPane.add(menuBar);
 		
 		JMenu mnReportes = new JMenu("Reportes");
+		mnReportes.setBorder(new BevelBorder(BevelBorder.LOWERED, SystemColor.windowBorder, null, null, null));
 		mnReportes.setFont(new Font("Ravie", Font.PLAIN, 18));
 		menuBar.add(mnReportes);
 		
@@ -65,7 +73,9 @@ public class Pantalla_Inicial extends JFrame {
 		JMenuItem menuItem = new JMenuItem("2-Mostrar notas finales...\r\n");
 		menuItem.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				
+				 Reporte2 ventana = new Reporte2(new ControladoraReporte2());
+			        ventana.setLocationRelativeTo(null);
+			        ventana.setVisible(true);		
 			}
 		});
 		menuItem.setToolTipText("Mostrar las notas finales por asignatura de un grupo de estudiantes");
@@ -85,15 +95,30 @@ public class Pantalla_Inicial extends JFrame {
 		mnReportes.add(menuItem_1);
 		
 		JMenuItem menuItem_9 = new JMenuItem("4-Mostrar la planificaci\u00F3n...");
+		menuItem_9.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				 Reporte4 ventana = new Reporte4(new ControladoraReporte4(), new UtilesDeValidaciones());
+			        ventana.setLocationRelativeTo(null);
+			        ventana.setVisible(true);
+			}
+		});
 		menuItem_9.setToolTipText("Mostrar la planificaci\u00F3n docente por profesor");
 		menuItem_9.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnReportes.add(menuItem_9);
 		
 		JMenu mnGestin = new JMenu("Gesti\u00F3n");
+		mnGestin.setBorder(new BevelBorder(BevelBorder.LOWERED, SystemColor.windowBorder, null, null, null));
 		mnGestin.setFont(new Font("Ravie", Font.PLAIN, 18));
 		menuBar.add(mnGestin);
 		
 		JMenuItem menuItem_2 = new JMenuItem("Profesor");
+		menuItem_2.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				GestionProfesor ventana= new GestionProfesor(new ControladoraGestion(),new UtilesDeValidaciones(),new ControladoraReporte4());
+				ventana.setVisible(true);
+				
+			}
+		});
 		menuItem_2.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnGestin.add(menuItem_2);
 		

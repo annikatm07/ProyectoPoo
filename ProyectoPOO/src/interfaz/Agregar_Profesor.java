@@ -16,7 +16,7 @@ import javax.swing.JTextField;
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
 
-import controladora.ControladoraAgregar;
+import controladora.ControladoraGestion;
 
 import java.awt.Font;
 import java.awt.event.ActionEvent;
@@ -42,12 +42,12 @@ public class Agregar_Profesor extends JDialog {
 	private JComboBox comboBox;
 	private JComboBox comboBox_1;
 	private JComboBox comboBox_2;
-	private ControladoraAgregar control;
+	private ControladoraGestion control;
 	private JTextField textField_5;
 
 
 	public Agregar_Profesor() {
-		this.control = new ControladoraAgregar();
+		this.control = new ControladoraGestion();
 		comboBox = new JComboBox();
 		comboBox_1 = new JComboBox();
 		comboBox_2 = new JComboBox();
@@ -182,8 +182,8 @@ public class Agregar_Profesor extends JDialog {
 		comboBox_2.setBounds(483, 389, 274, 26);
 		contentPanel.add(comboBox_2);
 
-		JButton button = new JButton("Aceptar");
-		button.addActionListener(new ActionListener() {
+		JButton btnGuardar = new JButton("Guardar");
+		btnGuardar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 
 				String categoria = (String) comboBox.getSelectedItem();
@@ -299,9 +299,9 @@ public class Agregar_Profesor extends JDialog {
 			}
 		});
 
-		button.setFont(new Font("Sylfaen", Font.PLAIN, 16));
-		button.setBounds(675, 474, 115, 29);
-		contentPanel.add(button);
+		btnGuardar.setFont(new Font("Sylfaen", Font.PLAIN, 16));
+		btnGuardar.setBounds(675, 474, 115, 29);
+		contentPanel.add(btnGuardar);
 
 		JButton button_1 = new JButton("Cancelar");
 		button_1.addActionListener(new ActionListener() {

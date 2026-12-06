@@ -1,10 +1,12 @@
 package controladora;
 
+import java.util.ArrayList;
+
 import logica.entidades.*;
 import logica.enumerados.*;
 import logica.UtilesDeValidaciones;
 
-public class ControladoraAgregar {
+public class ControladoraGestion {
 
 
 	public void crearProfesor(String nombre, String ci, String direccion,
@@ -17,13 +19,18 @@ public class ControladoraAgregar {
                 cargoConsejo, categoriaCientifica);
     }
 	
-	public boolean comprobarNuevo(String str){//no terminado
-		boolean valido=false;
-		valido=UtilesDeValidaciones.
+	//public boolean comprobarNuevo(String str){//no terminado
+		//boolean valido=false;
+		//valido=UtilesDeValidaciones.
 		
 		
-		return valido;
-	}
+		//return valido;
+	//}
 	
+	public ArrayList<Profesor> obtenerProfesores(){
+		ArrayList<Profesor> profesores = FTC.getInstancia().getProfesores();
+		return profesores;
+	}
+
 }
 

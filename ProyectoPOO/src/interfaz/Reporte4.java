@@ -1,7 +1,6 @@
 package interfaz;
 
 import java.awt.BorderLayout;
-
 import java.awt.FlowLayout;
 
 import javax.swing.JButton;
@@ -29,6 +28,7 @@ import java.util.ArrayList;
 import javax.swing.JScrollPane;
 
 import logica.entidades.PlanDocente;
+import logica.entidades.Profesor;
 import controladora.ControladoraReporte4;
 import logica.UtilesDeValidaciones;
 public class Reporte4 extends JDialog {
@@ -43,10 +43,10 @@ public class Reporte4 extends JDialog {
 
 
 
-	public Reporte4(ControladoraReporte4 objetoReporte) {
+	public Reporte4(ControladoraReporte4 objetoReporte, UtilesDeValidaciones objeto) {
 		this.reporte4= objetoReporte;
-		this.util= new UtilesDeValidaciones();
-		
+		this.util= objeto;
+
 		setBounds(100, 100, 825, 617);
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBackground(new Color(230, 230, 250));
@@ -79,33 +79,39 @@ public class Reporte4 extends JDialog {
 							"Debe introducir el nombre de un profesor");
 				} else {
 					valido=util.validarLetras(nombre);
-					if(valido=false){
+					if(valido==false){
 						JOptionPane.showMessageDialog(Reporte4.this,
 								"Un nombre no puede contener n\u00fameros");
-					}
-					ArrayList<PlanDocente> planes =
-							reporte4.reportePorProfesor(nombre);
 
-					if (planes == null) {
-						JOptionPane.showMessageDialog(Reporte4.this,
-								"El profesor no existe");
-					} else if (planes.isEmpty()) {
-						JOptionPane.showMessageDialog(Reporte4.this,
-								"El profesor no tiene planes docentes");
-					} else {
-						DefaultTableModel modelo =
-								(DefaultTableModel) tablaPlanes.getModel();
+					}else{
+						Profesor p= reporte4.buscarProfesor(nombre);
 
-						modelo.setRowCount(0);
+						if (p == null) {
+							JOptionPane.showMessageDialog(Reporte4.this,
+									"El profesor no existe");
+						} else {
+							ArrayList<PlanDocente> planes =
+									reporte4.reportePorProfesor(nombre);
 
-						for (int i = 0; i < planes.size(); i++) {
-							PlanDocente p = planes.get(i);
+							if (planes.isEmpty()) {
+								JOptionPane.showMessageDialog(Reporte4.this,
+										"El profesor no tiene planes docentes");
+							} else {
+								DefaultTableModel modelo =
+										(DefaultTableModel) tablaPlanes.getModel();
 
-							modelo.addRow(new Object[] {
-									p.getSemestre(),
-									p.getAsignatura().getNombre(),
-									p.getGrupo().getNombre()
-							});
+								modelo.setRowCount(0);
+
+								for (int i = 0; i < planes.size(); i++) {
+									PlanDocente pl = planes.get(i);
+
+									modelo.addRow(new Object[] {
+											pl.getSemestre(),
+											pl.getAsignatura().getNombre(),
+											pl.getGrupo().getNombre()
+									});
+								}
+							}
 						}
 					}
 				}

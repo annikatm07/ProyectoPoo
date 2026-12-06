@@ -32,7 +32,7 @@ public class UtilesDeValidaciones {
 
 public boolean validarLetras(String str){
 	boolean valido=false;
-	if(str.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+")){
+	if(str.matches("[a-zA-ZÃ¡Ã©Ã­Ã³ÃºÃÃ‰ÃÃ“ÃšÃ±Ã‘ ]+")){
 		valido=true;
 	}
 	
