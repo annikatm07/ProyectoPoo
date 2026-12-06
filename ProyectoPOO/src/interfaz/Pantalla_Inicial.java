@@ -22,6 +22,7 @@ import controladora.ControladoraReporte4;
 import javax.swing.border.BevelBorder;
 
 import logica.UtilesDeValidaciones;
+import controladora.ControladoraReporte3;
 
 public class Pantalla_Inicial extends JFrame {
 
@@ -82,6 +83,13 @@ public class Pantalla_Inicial extends JFrame {
 		mnReportes.add(menuItem);
 		
 		JMenuItem menuItem_1 = new JMenuItem("3-Mostrar estudiantes...");
+		menuItem_1.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				Reporte3 ventana = new Reporte3(null, new ControladoraReporte3());
+		        ventana.setLocationRelativeTo(null);
+		        ventana.setVisible(true);
+			}
+		});
 		menuItem_1.setToolTipText("Mostrar estudiantes agrupados por cantidad de asignaturas de arrastre");
 		menuItem_1.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnReportes.add(menuItem_1);

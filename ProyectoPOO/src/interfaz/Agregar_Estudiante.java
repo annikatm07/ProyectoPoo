@@ -118,10 +118,5 @@ public class Agregar_Estudiante extends JDialog {
 		lblAoAcadmico.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		lblAoAcadmico.setBounds(427, 168, 152, 20);
 		contentPanel.add(lblAoAcadmico);
-		
-		JLabel lblEvaluacines = new JLabel("Evaluaci\u00F3n(es):");
-		lblEvaluacines.setFont(new Font("Sylfaen", Font.PLAIN, 18));
-		lblEvaluacines.setBounds(423, 253, 115, 20);
-		contentPanel.add(lblEvaluacines);
 	}
 }

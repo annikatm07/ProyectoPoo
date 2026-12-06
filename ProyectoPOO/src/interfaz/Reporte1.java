@@ -26,6 +26,8 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.JScrollPane;
 
 import logica.entidades.Profesor;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class Reporte1 extends JDialog {
 
@@ -50,7 +52,7 @@ public class Reporte1 extends JDialog {
 		contentPanel.add(lblMostrarNminaDel);
 		
 		JScrollPane scrollPane = new JScrollPane();
-		scrollPane.setBounds(76, 154, 685, 364);
+		scrollPane.setBounds(37, 102, 724, 348);
 		contentPanel.add(scrollPane);
 		
 		tablaNomina = new JTable();
@@ -62,6 +64,16 @@ public class Reporte1 extends JDialog {
 			}
 		));
 		scrollPane.setViewportView(tablaNomina);
+		
+		JButton button = new JButton("Atr\u00E1s");
+		button.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				dispose();
+			}
+		});
+		button.setFont(new Font("Sylfaen", Font.PLAIN, 16));
+		button.setBounds(637, 505, 115, 29);
+		contentPanel.add(button);
 		javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tablaNomina.getModel();
 		modelo.setRowCount(0);
 		ArrayList<Profesor> lista = controlR1.obtenerProfesores();
