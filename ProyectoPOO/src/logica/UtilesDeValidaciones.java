@@ -37,14 +37,6 @@ public class UtilesDeValidaciones {
 	}
 
 
-	public static UtilesDeValidaciones getInstancia() {
-		if (instancia == null) {
-			instancia = new UtilesDeValidaciones();
-			System.out.println("Se creo una instancia.");
-		}
-
-		return instancia;
-	}
 	public boolean validarEspacio(String str){
 		boolean valido=false;
 		if(!str.isEmpty() || !str.trim().isEmpty()){
