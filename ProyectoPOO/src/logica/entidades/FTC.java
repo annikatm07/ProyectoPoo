@@ -19,7 +19,6 @@ public class FTC {
 		estudiantes= new ArrayList<Estudiante>();
 		grupos= new ArrayList<Grupo>();
 		this.setPlanEstudio(new PlanEstudio());
-
 	}
 
 	public static FTC getInstancia() {
@@ -27,57 +26,69 @@ public class FTC {
 			instancia = new FTC();
 			System.out.println("Se creo una instancia.");
 		}
-
 		return instancia;
 	}
-
 
 	public ArrayList<Grupo> getGrupos() {
 		return grupos;
 	}
+	
 	public void setGrupos(ArrayList<Grupo> grupos) {
 		this.grupos = grupos;
 	}
+	
 	public void agregarGrupo(Grupo grupo){
 		grupos.add(grupo);
 	}
+	
 	public ArrayList<Estudiante> getEstudiantes() {
 		return estudiantes;
 	}
+	
 	public void setEstudiantes(ArrayList<Estudiante> estudiantes) {
 		this.estudiantes = estudiantes;
 	}
+	
 	public void agregarEstudiante(Estudiante estudiante){
 		estudiantes.add(estudiante);
 	}
+	
 	public ArrayList<Profesor> getProfesores() {
 		return profesores;
 	}
+	
 	public void setProfesores(ArrayList<Profesor> profesores) {
 		this.profesores = profesores;
 	}
+	
 	public void agregarProfesor(Profesor profesor){
 		this.profesores.add(profesor);
 	}
+	
 	public ArrayList<NoDocente> getNoDocentes() {
 		return noDocentes;
 	}
+	
 	public void setNoDocentes(ArrayList<NoDocente> noDocentes) {
 		this.noDocentes = noDocentes;
 	}
+	
 	public void agregarNoDocente(NoDocente noDocente){
 		noDocentes.add(noDocente);
 	}
+	
 	public ArrayList<PlanDocente> getPlanesDocentes() {
 		return planesDocentes;
 	}
+	
 	public void setPlanesDocentes(ArrayList<PlanDocente> planesDocentes) {
 		this.planesDocentes = planesDocentes;
 	}
+	
 	public void agregarPlanDocente(PlanDocente planDocente){
 		planesDocentes.add(planDocente);
 	}
-
+	
 	public PlanEstudio getPlanEstudio() {
 		return planEstudio;
 	}
@@ -86,11 +97,7 @@ public class FTC {
 		this.planEstudio = planEstudio;
 	}
 
-
 	//Reporte4
-
-
-
 	public ArrayList<PlanDocente> PlanDocentePorProfesor (Profesor profesor) {
 		ArrayList<PlanDocente>pD= new ArrayList<PlanDocente>();
 		for(int i=0; i<getPlanesDocentes().size(); i++){
@@ -98,10 +105,8 @@ public class FTC {
 				pD.add(getPlanesDocentes().get(i));	
 			}
 		}
-
 		return pD;
 	}
-
 
 	//Reporte1
 	public float calcularSalario(Profesor p){
@@ -117,9 +122,9 @@ public class FTC {
 			salariof=this.salarioXcategoriaDocente(p);
 			break;
 		}
-
 		return salariof;
 	}
+	
 	//FuncionAux Reporte1
 	public float salarioXcategoriaDocente(Profesor p){
 		float salario = 0;
@@ -140,33 +145,19 @@ public class FTC {
 		return salario;
 	}
 
-
 	//Reporte2
-
 	public Object[][] NotasFinalesPorGrupo(Grupo grupo) {
-
 		ArrayList<Object[]> filas = new ArrayList<Object[]>();
-
 		for (int i = 0; i < grupo.getEstudiantes().size(); i++) {
-
 			Estudiante estudiante = grupo.getEstudiantes().get(i);
-
 			for (int j = 0; j < estudiante.getEvaluaciones().size(); j++) {
-
 				Evaluacion evaluacion = estudiante.getEvaluaciones().get(j);
-
 				String nombreEstudiante = estudiante.getNombre();
-
 				String nombreAsignatura = evaluacion.getAsignatura().getNombre();
-
 				Nota nota1 = evaluacion.getNota1();
 				Nota nota2 = evaluacion.getNota2();
-
 				int notaFinal;
-
 				EstadoAsignatura estado = evaluacion.getEstadoAsignatura();
-
-
 				if (nota1 == Nota.NE || nota2 == Nota.NE) {
 					notaFinal = 2;
 				}
@@ -209,34 +200,56 @@ public class FTC {
 										estado == EstadoAsignatura.ABONADA ? "-" : notaFinal,
 												estado.toString()
 				};
-
 				filas.add(fila);
 			}
 		}
-
 		Object[][] tabla = new Object[filas.size()][6];
-
 		for (int i = 0; i < filas.size(); i++) {
 			tabla[i] = filas.get(i);
 		}
-
 		return tabla;
 	}
 
-
-
 	//crear profesores
-
 	public void crearProfesor(String nombre, String ci, String direccion,
 			String centroLaboral, String organismoCentro, float salario,
 			CategoriaDocente categoriaDocente, CargoConsejo cargoConsejo,
 			CategoriaCientifica categoriaCientifica) {
-
 		Profesor nuevo = new Profesor(nombre, ci, direccion, centroLaboral,
 				organismoCentro, salario, categoriaDocente, cargoConsejo,
 				categoriaCientifica);
-
 		profesores.add(nuevo);
+	}
+//	Reporte3
+	public ArrayList<ArrayList<Estudiante>> agruparEstXcantArrastres() {
+		ArrayList<ArrayList<Estudiante>> estudiantesA = new ArrayList<>();
+		ArrayList <Estudiante> lista1 = new ArrayList<>();
+		ArrayList <Estudiante> lista2 = new ArrayList<>();
+		ArrayList <Estudiante> lista3 = new ArrayList<>();
+		int cantidadArrastres;
+		for(Estudiante e : this.getEstudiantes()){
+			cantidadArrastres = 0;
+			for(Evaluacion eval : e.getEvaluaciones()){
+				if(eval.getEstadoAsignatura() == EstadoAsignatura.ARRASTRE){
+					cantidadArrastres++;
+				}
+				switch(cantidadArrastres){
+				case 0 :
+					lista1.add(e);
+					break;
+				case 1 :
+					lista2.add(e);
+					break;
+				case 2 :
+					lista3.add(e);
+					break;
+				}
+			}
+		}
+		estudiantesA.add(lista1);
+		estudiantesA.add(lista2);
+		estudiantesA.add(lista3);
+		return estudiantesA;
 	}
 }
 

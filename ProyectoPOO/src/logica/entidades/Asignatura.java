@@ -1,36 +1,45 @@
 package logica.entidades;
 
+import logica.enumerados.AñoAcademico;
+import logica.enumerados.Semestre;
+
 public class Asignatura {
 	private String nombre;
-	private int año;
-	private int semestre;
+	private AñoAcademico año;
+	private Semestre semestre;
 	private int horasClase;
-	public String getNombre() {
-		return nombre;
-	}
 	
-	public Asignatura(String nombre, int año, int semestre, int horasClase) {
+	public Asignatura(String nombre, AñoAcademico año, Semestre semestre, int horasClase) {
 		this.setNombre(nombre);
 		this.setAño(año);
 		this.setSemestre(semestre);
 		this.setHorasClase(horasClase);
 	}
 	
+	public String getNombre() {
+		return nombre;
+	}
+	
 	public void setNombre(String nombre) {
 		this.nombre = nombre;
 	}
-	public int getAño() {
+	
+	public AñoAcademico getAño() {
 		return año;
 	}
-	public void setAño(int año) {
+
+	public void setAño(AñoAcademico año) {
 		this.año = año;
 	}
-	public int getSemestre() {
+
+	public Semestre getSemestre() {
 		return semestre;
 	}
-	public void setSemestre(int semestre) {
+
+	public void setSemestre(Semestre semestre) {
 		this.semestre = semestre;
 	}
+
 	public int getHorasClase() {
 		return horasClase;
 	}
