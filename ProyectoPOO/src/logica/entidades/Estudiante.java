@@ -3,15 +3,15 @@ package logica.entidades;
 import java.util.ArrayList;
 
 import logica.entidades.*;
-import logica.enumerados.AñoAcademico;
+import logica.enumerados.AnnoAcademico;
 
 public class Estudiante extends Persona {
 	private String centroLaboral;
-	private AñoAcademico año;
+	private AnnoAcademico año;
 	private String organismoCentro;
 	private ArrayList<Evaluacion>evaluaciones;
 	
-	public Estudiante(String nombre, String ci, String direccion, String centroLaboral, AñoAcademico año, String organismoCentro){
+	public Estudiante(String nombre, String ci, String direccion, String centroLaboral, AnnoAcademico año, String organismoCentro){
 		super(nombre, ci, direccion);
 		this.setCentroLaboral(centroLaboral);
 		this.setAño(año);
@@ -27,11 +27,11 @@ public class Estudiante extends Persona {
 		this.centroLaboral = centroLaboral;
 	}
 	
-	public AñoAcademico getAño() {
+	public AnnoAcademico getAño() {
 		return año;
 	}
 	
-	public void setAño(AñoAcademico año) {
+	public void setAño(AnnoAcademico año) {
 		this.año = año;
 	}
 	

@@ -1,6 +1,6 @@
 package logica.enumerados;
 
-public enum AñoAcademico {
+public enum AnnoAcademico {
 	PRIMERO,
 	SEGUNDO,
 	TERCERO,
