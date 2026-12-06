@@ -1,13 +1,20 @@
-import java.util.ArrayList;
+import interfaz.Pantalla_Principal;
 
 import java.awt.EventQueue;
 import java.util.ArrayList;
 
-import logica.entidades.*;
-import interfaz.Pantalla_Principal;
-
-import logica.entidades.*;
-import logica.enumerados.*;
+import logica.entidades.Asignatura;
+import logica.entidades.Estudiante;
+import logica.entidades.Evaluacion;
+import logica.entidades.FTC;
+import logica.entidades.Grupo;
+import logica.entidades.PlanDocente;
+import logica.entidades.Profesor;
+import logica.enumerados.CargoConsejo;
+import logica.enumerados.CategoriaCientifica;
+import logica.enumerados.CategoriaDocente;
+import logica.enumerados.EstadoAsignatura;
+import logica.enumerados.Nota;
 public class main {
 
 

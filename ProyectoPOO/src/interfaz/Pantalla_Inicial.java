@@ -1,0 +1,117 @@
+package interfaz;
+
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.SystemColor;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JPanel;
+import javax.swing.border.MatteBorder;
+
+import controladora.ControladoraReporte1;
+import controladora.ControladoraReporte2;
+
+public class Pantalla_Inicial extends JFrame {
+
+	private JPanel contentPane;
+
+	/**
+	 * Create the frame.
+	 */
+	public Pantalla_Inicial() {
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 790, 600);
+		contentPane = new JPanel();
+		contentPane.setBackground(new Color(230, 230, 250));
+		contentPane.setBorder(new MatteBorder(2, 2, 2, 2, (Color) SystemColor.controlShadow));
+		setContentPane(contentPane);
+		contentPane.setLayout(null);
+		
+		JLabel label = new JLabel("Control App");
+		label.setFont(new Font("Ravie", Font.ITALIC, 34));
+		label.setBounds(244, 229, 291, 76);
+		contentPane.add(label);
+		
+		JLabel label_1 = new JLabel("Cujae");
+		label_1.setFont(new Font("Chiller", Font.ITALIC, 49));
+		label_1.setBounds(647, 480, 101, 60);
+		contentPane.add(label_1);
+		
+		JMenuBar menuBar = new JMenuBar();
+		menuBar.setBounds(0, 0, 772, 26);
+		contentPane.add(menuBar);
+		
+		JMenu mnReportes = new JMenu("Reportes");
+		mnReportes.setFont(new Font("Ravie", Font.PLAIN, 18));
+		menuBar.add(mnReportes);
+		
+		JMenuItem mntmNewMenuItem = new JMenuItem("1-Mostrar n\u00F3mina");
+		mntmNewMenuItem.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				Reporte1 ventana = new Reporte1(null, new ControladoraReporte1());
+		        ventana.setLocationRelativeTo(null);
+		        ventana.setVisible(true);
+			}
+		});
+		mntmNewMenuItem.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnReportes.add(mntmNewMenuItem);
+		
+		JMenuItem menuItem = new JMenuItem("2-Mostrar notas finales...\r\n");
+		menuItem.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				
+			}
+		});
+		menuItem.setToolTipText("Mostrar las notas finales por asignatura de un grupo de estudiantes");
+		menuItem.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnReportes.add(menuItem);
+		
+		JMenuItem menuItem_1 = new JMenuItem("3-Mostrar estudiantes...");
+		menuItem_1.setToolTipText("Mostrar estudiantes agrupados por cantidad de asignaturas de arrastre");
+		menuItem_1.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnReportes.add(menuItem_1);
+		
+		JMenuItem menuItem_9 = new JMenuItem("4-Mostrar la planificaci\u00F3n...");
+		menuItem_9.setToolTipText("Mostrar la planificaci\u00F3n docente por profesor");
+		menuItem_9.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnReportes.add(menuItem_9);
+		
+		JMenu mnGestin = new JMenu("Gesti\u00F3n");
+		mnGestin.setFont(new Font("Ravie", Font.PLAIN, 18));
+		menuBar.add(mnGestin);
+		
+		JMenuItem menuItem_2 = new JMenuItem("Profesor");
+		menuItem_2.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnGestin.add(menuItem_2);
+		
+		JMenuItem menuItem_3 = new JMenuItem("Estudiante");
+		menuItem_3.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnGestin.add(menuItem_3);
+		
+		JMenuItem menuItem_4 = new JMenuItem("NoDocente");
+		menuItem_4.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnGestin.add(menuItem_4);
+		
+		JMenuItem menuItem_5 = new JMenuItem("Grupo");
+		menuItem_5.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnGestin.add(menuItem_5);
+		
+		JMenuItem menuItem_6 = new JMenuItem("PlanDocente");
+		menuItem_6.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnGestin.add(menuItem_6);
+		
+		JMenuItem menuItem_7 = new JMenuItem("PlanEstudio");
+		menuItem_7.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnGestin.add(menuItem_7);
+		
+		JMenuItem menuItem_8 = new JMenuItem("Asignatura");
+		menuItem_8.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnGestin.add(menuItem_8);
+	}
+}
