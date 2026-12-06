@@ -17,7 +17,7 @@ public class ControladoraAgregar {
                 cargoConsejo, categoriaCientifica);
     }
 	
-	public boolean comprobarNuevo(String str){
+	public boolean comprobarNuevo(String str){//no terminado
 		boolean valido=false;
 		valido=UtilesDeValidaciones.
 		
