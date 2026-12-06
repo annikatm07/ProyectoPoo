@@ -1,3 +1,4 @@
+import interfaz.Pantalla_Inicial;
 import interfaz.Pantalla_Principal;
 
 import java.awt.EventQueue;
@@ -337,7 +338,7 @@ public static void main(String[] args) {
     EventQueue.invokeLater(new Runnable() {
         public void run() {
             try {
-                Pantalla_Principal frame = new Pantalla_Principal();
+                Pantalla_Inicial frame = new Pantalla_Inicial();
                 frame.setLocationRelativeTo(null);
                 frame.setVisible(true);
             } catch (Exception e) {
