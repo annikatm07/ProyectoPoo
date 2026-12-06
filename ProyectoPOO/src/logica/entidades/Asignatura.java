@@ -1,17 +1,17 @@
 package logica.entidades;
 
-import logica.enumerados.AñoAcademico;
+import logica.enumerados.AnnoAcademico;
 import logica.enumerados.Semestre;
 
 public class Asignatura {
 	private String nombre;
-	private AñoAcademico año;
+	private AnnoAcademico año;
 	private Semestre semestre;
 	private int horasClase;
 	
-	public Asignatura(String nombre, AñoAcademico año, Semestre semestre, int horasClase) {
+	public Asignatura(String nombre, AnnoAcademico año, Semestre semestre, int horasClase) {
 		this.setNombre(nombre);
-		this.setAño(año);
+		this.setAnno(año);
 		this.setSemestre(semestre);
 		this.setHorasClase(horasClase);
 	}
@@ -24,11 +24,11 @@ public class Asignatura {
 		this.nombre = nombre;
 	}
 	
-	public AñoAcademico getAño() {
+	public AnnoAcademico getAño() {
 		return año;
 	}
 
-	public void setAño(AñoAcademico año) {
+	public void setAnno(AnnoAcademico año) {
 		this.año = año;
 	}
 

@@ -10,7 +10,7 @@ import logica.entidades.FTC;
 import logica.entidades.Grupo;
 import logica.entidades.PlanDocente;
 import logica.entidades.Profesor;
-import logica.enumerados.AñoAcademico;
+import logica.enumerados.AnnoAcademico;
 import logica.enumerados.CargoConsejo;
 import logica.enumerados.CategoriaCientifica;
 import logica.enumerados.CategoriaDocente;
@@ -50,27 +50,27 @@ public static void main(String[] args) {
 
     // ASIGNATURAS
 
-    Asignatura a1 = new Asignatura("Programacion I",AñoAcademico.PRIMERO, Semestre.PRIMER, 64);
-    Asignatura a2 = new Asignatura("Matematica I", AñoAcademico.PRIMERO, Semestre.PRIMER, 48);
-    Asignatura a3 = new Asignatura("Matematica Discreta", AñoAcademico.PRIMERO, Semestre.PRIMER, 34);
-    Asignatura a4 = new Asignatura("Educacion Fisica I", AñoAcademico.PRIMERO, Semestre.PRIMER, 22);
-    Asignatura a5 = new Asignatura("Introduccion a la Informatica", AñoAcademico.PRIMERO, Semestre.SEGUNDO, 48);
-    Asignatura a6 = new Asignatura("Programacion II", AñoAcademico.PRIMERO, Semestre.SEGUNDO, 64);
-    Asignatura a7 = new Asignatura("Algebra", AñoAcademico.PRIMERO, Semestre.SEGUNDO, 48);
-    Asignatura a8 = new Asignatura("Fisica I", AñoAcademico.PRIMERO, Semestre.SEGUNDO, 48);
-    Asignatura a9 = new Asignatura("Programacion III", AñoAcademico.SEGUNDO, Semestre.PRIMER, 64);
-    Asignatura a10 = new Asignatura("Base de Datos", AñoAcademico.SEGUNDO, Semestre.PRIMER, 64);
-    Asignatura a11 = new Asignatura("Estructuras de Datos", AñoAcademico.SEGUNDO, Semestre.PRIMER, 48);
-    Asignatura a12 = new Asignatura("Sistemas Operativos", AñoAcademico.SEGUNDO, Semestre.SEGUNDO, 48);
-    Asignatura a13 = new Asignatura("Ingenieria de Software", AñoAcademico.TERCERO, Semestre.PRIMER, 64);
-    Asignatura a14 = new Asignatura("Redes de Computadoras", AñoAcademico.TERCERO, Semestre.PRIMER, 48);
-    Asignatura a15 = new Asignatura("Inteligencia Artificial", AñoAcademico.CUARTO, Semestre.SEGUNDO, 64);
-    Asignatura a16 = new Asignatura("Arquitectura de Computadoras", AñoAcademico.CUARTO, Semestre.PRIMER, 64);
-    Asignatura a17 = new Asignatura("Seguridad Informatica", AñoAcademico.CUARTO, Semestre.SEGUNDO, 48);
-    Asignatura a18 = new Asignatura("Gestion de Proyectos Informaticos", AñoAcademico.CUARTO, Semestre.PRIMER, 48);
-    Asignatura a19 = new Asignatura("Auditoria Informatica", AñoAcademico.CUARTO, Semestre.SEGUNDO, 48);
-    Asignatura a20 = new Asignatura("Inteligencia de Negocios", AñoAcademico.QUINTO, Semestre.SEGUNDO, 64);
-    Asignatura a21 = new Asignatura("Practica Profesional", AñoAcademico.SEXTO, Semestre.SEGUNDO, 96);
+    Asignatura a1 = new Asignatura("Programacion I",AnnoAcademico.PRIMERO, Semestre.PRIMER, 64);
+    Asignatura a2 = new Asignatura("Matematica I", AnnoAcademico.PRIMERO, Semestre.PRIMER, 48);
+    Asignatura a3 = new Asignatura("Matematica Discreta", AnnoAcademico.PRIMERO, Semestre.PRIMER, 34);
+    Asignatura a4 = new Asignatura("Educacion Fisica I", AnnoAcademico.PRIMERO, Semestre.PRIMER, 22);
+    Asignatura a5 = new Asignatura("Introduccion a la Informatica", AnnoAcademico.PRIMERO, Semestre.SEGUNDO, 48);
+    Asignatura a6 = new Asignatura("Programacion II", AnnoAcademico.PRIMERO, Semestre.SEGUNDO, 64);
+    Asignatura a7 = new Asignatura("Algebra", AnnoAcademico.PRIMERO, Semestre.SEGUNDO, 48);
+    Asignatura a8 = new Asignatura("Fisica I", AnnoAcademico.PRIMERO, Semestre.SEGUNDO, 48);
+    Asignatura a9 = new Asignatura("Programacion III", AnnoAcademico.SEGUNDO, Semestre.PRIMER, 64);
+    Asignatura a10 = new Asignatura("Base de Datos", AnnoAcademico.SEGUNDO, Semestre.PRIMER, 64);
+    Asignatura a11 = new Asignatura("Estructuras de Datos", AnnoAcademico.SEGUNDO, Semestre.PRIMER, 48);
+    Asignatura a12 = new Asignatura("Sistemas Operativos", AnnoAcademico.SEGUNDO, Semestre.SEGUNDO, 48);
+    Asignatura a13 = new Asignatura("Ingenieria de Software", AnnoAcademico.TERCERO, Semestre.PRIMER, 64);
+    Asignatura a14 = new Asignatura("Redes de Computadoras", AnnoAcademico.TERCERO, Semestre.PRIMER, 48);
+    Asignatura a15 = new Asignatura("Inteligencia Artificial", AnnoAcademico.CUARTO, Semestre.SEGUNDO, 64);
+    Asignatura a16 = new Asignatura("Arquitectura de Computadoras", AnnoAcademico.CUARTO, Semestre.PRIMER, 64);
+    Asignatura a17 = new Asignatura("Seguridad Informatica", AnnoAcademico.CUARTO, Semestre.SEGUNDO, 48);
+    Asignatura a18 = new Asignatura("Gestion de Proyectos Informaticos", AnnoAcademico.CUARTO, Semestre.PRIMER, 48);
+    Asignatura a19 = new Asignatura("Auditoria Informatica", AnnoAcademico.CUARTO, Semestre.SEGUNDO, 48);
+    Asignatura a20 = new Asignatura("Inteligencia de Negocios", AnnoAcademico.QUINTO, Semestre.SEGUNDO, 64);
+    Asignatura a21 = new Asignatura("Practica Profesional", AnnoAcademico.SEXTO, Semestre.SEGUNDO, 96);
 
     
  // ==========================================
@@ -78,7 +78,7 @@ public static void main(String[] args) {
  // ==========================================
 
     // ESTUDIANTE 1
-    Estudiante e1 = new Estudiante("Daniel Perez", "05010100111", "La Lisa", "ETECSA", AñoAcademico.PRIMERO, "MINCOM");
+    Estudiante e1 = new Estudiante("Daniel Perez", "05010100111", "La Lisa", "ETECSA", AnnoAcademico.PRIMERO, "MINCOM");
 
     e1.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CINCO, EstadoAsignatura.NORMAL, a1));
     e1.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CINCO, EstadoAsignatura.NORMAL, a2));
@@ -86,7 +86,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 2
-    Estudiante e2 = new Estudiante("Laura Garcia", "05020200222", "Playa", "CUPET", AñoAcademico.PRIMERO, "MINEM");
+    Estudiante e2 = new Estudiante("Laura Garcia", "05020200222", "Playa", "CUPET", AnnoAcademico.PRIMERO, "MINEM");
 
     e2.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.CUATRO, EstadoAsignatura.NORMAL, a1));
     e2.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.NE, EstadoAsignatura.NORMAL, a2));
@@ -94,7 +94,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 3
-    Estudiante e3 = new Estudiante("Andres Lopez", "05030300333", "Vedado", "Correos", AñoAcademico.PRIMERO, "MINCOM");
+    Estudiante e3 = new Estudiante("Andres Lopez", "05030300333", "Vedado", "Correos", AnnoAcademico.PRIMERO, "MINCOM");
 
     e3.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CUATRO, EstadoAsignatura.NORMAL, a1));
     e3.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CINCO, EstadoAsignatura.NORMAL, a2));
@@ -102,7 +102,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 4
-    Estudiante e4 = new Estudiante("Camila Torres", "05040400444", "Marianao", "ETECSA", AñoAcademico.SEGUNDO, "MINCOM");
+    Estudiante e4 = new Estudiante("Camila Torres", "05040400444", "Marianao", "ETECSA", AnnoAcademico.SEGUNDO, "MINCOM");
 
     e4.getEvaluaciones().add(new Evaluacion(Nota.NE, Nota.CINCO, EstadoAsignatura.NORMAL, a1));
     e4.getEvaluaciones().add(new Evaluacion(Nota.NE, Nota.NE, EstadoAsignatura.ABONADA, a2));
@@ -110,7 +110,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 5
-    Estudiante e5 = new Estudiante("Roberto Diaz", "04050500555", "Cerro", "CUPET", AñoAcademico.SEGUNDO, "MINEM");
+    Estudiante e5 = new Estudiante("Roberto Diaz", "04050500555", "Cerro", "CUPET", AnnoAcademico.SEGUNDO, "MINEM");
 
     e5.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CINCO, EstadoAsignatura.NORMAL, a9));
     e5.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CUATRO, EstadoAsignatura.NORMAL, a10));
@@ -118,7 +118,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 6
-    Estudiante e6 = new Estudiante("Valeria Cruz", "04060600666", "Playa", "Correos", AñoAcademico.SEGUNDO, "MINCOM");
+    Estudiante e6 = new Estudiante("Valeria Cruz", "04060600666", "Playa", "Correos", AnnoAcademico.SEGUNDO, "MINCOM");
 
     e6.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.CINCO, EstadoAsignatura.NORMAL, a9));
     e6.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.NE, EstadoAsignatura.NORMAL, a10));
@@ -126,7 +126,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 7
-    Estudiante e7 = new Estudiante("David Morales", "04070700777", "Boyeros", "ETECSA", AñoAcademico.TERCERO, "MINCOM");
+    Estudiante e7 = new Estudiante("David Morales", "04070700777", "Boyeros", "ETECSA", AnnoAcademico.TERCERO, "MINCOM");
 
     e7.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.DOS, EstadoAsignatura.ARRASTRE, a9));
     e7.getEvaluaciones().add(new Evaluacion(Nota.NE, Nota.NE, EstadoAsignatura.ABONADA, a10));
@@ -134,7 +134,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 8
-    Estudiante e8 = new Estudiante("Isabel Castro", "04080800888", "Centro Habana", "CUPET", AñoAcademico.TERCERO, "MINEM");
+    Estudiante e8 = new Estudiante("Isabel Castro", "04080800888", "Centro Habana", "CUPET", AnnoAcademico.TERCERO, "MINEM");
 
     e8.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.TRES, EstadoAsignatura.ARRASTRE, a9));
     e8.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CUATRO, EstadoAsignatura.NORMAL, a10));
@@ -142,7 +142,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 9
-    Estudiante e9 = new Estudiante("Javier Ruiz", "03090900999", "La Lisa", "Correos", AñoAcademico.TERCERO, "MINCOM");
+    Estudiante e9 = new Estudiante("Javier Ruiz", "03090900999", "La Lisa", "Correos", AnnoAcademico.TERCERO, "MINCOM");
 
     e9.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.CINCO, EstadoAsignatura.NORMAL, a13));
     e9.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CINCO, EstadoAsignatura.NORMAL, a14));
@@ -150,7 +150,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 10
-    Estudiante e10 = new Estudiante("Claudia Leon", "03101000101", "Playa", "ETECSA", AñoAcademico.CUARTO, "MINCOM");
+    Estudiante e10 = new Estudiante("Claudia Leon", "03101000101", "Playa", "ETECSA", AnnoAcademico.CUARTO, "MINCOM");
 
     e10.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CUATRO, EstadoAsignatura.NORMAL, a13));
     e10.getEvaluaciones().add(new Evaluacion(Nota.NE, Nota.CUATRO, EstadoAsignatura.NORMAL, a14));
@@ -158,7 +158,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 11
-    Estudiante e11 = new Estudiante("Fernando Vega", "03111100202", "Marianao", "CUPET", AñoAcademico.CUARTO, "MINEM");
+    Estudiante e11 = new Estudiante("Fernando Vega", "03111100202", "Marianao", "CUPET", AnnoAcademico.CUARTO, "MINEM");
 
     e11.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.CINCO, EstadoAsignatura.NORMAL, a13));
     e11.getEvaluaciones().add(new Evaluacion(Nota.NE, Nota.NE, EstadoAsignatura.ABONADA, a14));
@@ -166,7 +166,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 12
-    Estudiante e12 = new Estudiante("Patricia Rojas", "03121200303", "Vedado", "Correos", AñoAcademico.CUARTO, "MINCOM");
+    Estudiante e12 = new Estudiante("Patricia Rojas", "03121200303", "Vedado", "Correos", AnnoAcademico.CUARTO, "MINCOM");
 
     e12.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CUATRO, EstadoAsignatura.NORMAL, a13));
     e12.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.TRES, EstadoAsignatura.ARRASTRE, a14));
@@ -174,7 +174,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 13
-    Estudiante e13 = new Estudiante("Alejandro Gil", "02131300404", "Cerro", "ETECSA", AñoAcademico.CUARTO, "MINCOM");
+    Estudiante e13 = new Estudiante("Alejandro Gil", "02131300404", "Cerro", "ETECSA", AnnoAcademico.CUARTO, "MINCOM");
 
     e13.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CINCO, EstadoAsignatura.NORMAL, a16));
     e13.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CINCO, EstadoAsignatura.NORMAL, a17));
@@ -182,7 +182,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 14
-    Estudiante e14 = new Estudiante("Beatriz Soto", "02141400505", "Boyeros", "CUPET", AñoAcademico.QUINTO, "MINEM");
+    Estudiante e14 = new Estudiante("Beatriz Soto", "02141400505", "Boyeros", "CUPET", AnnoAcademico.QUINTO, "MINEM");
 
     e14.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.CUATRO, EstadoAsignatura.NORMAL, a16));
     e14.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.NE, EstadoAsignatura.NORMAL, a17));
@@ -190,7 +190,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 15
-    Estudiante e15 = new Estudiante("Ricardo Mena", "02151500606", "Playa", "Correos", AñoAcademico.QUINTO, "MINCOM");
+    Estudiante e15 = new Estudiante("Ricardo Mena", "02151500606", "Playa", "Correos", AnnoAcademico.QUINTO, "MINCOM");
 
     e15.getEvaluaciones().add(new Evaluacion(Nota.NE, Nota.NE, EstadoAsignatura.ABONADA, a16));
     e15.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.TRES, EstadoAsignatura.NORMAL, a17));
@@ -198,7 +198,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 16
-    Estudiante e16 = new Estudiante("Natalia Rey", "02161600707", "La Lisa", "ETECSA", AñoAcademico.QUINTO, "MINCOM");
+    Estudiante e16 = new Estudiante("Natalia Rey", "02161600707", "La Lisa", "ETECSA", AnnoAcademico.QUINTO, "MINCOM");
 
     e16.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.TRES, EstadoAsignatura.ARRASTRE, a16));
     e16.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.CUATRO, EstadoAsignatura.NORMAL, a17));
@@ -206,7 +206,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 17
-    Estudiante e17 = new Estudiante("Oscar Perez", "05171700808", "Vedado", "CUPET", AñoAcademico.QUINTO, "MINEM");
+    Estudiante e17 = new Estudiante("Oscar Perez", "05171700808", "Vedado", "CUPET", AnnoAcademico.QUINTO, "MINEM");
 
     e17.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.TRES, EstadoAsignatura.ARRASTRE, a1));
     e17.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.CINCO, EstadoAsignatura.NORMAL, a2));
@@ -214,7 +214,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 18
-    Estudiante e18 = new Estudiante("Diana Flores", "05181800909", "Cerro", "Correos", AñoAcademico.QUINTO, "MINCOM");
+    Estudiante e18 = new Estudiante("Diana Flores", "05181800909", "Cerro", "Correos", AnnoAcademico.QUINTO, "MINCOM");
 
     e18.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.CUATRO, EstadoAsignatura.NORMAL, a1));
     e18.getEvaluaciones().add(new Evaluacion(Nota.CUATRO, Nota.NE, EstadoAsignatura.NORMAL, a2));
@@ -222,7 +222,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 19
-    Estudiante e19 = new Estudiante("Manuel Herrera", "05191900110", "Marianao", "ETECSA", AñoAcademico.SEXTO, "MINCOM");
+    Estudiante e19 = new Estudiante("Manuel Herrera", "05191900110", "Marianao", "ETECSA", AnnoAcademico.SEXTO, "MINCOM");
 
     e19.getEvaluaciones().add(new Evaluacion(Nota.CINCO, Nota.CINCO, EstadoAsignatura.NORMAL, a1));
     e19.getEvaluaciones().add(new Evaluacion(Nota.DOS, Nota.CINCO, EstadoAsignatura.NORMAL, a2));
@@ -230,7 +230,7 @@ public static void main(String[] args) {
 
 
     // ESTUDIANTE 20
-    Estudiante e20 = new Estudiante("Gabriela Ramos", "05202000220", "Playa", "CUPET", AñoAcademico.SEXTO, "MINEM");
+    Estudiante e20 = new Estudiante("Gabriela Ramos", "05202000220", "Playa", "CUPET", AnnoAcademico.SEXTO, "MINEM");
 
     e20.getEvaluaciones().add(new Evaluacion(Nota.NE, Nota.NE, EstadoAsignatura.ABONADA, a1));
     e20.getEvaluaciones().add(new Evaluacion(Nota.TRES, Nota.TRES, EstadoAsignatura.NORMAL, a2));
@@ -291,11 +291,11 @@ public static void main(String[] args) {
     lista5.add(e19);
     lista5.add(e20);
 
-    Grupo g1 = new Grupo("A1", AñoAcademico.PRIMERO, false, lista1);
-    Grupo g2 = new Grupo("A2", AñoAcademico.SEGUNDO, false, lista2);
-    Grupo g3 = new Grupo("A3", AñoAcademico.TERCERO, false, lista3);
-    Grupo g4 = new Grupo("A4", AñoAcademico.CUARTO, false, lista4);
-    Grupo g5 = new Grupo("A5", AñoAcademico.SEXTO, true, lista5);
+    Grupo g1 = new Grupo("A1", AnnoAcademico.PRIMERO, false, lista1);
+    Grupo g2 = new Grupo("A2", AnnoAcademico.SEGUNDO, false, lista2);
+    Grupo g3 = new Grupo("A3", AnnoAcademico.TERCERO, false, lista3);
+    Grupo g4 = new Grupo("A4", AnnoAcademico.CUARTO, false, lista4);
+    Grupo g5 = new Grupo("A5", AnnoAcademico.SEXTO, true, lista5);
 
     FTC.getInstancia().agregarGrupo(g1);
     FTC.getInstancia().agregarGrupo(g2);
