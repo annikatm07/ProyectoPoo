@@ -1,22 +1,25 @@
 package logica.entidades;
 
+import logica.enumerados.Semestre;
+
 public class PlanDocente {
-	private int semestre;
-	private Profesor profesor;         //cada profesor puede tener una o varias asignatura, igual q uno o vario grupos
+	private Semestre semestre;
+	private Profesor profesor;         
 	private Asignatura asignatura;
 	private Grupo grupo;               
 
-	public PlanDocente(int semestre, Profesor profesor, Asignatura asignatura, Grupo grupo){
+	public PlanDocente(Semestre semestre, Profesor profesor, Asignatura asignatura, Grupo grupo){
 		this.setSemestre(semestre);
 		this.setProfesor(profesor);
 		this.setAsignatura(asignatura);
 		this.setGrupo(grupo);
 	}
-	public int getSemestre() {
+
+	public Semestre getSemestre() {
 		return semestre;
 	}
 
-	public void setSemestre(int semestre) {
+	public void setSemestre(Semestre semestre) {
 		this.semestre = semestre;
 	}
 
@@ -44,7 +47,4 @@ public class PlanDocente {
 		this.grupo = grupo;
 	}
 
-	
-	}
-	
-
+}
