@@ -1,5 +1,6 @@
 package logica.entidades;
 import java.util.ArrayList;
+
 import logica.enumerados.*;
 
 
@@ -250,6 +251,11 @@ public class FTC {
 		estudiantesA.add(lista2);
 		estudiantesA.add(lista3);
 		return estudiantesA;
+	}
+
+	public void crearEstudiante(String nombre, String ci, String direccion,String centroLaboral, String organismoCentro,AnnoAcademico annoAcademico) {
+		Estudiante nuevo = new Estudiante(nombre, ci, direccion,centroLaboral, annoAcademico, organismoCentro);
+		this.estudiantes.add(nuevo);
 	}
 }
 

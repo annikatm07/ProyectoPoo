@@ -19,6 +19,10 @@ public class ControladoraGestion {
                 cargoConsejo, categoriaCientifica);
     }
 	
+	public void crearEstudiante(String nombre, String ci, String direccion,String centroLaboral, String organismoCentro, AnnoAcademico annoAcademico){
+        FTC.getInstancia().crearEstudiante(nombre, ci, direccion,centroLaboral, organismoCentro, annoAcademico);
+    }
+	
 	//public boolean comprobarNuevo(String str){//no terminado
 		//boolean valido=false;
 		//valido=UtilesDeValidaciones.
@@ -31,6 +35,11 @@ public class ControladoraGestion {
 		ArrayList<Profesor> profesores = FTC.getInstancia().getProfesores();
 		return profesores;
 	}
-
+	
+	public ArrayList<Estudiante> obtenerEstudiantes(){
+		ArrayList<Estudiante> estudiantes = FTC.getInstancia().getEstudiantes();
+		return estudiantes;
+	}
+	
 }
 
