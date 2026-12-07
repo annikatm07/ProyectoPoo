@@ -32,7 +32,7 @@ public class UtilesDeValidaciones {
 
 public boolean validarLetras(String str){
 	boolean valido=false;
-	if(str.matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+")){
+	if(str.matches("[a-zA-ZÃ¡Ã©Ã­Ã³ÃºÃ�Ã‰Ã�Ã“ÃšÃ±Ã‘ ]+")){
 		valido=true;
 	}
 	
@@ -51,5 +51,15 @@ public boolean validarNuevo(String str, ArrayList<? extends Persona> arr){
 	return valido;
 }
 
-
+ public boolean validarNombre(String nombre){
+	 boolean valido = true;
+	 if(!validarLetras(nombre)){
+		throw new IllegalArgumentException("El nombre solo debe contener letras."); 
+	 }else if(!validarEspacio(nombre)){
+		 throw new IllegalArgumentException("El nombre no puede estar vacio");
+	 }else if(!){
+		 
+	 }
+	 return valido;
+ }
 }
