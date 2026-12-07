@@ -15,6 +15,8 @@ import javax.swing.border.BevelBorder;
 import java.awt.SystemColor;
 
 import javax.swing.border.MatteBorder;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.JLabel;
 
@@ -40,17 +42,23 @@ public class GestionProfesor extends JDialog {
 	private JTable table;
 	private ControladoraReporte4 cR4;
 	private UtilesDeValidaciones util;
+	private ControladoraGestion control;
+	private JButton btnModificar;
+	private JButton btnMostrar;
+	private JButton btnEliminar;
+	private JButton btnLimpiar;
 
-	public GestionProfesor(ControladoraGestion cGestion, UtilesDeValidaciones objetoUtil, ControladoraReporte4 objetoCR4) {
+	public GestionProfesor(ControladoraGestion objetoControl, UtilesDeValidaciones objetoUtil, ControladoraReporte4 objetoCR4) {
 		this.cR4=objetoCR4;
 		this.util=objetoUtil;
+		this.control =objetoControl;
 		setBounds(100, 100, 826, 616);
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBackground(new Color(230, 230, 250));
 		contentPanel.setBorder(new MatteBorder(2, 2, 2, 2, (Color) new Color(160, 160, 160)));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		contentPanel.setLayout(null);
-		
+
 		{
 			JLabel lblGestinDeProfesores = new JLabel("Gesti\u00F3n de Profesores\r\n");
 			lblGestinDeProfesores.setFont(new Font("Ravie", Font.PLAIN, 16));
@@ -90,12 +98,14 @@ public class GestionProfesor extends JDialog {
 							JOptionPane.showMessageDialog(GestionProfesor.this,
 									"El profesor no existe");
 						} else {
+							btnLimpiar.setEnabled(true);
+							
 							DefaultTableModel modelo = (DefaultTableModel) table.getModel();
 
 							modelo.setRowCount(0);
 
 							modelo.addRow(new Object[] {
-							    p.getNombre()
+									p.getNombre()
 							});
 						}
 					}
@@ -111,11 +121,10 @@ public class GestionProfesor extends JDialog {
 
 		table = new JTable();
 		table.setBounds(39, 382, 727, -146);
-		table = new JTable();
 		scrollPane.setViewportView(table);
 		contentPanel.add(scrollPane);
 
-		ArrayList<Profesor> lista = cGestion.obtenerProfesores();
+		ArrayList<Profesor> lista = control.obtenerProfesores();
 		String[] columnas = {"Nombres"};
 		DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
 
@@ -142,29 +151,77 @@ public class GestionProfesor extends JDialog {
 		btnAgregar.setBounds(68, 433, 115, 29);
 		contentPanel.add(btnAgregar);
 
-		JButton btnModificar = new JButton("Modificar");
+		btnModificar = new JButton("Modificar");
+		btnModificar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				int fila = table.getSelectedRow();
+				String nombre = table.getValueAt(fila, 0).toString();
+				Profesor profesor = cR4.buscarProfesor(nombre);
+
+				Modificar_Profesor ventana = new Modificar_Profesor(profesor);
+				ventana.setVisible(true);
+
+			}
+		});
 		btnModificar.setForeground(Color.WHITE);
 		btnModificar.setFont(new Font("Sylfaen", Font.PLAIN, 16));
 		btnModificar.setBorder(new BevelBorder(BevelBorder.LOWERED, new Color(255, 255, 255), Color.WHITE, new Color(192, 192, 192), Color.LIGHT_GRAY));
 		btnModificar.setBackground(new Color(0, 0, 205));
 		btnModificar.setBounds(251, 433, 115, 29);
 		contentPanel.add(btnModificar);
+		btnModificar.setEnabled(false);
 
-		JButton btnMostrar = new JButton("Mostrar");
+		btnMostrar = new JButton("Mostrar");
+		btnMostrar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				Mostrar_Profesor ventana= new Mostrar_Profesor();
+				ventana.setVisible(true);
+			}
+		});
 		btnMostrar.setForeground(Color.WHITE);
 		btnMostrar.setFont(new Font("Sylfaen", Font.PLAIN, 16));
 		btnMostrar.setBorder(new BevelBorder(BevelBorder.LOWERED, new Color(255, 255, 255), Color.WHITE, new Color(192, 192, 192), Color.LIGHT_GRAY));
 		btnMostrar.setBackground(new Color(148, 0, 211));
 		btnMostrar.setBounds(434, 431, 115, 29);
 		contentPanel.add(btnMostrar);
+		btnMostrar.setEnabled(false);
+		
 
-		JButton btnEliminar = new JButton("Eliminar");
+		btnEliminar = new JButton("Eliminar");
+		btnEliminar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				int fila = table.getSelectedRow();
+				if (fila == -1) {
+				    JOptionPane.showMessageDialog(GestionProfesor.this,
+				            "Debe seleccionar un profesor");
+				} else {
+
+				    int opcion = JOptionPane.showConfirmDialog(
+				            GestionProfesor.this,
+				            "¿Estás seguro de que deseas eliminar a este profesor?",
+				            "Confirmar eliminación",
+				            JOptionPane.YES_NO_OPTION,
+				            JOptionPane.QUESTION_MESSAGE
+				    );
+
+				    if (opcion == JOptionPane.YES_OPTION) {
+				        String nombre = table.getValueAt(fila, 0).toString();
+				        control.eliminarProfesor(nombre);
+
+				        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+				        modelo.removeRow(fila);
+				    }
+				}
+			}
+		});
 		btnEliminar.setForeground(Color.WHITE);
 		btnEliminar.setFont(new Font("Sylfaen", Font.PLAIN, 16));
 		btnEliminar.setBorder(new BevelBorder(BevelBorder.LOWERED, new Color(255, 255, 255), Color.WHITE, new Color(192, 192, 192), Color.LIGHT_GRAY));
 		btnEliminar.setBackground(new Color(220, 20, 60));
 		btnEliminar.setBounds(617, 431, 115, 29);
 		contentPanel.add(btnEliminar);
+		btnEliminar.setEnabled(false);
+
 
 		JButton button_1 = new JButton("Atr\u00E1s");
 		button_1.addActionListener(new ActionListener() {
@@ -175,7 +232,54 @@ public class GestionProfesor extends JDialog {
 		button_1.setFont(new Font("Sylfaen", Font.PLAIN, 16));
 		button_1.setBounds(674, 515, 115, 29);
 		contentPanel.add(button_1);
-	}
+
+
+		btnLimpiar = new JButton("Limpiar");
+		btnLimpiar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+
+				DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+
+				modelo.setRowCount(0);
+
+				ArrayList<Profesor> lista = control.obtenerProfesores();
+
+				for (int i = 0; i < lista.size(); i++) {
+					Object[] fila = {lista.get(i).getNombre()};
+					modelo.addRow(fila);
+				}
+
+				btnLimpiar.setEnabled(false);
+				textField.setText("");
+			}
+		});
+
+		btnLimpiar.setFont(new Font("Sylfaen", Font.PLAIN, 17));
+		btnLimpiar.setBounds(555, 135, 115, 29);
+		contentPanel.add(btnLimpiar);
+		btnLimpiar.setEnabled(false);
+	
+	table.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+
+		public void valueChanged(ListSelectionEvent e) {
+
+			if (!e.getValueIsAdjusting()) {
+
+				if (table.getSelectedRow() != -1) {
+					btnModificar.setEnabled(true);
+					btnMostrar.setEnabled(true);
+					btnEliminar.setEnabled(true);
+				}
+				else {
+					btnModificar.setEnabled(false);
+					btnMostrar.setEnabled(false);
+					btnEliminar.setEnabled(false);
+				}
+			}
+		}
+	});
+	
+}
 }
 
 
