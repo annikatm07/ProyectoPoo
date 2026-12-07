@@ -25,17 +25,24 @@ public abstract class Persona {
 		if(ci == null || ci.isEmpty()){
 			throw new IllegalArgumentException("ERROR : El carnet de identidad no puede ser nulo o vacío.");
 		}if(ci.length() != 11){
+			System.out.println("CI recibido: [" + ci + "]");
+			System.out.println("Cantidad de caracteres: " + ci.length());
 			throw new IllegalArgumentException("ERROR : El carnet debe contener 11 caracteres.");
 		}for(int i = 0;i<ci.length();i++){
 			char c = ci.charAt(i);
 			if(c < '0' || c > '9'){
 				throw new IllegalArgumentException("ERROR : Caracter inválido en posición" + i + ":" + c + ".Solo se permiten dígitos del 0-9.");
 			}
-		}try{
-			DateTimeFormatter formatter = DateTimeFormatter.ofPattern(ci).withResolverStyle(ResolverStyle.STRICT);
-			LocalDate.parse(ci,formatter);
-			esValido=true;
-		}catch(DateTimeParseException e){
+			try {
+			    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("uuMMdd")
+			            .withResolverStyle(ResolverStyle.STRICT);
+
+			    LocalDate.parse(ci.substring(0, 6), formatter);
+			    esValido = true;
+
+			} catch (DateTimeParseException e) {
+
+			}
 			
 		}if(esValido){
 		this.ci = ci;

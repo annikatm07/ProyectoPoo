@@ -227,13 +227,13 @@ public class Agregar_Profesor extends JDialog {
 				String categoriaC = (String) comboBox_2.getSelectedItem();
 				CategoriaCientifica categoriaCientifica= null;
 
-				if (categoria.equals("Máster")) {
+				if (categoriaC.equals("Máster")) {
 					categoriaCientifica = CategoriaCientifica.MASTER;
 				}
-				else if (categoria.equals("Doctor")) {
+				else if (categoriaC.equals("Doctor")) {
 					categoriaCientifica = CategoriaCientifica.DOCTOR;
 				}
-				else if (categoria.equals("Ninguna")) {
+				else if (categoriaC.equals("Ninguna")) {
 					categoriaCientifica = CategoriaCientifica.NINGUNA;
 				}
 
@@ -244,31 +244,31 @@ public class Agregar_Profesor extends JDialog {
 				String organismoCentro = textField_4.getText().trim();
 				String salarioTexto = textField_5.getText().trim();
 
-				if (UtilesDeValidaciones.getInstancia().validarEspacio(nombre)==false ||
-						UtilesDeValidaciones.getInstancia().validarEspacio(ci)==false ||
-						UtilesDeValidaciones.getInstancia().validarEspacio(direccion)==false ||
-						UtilesDeValidaciones.getInstancia().validarEspacio(centroLaboral)==false ||
-						UtilesDeValidaciones.getInstancia().validarEspacio(organismoCentro)==false ||
-						UtilesDeValidaciones.getInstancia().validarEspacio(salarioTexto)==false || comboBox.getSelectedIndex() == 0
+				if (control.validarEspacio(nombre)==false ||
+						control.validarEspacio(ci)==false ||
+						control.validarEspacio(direccion)==false ||
+						control.validarEspacio(centroLaboral)==false ||
+						control.validarEspacio(organismoCentro)==false ||
+						control.validarEspacio(salarioTexto)==false || comboBox.getSelectedIndex() == 0
 						|| comboBox_1.getSelectedIndex() == 0
 						|| comboBox_2.getSelectedIndex() == 0)
 				{
 					JOptionPane.showMessageDialog(null,
 							"Debe completar todos los campos para poder guardar el profesor");
 
-				}else if(UtilesDeValidaciones.getInstancia().validarLetras(nombre)==false){
+
+				}else if(control.validarLetras(nombre)==false){
 					JOptionPane.showMessageDialog(null,
 							"El nombre solo debe contener letras.");
-
-				}else if(UtilesDeValidaciones.getInstancia().validarLetras(nombre)==false){
+				}else if(control.comprobarNuevo(nombre)==false){
 					JOptionPane.showMessageDialog(null,
-							"El nombre solo debe contener letras.");
+							"Ya existe un profesor con ese nombre.");
 
-				}else if(UtilesDeValidaciones.getInstancia().validarLetras(centroLaboral)==false){
+				}else if(control.validarLetras(centroLaboral)==false){
 					JOptionPane.showMessageDialog(null,
 							"El centro laboral solo debe contener letras.");
 
-				}else if(UtilesDeValidaciones.getInstancia().validarLetras(organismoCentro)==false){
+				}else if(control.validarLetras(organismoCentro)==false){
 					JOptionPane.showMessageDialog(null,
 							"El organismo del centro solo debe contener letras.");
 				}else {
@@ -278,6 +278,9 @@ public class Agregar_Profesor extends JDialog {
 						if (salario <= 0) {
 							JOptionPane.showMessageDialog(null,
 									"El salario debe ser mayor que cero.");
+						}else if(salario>100000){
+							JOptionPane.showMessageDialog(null,
+									"El salario máximo es de 100000, introduzca un salario en el rango establecido.");
 						}
 						else {
 							control.crearProfesor(nombre, ci, direccion,
@@ -286,6 +289,9 @@ public class Agregar_Profesor extends JDialog {
 
 							JOptionPane.showMessageDialog(null,
 									"Profesor agregado correctamente.");
+							
+							
+							
 
 							dispose();
 						}

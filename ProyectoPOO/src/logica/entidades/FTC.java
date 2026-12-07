@@ -32,63 +32,63 @@ public class FTC {
 	public ArrayList<Grupo> getGrupos() {
 		return grupos;
 	}
-	
+
 	public void setGrupos(ArrayList<Grupo> grupos) {
 		this.grupos = grupos;
 	}
-	
+
 	public void agregarGrupo(Grupo grupo){
 		grupos.add(grupo);
 	}
-	
+
 	public ArrayList<Estudiante> getEstudiantes() {
 		return estudiantes;
 	}
-	
+
 	public void setEstudiantes(ArrayList<Estudiante> estudiantes) {
 		this.estudiantes = estudiantes;
 	}
-	
+
 	public void agregarEstudiante(Estudiante estudiante){
 		estudiantes.add(estudiante);
 	}
-	
+
 	public ArrayList<Profesor> getProfesores() {
 		return profesores;
 	}
-	
+
 	public void setProfesores(ArrayList<Profesor> profesores) {
 		this.profesores = profesores;
 	}
-	
+
 	public void agregarProfesor(Profesor profesor){
 		this.profesores.add(profesor);
 	}
-	
+
 	public ArrayList<NoDocente> getNoDocentes() {
 		return noDocentes;
 	}
-	
+
 	public void setNoDocentes(ArrayList<NoDocente> noDocentes) {
 		this.noDocentes = noDocentes;
 	}
-	
+
 	public void agregarNoDocente(NoDocente noDocente){
 		noDocentes.add(noDocente);
 	}
-	
+
 	public ArrayList<PlanDocente> getPlanesDocentes() {
 		return planesDocentes;
 	}
-	
+
 	public void setPlanesDocentes(ArrayList<PlanDocente> planesDocentes) {
 		this.planesDocentes = planesDocentes;
 	}
-	
+
 	public void agregarPlanDocente(PlanDocente planDocente){
 		planesDocentes.add(planDocente);
 	}
-	
+
 	public PlanEstudio getPlanEstudio() {
 		return planEstudio;
 	}
@@ -124,7 +124,7 @@ public class FTC {
 		}
 		return salariof;
 	}
-	
+
 	//FuncionAux Reporte1
 	public float salarioXcategoriaDocente(Profesor p){
 		float salario = 0;
@@ -220,7 +220,7 @@ public class FTC {
 				categoriaCientifica);
 		profesores.add(nuevo);
 	}
-//	Reporte3
+	//	Reporte3
 	public ArrayList<ArrayList<Estudiante>> agruparEstXcantArrastres() {
 		ArrayList<ArrayList<Estudiante>> estudiantesA = new ArrayList<>();
 		ArrayList <Estudiante> lista1 = new ArrayList<>();
@@ -251,5 +251,76 @@ public class FTC {
 		estudiantesA.add(lista3);
 		return estudiantesA;
 	}
+
+	//Eliminar Profesor
+
+	public void eliminarProfesor(String nombreProf){
+		for(int i=0; i<profesores.size(); i++){
+			if(profesores.get(i).getNombre()==nombreProf){
+				profesores.remove(i);
+			}
+		}
+	}
+	//Modificar Profesor
+	public void modificarProfesor(String nombre, String ci,
+	        String direccion, String centroLaboral, String organismoCentro,
+	        float salario, CategoriaDocente categoriaDocente,
+	        CargoConsejo cargoConsejo, CategoriaCientifica categoriaCientifica) {
+
+		Profesor profesor = buscarProfesor(ci);
+		
+		 if (profesor != null) {
+			 
+			 
+			 
+		profesor.setNombre(nombre);
+	    profesor.setDireccion(direccion);
+	    profesor.setCentroLaboral(centroLaboral);
+	    profesor.setOrganismoCentro(organismoCentro);
+	    profesor.setSalario(salario);
+	    profesor.setCategoriaDocente(categoriaDocente);
+	    profesor.setCargoConsejo(cargoConsejo);
+	    profesor.setCategoriaCientifica(categoriaCientifica);
+	    
+	}
 }
+	
+	//Buscar CI Profesor
+	public Profesor buscarProfesor(String ci) {
+Profesor pr=null;
+	    for (int i=0; i<profesores.size(); i++) {
+	        if (profesores.get(i).ci.equals(ci)) {
+	            pr=profesores.get(i);
+	        }
+	    }
+
+	    return pr;
+	}
+	
+	//Buscar que no exista ya ese profesor
+	public boolean comprobarNombreModificar(String nombre, String ci) {
+
+		 for (int i=0; i<profesores.size(); i++) {
+
+	        if (profesores.get(i).getNombre().equalsIgnoreCase(nombre)
+	                && !profesores.get(i).getCi().equals(ci)) {
+	            return false;
+	        }
+	    }
+
+	    return true;
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
