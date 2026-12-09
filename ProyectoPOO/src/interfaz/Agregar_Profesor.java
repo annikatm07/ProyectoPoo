@@ -44,6 +44,7 @@ public class Agregar_Profesor extends JDialog {
 	private JComboBox comboBox_2;
 	private ControladoraGestion control;
 	private JTextField textField_5;
+	private JTextField textField_6;
 
 
 	public Agregar_Profesor() {
@@ -243,6 +244,7 @@ public class Agregar_Profesor extends JDialog {
 				String centroLaboral = textField_3.getText().trim();
 				String organismoCentro = textField_4.getText().trim();
 				String salarioTexto = textField_5.getText().trim();
+				String id = textField_6.getText().trim();
 
 				if (control.validarEspacio(nombre)==false ||
 						control.validarEspacio(ci)==false ||
@@ -251,7 +253,7 @@ public class Agregar_Profesor extends JDialog {
 						control.validarEspacio(organismoCentro)==false ||
 						control.validarEspacio(salarioTexto)==false || comboBox.getSelectedIndex() == 0
 						|| comboBox_1.getSelectedIndex() == 0
-						|| comboBox_2.getSelectedIndex() == 0)
+						|| comboBox_2.getSelectedIndex() == 0 || control.validarEspacio(id)==false)
 				{
 					JOptionPane.showMessageDialog(null,
 							"Debe completar todos los campos para poder guardar el profesor");
@@ -260,9 +262,9 @@ public class Agregar_Profesor extends JDialog {
 				}else if(control.validarLetras(nombre)==false){
 					JOptionPane.showMessageDialog(null,
 							"El nombre solo debe contener letras.");
-				}else if(control.comprobarNuevo(nombre)==false){
-					JOptionPane.showMessageDialog(null,
-							"Ya existe un profesor con ese nombre.");
+				}else if(control.validarIdProfesor(id)==false){
+				    JOptionPane.showMessageDialog(null,
+				            "Ya existe un profesor con ese ID.");
 
 				}else if(control.validarLetras(centroLaboral)==false){
 					JOptionPane.showMessageDialog(null,
@@ -285,7 +287,7 @@ public class Agregar_Profesor extends JDialog {
 						else {
 							control.crearProfesor(nombre, ci, direccion,
 									centroLaboral, organismoCentro, salario,
-									categoriaDocente, cargoConsejo, categoriaCientifica);
+									categoriaDocente, cargoConsejo, categoriaCientifica, id);
 
 							JOptionPane.showMessageDialog(null,
 									"Profesor agregado correctamente.");
@@ -306,7 +308,7 @@ public class Agregar_Profesor extends JDialog {
 		});
 
 		btnGuardar.setFont(new Font("Sylfaen", Font.PLAIN, 16));
-		btnGuardar.setBounds(675, 474, 115, 29);
+		btnGuardar.setBounds(674, 524, 97, 20);
 		contentPanel.add(btnGuardar);
 
 		JButton button_1 = new JButton("Cancelar");
@@ -318,7 +320,7 @@ public class Agregar_Profesor extends JDialog {
 
 		});
 		button_1.setFont(new Font("Sylfaen", Font.PLAIN, 16));
-		button_1.setBounds(529, 474, 115, 29);
+		button_1.setBounds(528, 524, 97, 20);
 
 		contentPanel.add(button_1);
 
@@ -326,6 +328,16 @@ public class Agregar_Profesor extends JDialog {
 		lblAgregarProfesor.setFont(new Font("Ravie", Font.PLAIN, 16));
 		lblAgregarProfesor.setBounds(304, 16, 202, 20);
 		contentPanel.add(lblAgregarProfesor);
+		
+		textField_6 = new JTextField();
+		textField_6.setColumns(10);
+		textField_6.setBounds(483, 484, 274, 26);
+		contentPanel.add(textField_6);
+		
+		JLabel lblId = new JLabel("ID:");
+		lblId.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		lblId.setBounds(483, 448, 125, 20);
+		contentPanel.add(lblId);
 	}	
 }
 

@@ -12,11 +12,11 @@ public class ControladoraGestion {
 	public void crearProfesor(String nombre, String ci, String direccion,
             String centroLaboral, String organismoCentro, float salario,
             CategoriaDocente categoriaDocente, CargoConsejo cargoConsejo,
-            CategoriaCientifica categoriaCientifica) {
+            CategoriaCientifica categoriaCientifica,String id) {
 
         FTC.getInstancia().crearProfesor(nombre, ci, direccion,
                 centroLaboral, organismoCentro, salario, categoriaDocente,
-                cargoConsejo, categoriaCientifica);
+                cargoConsejo, categoriaCientifica,id);
     }
 	//Estudiante
 	public Estudiante buscarEstudiante(String nombre){  
@@ -54,12 +54,6 @@ public class ControladoraGestion {
 	}
 //VALIDAR
 	
-	public boolean comprobarNuevo(String str){
-		boolean valido=false;
-		valido=UtilesDeValidaciones.getInstancia().validarNuevo(str, FTC.getInstancia().getProfesores());
-		return valido;
-	}
-	
 	public boolean validarEspacio(String str){
 		boolean valido=false;
 		valido=UtilesDeValidaciones.getInstancia().validarEspacio(str);
@@ -71,6 +65,11 @@ public class ControladoraGestion {
 		valido=UtilesDeValidaciones.getInstancia().validarLetras(str);
 		return valido;
 	}
+	
+
+	public void crearEstudiante(String nombre, String ci, String direccion,String centroLaboral, String organismoCentro, AnnoAcademico annoAcademico){
+        FTC.getInstancia().crearEstudiante(nombre, ci, direccion,centroLaboral, organismoCentro, annoAcademico);
+    }
 	
 	//public boolean comprobarNuevo(String str){//no terminado
 		//boolean valido=false;
@@ -100,16 +99,71 @@ public class ControladoraGestion {
 	public void modificarProfesor(String nombre, String ci,
 	        String direccion, String centroLaboral, String organismoCentro,
 	        float salario, CategoriaDocente categoriaDocente,
-	        CargoConsejo cargoConsejo, CategoriaCientifica categoriaCientifica) {
+	        CargoConsejo cargoConsejo, CategoriaCientifica categoriaCientifica, String id) {
 
 	    FTC.getInstancia().modificarProfesor(nombre, ci, direccion,
 	            centroLaboral, organismoCentro, salario, categoriaDocente,
-	            cargoConsejo, categoriaCientifica);
+	            cargoConsejo, categoriaCientifica, id);
 	}
 	
-	
+	//AGREGAR NoDocente
+	public void crearNoDocente(String nombre, String ci, String direccion, AreaLaboral areaLaboral, float salario, String id) {
+            
 
+        FTC.getInstancia().crearNoDocente(nombre, ci, direccion,  areaLaboral, salario, id);
+	}
+	// BUSCAR NO DOCENTE POR ID
+
+	public NoDocente buscarNoDocente(String id) {
+	    NoDocente noDocente = null;
+
+	    noDocente = FTC.getInstancia().buscarNoDocente(id);
+
+	    return noDocente;
+	}
 	
+	//ELIMINAR NoDocente
+		
+		public void eliminarNoDocente(String str){
+			FTC.getInstancia().eliminarNoDocente(str);
+		}
+		
+		public ArrayList<NoDocente> obtenerNoDocente(){
+			ArrayList<NoDocente> noDocente = FTC.getInstancia().getNoDocentes();
+			return noDocente;
+		}
 	
+		// MODIFICAR NO DOCENTE
+
+		public void modificarNoDocente(String nombre, String ci, String direccion,
+		        AreaLaboral areaLaboral, float salario, String id) {
+
+		    FTC.getInstancia().modificarNoDocente(nombre, ci, direccion,
+		            areaLaboral, salario, id);
+		}
+
+		// VALIDAR ID DE PROFESOR
+
+		public boolean validarIdProfesor(String id) {
+		    boolean valido = true;
+
+		    if (FTC.getInstancia().existeIdProfesor(id)) {
+		        valido = false;
+		    }
+
+		    return valido;
+		}
+
+		// VALIDAR ID DE NO DOCENTE
+
+		public boolean validarIdNoDocente(String id) {
+		    boolean valido = true;
+
+		    if (FTC.getInstancia().existeIdNoDocente(id)) {
+		        valido = false;
+		    }
+
+		    return valido;
+		}
 }
 
