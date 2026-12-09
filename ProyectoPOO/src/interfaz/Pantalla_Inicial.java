@@ -124,7 +124,7 @@ public class Pantalla_Inicial extends JFrame {
 		JMenuItem menuItem_3 = new JMenuItem("Estudiante");
 		menuItem_3.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				GestionEstudiante ventana= new GestionEstudiante(new ControladoraGestion(),new UtilesDeValidaciones(),new UtilesGestion() );
+				GestionEstudiante ventana= new GestionEstudiante(new ControladoraGestion(),new UtilesDeValidaciones());
 				ventana.setVisible(true);
 			}
 		});

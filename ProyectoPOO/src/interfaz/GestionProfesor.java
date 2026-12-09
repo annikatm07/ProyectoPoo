@@ -58,7 +58,6 @@ public class GestionProfesor extends JDialog {
 		contentPanel.setBorder(new MatteBorder(2, 2, 2, 2, (Color) new Color(160, 160, 160)));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		contentPanel.setLayout(null);
-
 		{
 			JLabel lblGestinDeProfesores = new JLabel("Gesti\u00F3n de Profesores\r\n");
 			lblGestinDeProfesores.setFont(new Font("Ravie", Font.PLAIN, 16));

@@ -8,6 +8,7 @@ import java.util.ArrayList;
 
 
 
+
 import logica.entidades.*;
 
 public class UtilesDeValidaciones {
@@ -24,7 +25,7 @@ public class UtilesDeValidaciones {
 	
 	public boolean validarEspacio(String str){
 		boolean valido=false;
-		if(!str.isEmpty() || !str.trim().isEmpty()){
+		if(str != null && (!str.isEmpty() || !str.trim().isEmpty())){
 			valido=true;	
 		}
 		return valido;
@@ -51,15 +52,14 @@ public boolean validarNuevo(String str, ArrayList<? extends Persona> arr){
 	return valido;
 }
 
- public boolean validarNombre(String nombre){
-	 boolean valido = true;
-	 if(!validarLetras(nombre)){
-		throw new IllegalArgumentException("El nombre solo debe contener letras."); 
-	 }else if(!validarEspacio(nombre)){
-		 throw new IllegalArgumentException("El nombre no puede estar vacio");
-	 }else if(!){
-		 
-	 }
-	 return valido;
- }
+public boolean validarCarnet(String ci){
+	boolean valido = true;
+	for(int i = 0;i < ci.length();i++){
+		char c = ci.charAt(i);
+		if(c < '0' || c > '9'){
+			valido = false;
+		}
+	}
+	return valido;
+}
 }

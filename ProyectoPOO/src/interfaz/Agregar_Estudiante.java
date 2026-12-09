@@ -40,10 +40,8 @@ public class Agregar_Estudiante extends JDialog {
 	private JComboBox comboBox;
 	private ControladoraGestion control;
 
-	/**
-	 * Create the dialog.
-	 */
 	public Agregar_Estudiante(){
+		setModal(true);
 		this.control = new ControladoraGestion();
 		setForeground(new Color(230, 230, 250));
 		setBounds(100, 100, 785, 620);
@@ -61,57 +59,57 @@ public class Agregar_Estudiante extends JDialog {
 
 		textField = new JTextField();
 		textField.setColumns(10);
-		textField.setBounds(25, 112, 274, 26);
+		textField.setBounds(25, 164, 274, 26);
 		contentPanel.add(textField);
 
 		JLabel label = new JLabel("Nombre:");
 		label.setFont(new Font("Sylfaen", Font.PLAIN, 18));
-		label.setBounds(28, 79, 69, 20);
+		label.setBounds(28, 131, 69, 20);
 		contentPanel.add(label);
 
 		textField_1 = new JTextField();
 		textField_1.setColumns(10);
-		textField_1.setBounds(25, 399, 274, 26);
+		textField_1.setBounds(424, 264, 274, 26);
 		contentPanel.add(textField_1);
 
 		JLabel lblCentroLaboral = new JLabel("Centro  Laboral:");
 		lblCentroLaboral.setFont(new Font("Sylfaen", Font.PLAIN, 18));
-		lblCentroLaboral.setBounds(25, 353, 128, 20);
+		lblCentroLaboral.setBounds(427, 238, 128, 20);
 		contentPanel.add(lblCentroLaboral);
 
 		JLabel label_1 = new JLabel("Carnet de Identidad:");
 		label_1.setFont(new Font("Sylfaen", Font.PLAIN, 18));
-		label_1.setBounds(25, 167, 152, 20);
+		label_1.setBounds(25, 238, 152, 20);
 		contentPanel.add(label_1);
 
 		textField_2 = new JTextField();
 		textField_2.setColumns(10);
-		textField_2.setBounds(25, 200, 274, 26);
+		textField_2.setBounds(25, 264, 274, 26);
 		contentPanel.add(textField_2);
 
 		JLabel label_2 = new JLabel("Direcci\u00F3n:");
 		label_2.setFont(new Font("Sylfaen", Font.PLAIN, 18));
-		label_2.setBounds(25, 252, 80, 20);
+		label_2.setBounds(28, 321, 80, 20);
 		contentPanel.add(label_2);
 
 		textField_3 = new JTextField();
 		textField_3.setColumns(10);
-		textField_3.setBounds(25, 285, 274, 26);
+		textField_3.setBounds(25, 354, 274, 26);
 		contentPanel.add(textField_3);
 
 		JLabel lblOrganismoCentro = new JLabel("Organismo Centro:");
 		lblOrganismoCentro.setFont(new Font("Sylfaen", Font.PLAIN, 18));
-		lblOrganismoCentro.setBounds(427, 79, 152, 20);
+		lblOrganismoCentro.setBounds(424, 131, 152, 20);
 		contentPanel.add(lblOrganismoCentro);
 
 		textField_4 = new JTextField();
 		textField_4.setColumns(10);
-		textField_4.setBounds(424, 112, 274, 26);
+		textField_4.setBounds(424, 164, 274, 26);
 		contentPanel.add(textField_4);
-		
+
 		comboBox = new JComboBox();
 		comboBox.setModel(new DefaultComboBoxModel(new String[] {"Selecionar Categor\u00EDa", "Primero", "Segundo", "Tercero", "Cuarto", "Quinto", "Sexto"}));
-		comboBox.setBounds(425, 202, 273, 22);
+		comboBox.setBounds(427, 356, 273, 22);
 		contentPanel.add(comboBox);
 
 		JButton btnAceptar = new JButton("Aceptar");
@@ -140,15 +138,15 @@ public class Agregar_Estudiante extends JDialog {
 				}
 
 				String nombre = textField.getText().trim();
-				String ci = textField_1.getText().trim();
-				String direccion = textField_2.getText().trim();
-				String centroLaboral = textField_3.getText().trim();
+				String centroLaboral = textField_1.getText().trim();
+				String ci = textField_2.getText().trim();
+				String direccion = textField_3.getText().trim();
 				String organismoCentro = textField_4.getText().trim();
 
 				if (UtilesDeValidaciones.getInstancia().validarEspacio(nombre) == false ||UtilesDeValidaciones.getInstancia().validarEspacio(ci) == false ||
 						UtilesDeValidaciones.getInstancia().validarEspacio(direccion) == false || UtilesDeValidaciones.getInstancia().validarEspacio(centroLaboral) == false ||
 						UtilesDeValidaciones.getInstancia().validarEspacio(organismoCentro) == false || comboBox.getSelectedIndex() == 0){
-					
+
 					JOptionPane.showMessageDialog(null,"Debe completar todos los campos para poder guardar el estudiante");
 
 				}else if(UtilesDeValidaciones.getInstancia().validarLetras(nombre) == false){
@@ -159,18 +157,23 @@ public class Agregar_Estudiante extends JDialog {
 
 				}else if(UtilesDeValidaciones.getInstancia().validarLetras(organismoCentro) == false){
 					JOptionPane.showMessageDialog(null,"El organismo del centro solo debe contener letras.");
-					
-				}else {
-							control.crearEstudiante(nombre, ci, direccion,
-									centroLaboral,organismoCentro,annoAcademico);
 
-							JOptionPane.showMessageDialog(null,
-									"Profesor agregado correctamente.");
-							dispose();
-						}
+				}else if(ci.length() != 11){
+
+					JOptionPane.showMessageDialog(null,"El carnet debe contener 11 caracteres.");
+
+				}else if(UtilesDeValidaciones.getInstancia().validarCarnet(ci) == false){
+
+					JOptionPane.showMessageDialog(null,"Caracter inválido,solo se permiten dígitos del 0-9.");
+
+				}else{
+					control.crearEstudiante(nombre, ci, direccion,centroLaboral,organismoCentro,annoAcademico);
+					JOptionPane.showMessageDialog(null,"Estudiante agregado correctamente.");
+					dispose();
+				}
 			}
 		});
-		
+
 		btnAceptar.setFont(new Font("Sylfaen", Font.PLAIN, 16));
 		btnAceptar.setBounds(640, 531, 115, 29);
 		contentPanel.add(btnAceptar);
@@ -181,14 +184,14 @@ public class Agregar_Estudiante extends JDialog {
 				dispose();
 			}
 		});
-		
+
 		btnCancelar.setFont(new Font("Sylfaen", Font.PLAIN, 16));
 		btnCancelar.setBounds(499, 532, 115, 29);
 		contentPanel.add(btnCancelar);
 
 		JLabel lblAoAcadmico = new JLabel("A\u00F1o Acad\u00E9mico:\r\n");
 		lblAoAcadmico.setFont(new Font("Sylfaen", Font.PLAIN, 18));
-		lblAoAcadmico.setBounds(427, 168, 152, 20);
+		lblAoAcadmico.setBounds(427, 321, 152, 20);
 		contentPanel.add(lblAoAcadmico);
 	}
 }
