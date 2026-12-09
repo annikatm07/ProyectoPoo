@@ -80,38 +80,55 @@ public class GestionProfesor extends JDialog {
 
 		JButton button = new JButton("Buscar");
 		button.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
-				String nombre = textField.getText().trim();
-				boolean valido=util.validarEspacio(nombre);
-				if (valido==false) {
-					JOptionPane.showMessageDialog(GestionProfesor.this,
-							"Debe introducir el nombre de un profesor");
-				} else {
-					valido=util.validarLetras(nombre);
-					if(valido==false){
-						JOptionPane.showMessageDialog(GestionProfesor.this,
-								"Un nombre no puede contener n\u00fameros");
-					}else{
-						Profesor p= cR4.buscarProfesor(nombre);
+		    public void actionPerformed(ActionEvent arg0) {
 
-						if (p == null) {
-							JOptionPane.showMessageDialog(GestionProfesor.this,
-									"El profesor no existe");
-						} else {
-							btnLimpiar.setEnabled(true);
-							
-							DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+		        String nombre = textField.getText().trim();
+		        boolean valido = util.validarEspacio(nombre);
 
-							modelo.setRowCount(0);
+		        if (valido == false) {
+		            JOptionPane.showMessageDialog(GestionProfesor.this,
+		                    "Debe introducir el nombre de un profesor");
+		        } else {
+		            valido = util.validarLetras(nombre);
 
-							modelo.addRow(new Object[] {
-									p.getNombre()
-							});
-						}
-					}
-				}
-			}
+		            if (valido == false) {
+		                JOptionPane.showMessageDialog(GestionProfesor.this,
+		                        "Un nombre no puede contener números");
+		            } else {
+
+		                DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+		                modelo.setRowCount(0);
+
+		                ArrayList<Profesor> lista = control.obtenerProfesores();
+		                int encontrados = 0;
+
+		                for (int i = 0; i < lista.size(); i++) {
+
+		                    Profesor profesor = lista.get(i);
+
+		                    if (profesor.getNombre().equalsIgnoreCase(nombre)) {
+
+		                        Object[] fila = {
+		                                profesor.getNombre(),
+		                                profesor.getId()
+		                        };
+
+		                        modelo.addRow(fila);
+		                        encontrados++;
+		                    }
+		                }
+
+		                btnLimpiar.setEnabled(true);
+
+		                if (encontrados == 0) {
+		                    JOptionPane.showMessageDialog(GestionProfesor.this,
+		                            "No existe ningún profesor con ese nombre");
+		                }
+		            }
+		        }
+		    }
 		});
+		
 		button.setFont(new Font("Sylfaen", Font.PLAIN, 17));
 		button.setBounds(379, 135, 115, 29);
 		contentPanel.add(button);
@@ -120,20 +137,29 @@ public class GestionProfesor extends JDialog {
 		scrollPane.setBounds(29, 208, 727, 146);
 
 		table = new JTable();
+
+		String[] columnas = {"Nombres", "ID"};
+		DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+
+		table.setModel(modelo);
+
+		table.getColumnModel().getColumn(1).setMinWidth(0);
+		table.getColumnModel().getColumn(1).setMaxWidth(0);
+		table.getColumnModel().getColumn(1).setWidth(0);
+
 		table.setBounds(39, 382, 727, -146);
 		scrollPane.setViewportView(table);
 		contentPanel.add(scrollPane);
 
 		ArrayList<Profesor> lista = control.obtenerProfesores();
-		String[] columnas = {"Nombres"};
-		DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
-
 		System.out.println(lista.size());
 		for(int i=0;i<lista.size();i++){
 			Object[] fila = {
-					lista.get(i).getNombre(),
-			};
-			modelo.addRow(fila);
+				    lista.get(i).getNombre(),
+				    lista.get(i).getId()
+				};
+
+				modelo.addRow(fila);
 		}
 		table.setModel(modelo);
 
@@ -155,12 +181,17 @@ public class GestionProfesor extends JDialog {
 		btnModificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				int fila = table.getSelectedRow();
-				String nombre = table.getValueAt(fila, 0).toString();
-				Profesor profesor = cR4.buscarProfesor(nombre);
 
-				Modificar_Profesor ventana = new Modificar_Profesor(profesor);
-				ventana.setVisible(true);
+				if (fila != -1) {
 
+				    String id = table.getValueAt(fila, 1).toString();
+				    Profesor profesor = FTC.getInstancia().buscarProfesor(id);
+
+				    if (profesor != null) {
+				        Modificar_Profesor ventana = new Modificar_Profesor(profesor);
+				        ventana.setVisible(true);
+				    }
+				}
 			}
 		});
 		btnModificar.setForeground(Color.WHITE);
@@ -174,8 +205,17 @@ public class GestionProfesor extends JDialog {
 		btnMostrar = new JButton("Mostrar");
 		btnMostrar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				Mostrar_Profesor ventana= new Mostrar_Profesor();
-				ventana.setVisible(true);
+				int fila = table.getSelectedRow();
+
+				if (fila != -1) {
+				    String id = table.getValueAt(fila, 1).toString();
+				    Profesor seleccionado = FTC.getInstancia().buscarProfesor(id);
+
+				    if (seleccionado != null) {
+				        Mostrar_Profesor ventana = new Mostrar_Profesor(seleccionado);
+				        ventana.setVisible(true);
+				    }
+				}
 			}
 		});
 		btnMostrar.setForeground(Color.WHITE);
@@ -205,8 +245,8 @@ public class GestionProfesor extends JDialog {
 				    );
 
 				    if (opcion == JOptionPane.YES_OPTION) {
-				        String nombre = table.getValueAt(fila, 0).toString();
-				        control.eliminarProfesor(nombre);
+				    	String id = table.getValueAt(fila, 1).toString();
+				    	control.eliminarProfesor(id);
 
 				        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
 				        modelo.removeRow(fila);
@@ -245,7 +285,10 @@ public class GestionProfesor extends JDialog {
 				ArrayList<Profesor> lista = control.obtenerProfesores();
 
 				for (int i = 0; i < lista.size(); i++) {
-					Object[] fila = {lista.get(i).getNombre()};
+					Object[] fila = {
+						    lista.get(i).getNombre(),
+						    lista.get(i).getId()
+						};
 					modelo.addRow(fila);
 				}
 
@@ -260,6 +303,7 @@ public class GestionProfesor extends JDialog {
 		btnLimpiar.setEnabled(false);
 	
 	table.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+		
 
 		public void valueChanged(ListSelectionEvent e) {
 

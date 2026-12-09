@@ -12,8 +12,9 @@ public class Profesor extends Persona{
 	private CategoriaDocente categoriaDocente;
 	private CargoConsejo cargoConsejo;
 	private CategoriaCientifica categoriaCientifica;
+	private String id;
 	
-	public Profesor(String nombre, String ci, String direccion, String centroLaboral, String organismoCentro,float salario,CategoriaDocente categoriaDocente,CargoConsejo cargoConsejo,CategoriaCientifica categoriaCientifica ) {
+	public Profesor(String nombre, String ci, String direccion, String centroLaboral, String organismoCentro,float salario,CategoriaDocente categoriaDocente,CargoConsejo cargoConsejo,CategoriaCientifica categoriaCientifica,String id ) {
 		super(nombre, ci, direccion);
 		this.setCentroLaboral(centroLaboral);
 		this.setOrganismoCentro(organismoCentro);
@@ -21,6 +22,7 @@ public class Profesor extends Persona{
 		this.setCategoriaDocente (categoriaDocente);
 		this.setCargoConsejo (cargoConsejo);
 		this.setCategoriaCientifica (categoriaCientifica);
+		this.setId(id);
 	}
     
 	public CategoriaCientifica getCategoriaCientifica() {
@@ -60,6 +62,14 @@ public class Profesor extends Persona{
 
 	public void setCentroLaboral(String centroLaboral) {
 		this.centroLaboral = centroLaboral;
+	}
+
+	public String getId() {
+		return id;
+	}
+
+	public void setId(String id) {
+		this.id = id;
 	}
 	
 }

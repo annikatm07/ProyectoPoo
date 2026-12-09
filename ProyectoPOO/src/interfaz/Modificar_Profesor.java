@@ -49,7 +49,6 @@ public class Modificar_Profesor extends JDialog {
 	public Modificar_Profesor(Profesor objetoProfesor) {
 		this.profesor = objetoProfesor;
 		this.control = new ControladoraGestion();
-		this.control = new ControladoraGestion();
 		comboBox = new JComboBox();
 		comboBox_1 = new JComboBox();
 		comboBox_2 = new JComboBox();
@@ -80,7 +79,7 @@ public class Modificar_Profesor extends JDialog {
 		textField_1.setColumns(10);
 		textField_1.setBounds(44, 197, 274, 26);
 		contentPanel.add(textField_1);
-		textField_1.setEditable(false);
+		
 
 		JLabel label_2 = new JLabel("Direcci\u00F3n:");
 		label_2.setFont(new Font("Sylfaen", Font.PLAIN, 18));
@@ -265,10 +264,6 @@ public class Modificar_Profesor extends JDialog {
 				}else if(control.validarLetras(nombre)==false){
 					JOptionPane.showMessageDialog(null,
 							"El nombre solo debe contener letras.");
-				}else if (control.comprobarNombreModificar(nombre, ci) == false) {
-					JOptionPane.showMessageDialog(null,
-							"Ya existe un profesor con ese nombre.");
-
 				}else if(control.validarLetras(centroLaboral)==false){
 					JOptionPane.showMessageDialog(null,
 							"El centro laboral solo debe contener letras.");
@@ -304,9 +299,9 @@ public class Modificar_Profesor extends JDialog {
 							}else{
 								control.modificarProfesor(nombre, ci, direccion,
 										centroLaboral, organismoCentro, salario, categoriaDocente,
-										cargoConsejo, categoriaCientifica);
+										cargoConsejo, categoriaCientifica, profesor.getId());
 								JOptionPane.showMessageDialog(null,
-										"Profesor agregado correctamente.");
+										"Profesor modificado correctamente.");
 
 								dispose();
 							}
