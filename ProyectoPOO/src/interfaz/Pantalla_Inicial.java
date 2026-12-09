@@ -12,17 +12,16 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
+import javax.swing.border.BevelBorder;
 import javax.swing.border.MatteBorder;
 
+import logica.UtilesDeValidaciones;
+import logica.UtilesGestion;
 import controladora.ControladoraGestion;
 import controladora.ControladoraReporte1;
 import controladora.ControladoraReporte2;
-import controladora.ControladoraReporte4;
-
-import javax.swing.border.BevelBorder;
-
-import logica.UtilesDeValidaciones;
 import controladora.ControladoraReporte3;
+import controladora.ControladoraReporte4;
 
 public class Pantalla_Inicial extends JFrame {
 
@@ -123,6 +122,12 @@ public class Pantalla_Inicial extends JFrame {
 		mnGestin.add(menuItem_2);
 		
 		JMenuItem menuItem_3 = new JMenuItem("Estudiante");
+		menuItem_3.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				GestionEstudiante ventana= new GestionEstudiante(new ControladoraGestion(),new UtilesDeValidaciones(),new UtilesGestion() );
+				ventana.setVisible(true);
+			}
+		});
 		menuItem_3.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnGestin.add(menuItem_3);
 		
