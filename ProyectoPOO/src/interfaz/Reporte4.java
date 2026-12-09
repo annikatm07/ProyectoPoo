@@ -70,53 +70,76 @@ public class Reporte4 extends JDialog {
 		textField.setColumns(10);
 
 		JButton btnBuscar = new JButton("Buscar");
-		btnBuscar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
-				String nombre = textField.getText().trim();
-				boolean valido=util.validarEspacio(nombre);
-				if (valido==false) {
-					JOptionPane.showMessageDialog(Reporte4.this,
-							"Debe introducir el nombre de un profesor");
-				} else {
-					valido=util.validarLetras(nombre);
-					if(valido==false){
-						JOptionPane.showMessageDialog(Reporte4.this,
-								"Un nombre no puede contener n\u00fameros");
 
-					}else{
-						Profesor p= reporte4.buscarProfesor(nombre);
+public void actionPerformed(ActionEvent arg0) {
 
-						if (p == null) {
-							JOptionPane.showMessageDialog(Reporte4.this,
-									"El profesor no existe");
-						} else {
-							ArrayList<PlanDocente> planes =
-									reporte4.reportePorProfesor(nombre);
+    String nombre = textField.getText().trim();
+    boolean valido = util.validarEspacio(nombre);
 
-							if (planes.isEmpty()) {
-								JOptionPane.showMessageDialog(Reporte4.this,
-										"El profesor no tiene planes docentes");
-							} else {
-								DefaultTableModel modelo =
-										(DefaultTableModel) tablaPlanes.getModel();
+    if (valido == false) {
 
-								modelo.setRowCount(0);
+        JOptionPane.showMessageDialog(Reporte4.this,
+                "Debe introducir el nombre de un profesor");
 
-								for (int i = 0; i < planes.size(); i++) {
-									PlanDocente pl = planes.get(i);
+    } else {
 
-									modelo.addRow(new Object[] {
-											pl.getSemestre(),
-											pl.getAsignatura().getNombre(),
-											pl.getGrupo().getNombre()
-									});
-								}
-							}
-						}
-					}
-				}
-			}
-		});
+        valido = util.validarLetras(nombre);
+
+        if (valido == false) {
+
+            JOptionPane.showMessageDialog(Reporte4.this,
+                    "Un nombre no puede contener números");
+
+        } else {
+
+            ArrayList<Profesor> profesores = reporte4.buscarProfesores(nombre);
+
+            DefaultTableModel modelo =
+                    (DefaultTableModel) tablaPlanes.getModel();
+
+            modelo.setRowCount(0);
+
+            if (profesores.isEmpty()) {
+
+                JOptionPane.showMessageDialog(Reporte4.this,
+                        "No existe ningún profesor con ese nombre");
+
+            } else {
+
+                int encontrados = 0;
+
+                for (int i = 0; i < profesores.size(); i++) {
+
+                    Profesor profesor = profesores.get(i);
+
+                    ArrayList<PlanDocente> planes =
+                            reporte4.reportePorProfesor(profesor);
+
+                    for (int j = 0; j < planes.size(); j++) {
+
+                        PlanDocente plan = planes.get(j);
+
+                        modelo.addRow(new Object[] {
+                                profesor.getNombre(),
+                                profesor.getId(),
+                                plan.getSemestre(),
+                                plan.getAsignatura().getNombre(),
+                                plan.getGrupo().getNombre()
+                        });
+
+                        encontrados++;
+                    }
+                }
+
+                if (encontrados == 0) {
+
+                    JOptionPane.showMessageDialog(Reporte4.this,
+                            "Los profesores encontrados no tienen planes docentes");
+                }
+            }
+        }
+    }
+}
 		btnBuscar.setFont(new Font("Sylfaen", Font.PLAIN, 17));
 		btnBuscar.setBounds(550, 134, 115, 29);
 		contentPanel.add(btnBuscar);
@@ -135,7 +158,7 @@ public class Reporte4 extends JDialog {
 
 		tablaPlanes.setModel(new DefaultTableModel(
 				new Object[][] {},
-				new String[] {"Semestre", "Asignatura", "Grupo"}
+				new String[] {"Profesor", "ID", "Semestre", "Asignatura", "Grupo"}
 				));
 
 		scrollPane = new JScrollPane(tablaPlanes);

@@ -132,6 +132,12 @@ public class Pantalla_Inicial extends JFrame {
 		mnGestin.add(menuItem_3);
 		
 		JMenuItem menuItem_4 = new JMenuItem("NoDocente");
+		menuItem_4.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				GestionNoDocente ventana= new GestionNoDocente(new ControladoraGestion(),new UtilesDeValidaciones(),new ControladoraReporte4());
+				ventana.setVisible(true);
+			}
+		});
 		menuItem_4.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnGestin.add(menuItem_4);
 		
