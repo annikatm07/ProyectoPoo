@@ -16,7 +16,6 @@ import javax.swing.border.BevelBorder;
 import javax.swing.border.MatteBorder;
 
 import logica.UtilesDeValidaciones;
-import logica.UtilesGestion;
 import controladora.ControladoraGestion;
 import controladora.ControladoraReporte1;
 import controladora.ControladoraReporte2;

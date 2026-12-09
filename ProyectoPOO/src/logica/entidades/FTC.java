@@ -276,7 +276,7 @@ public class FTC {
 			estudiante.setDireccion(direccion);
 			estudiante.setCentroLaboral(centroLaboral);
 			estudiante.setOrganismoCentro(organismoCentro);
-			estudiante.setA�o(annoAcademico);
+			estudiante.setAnno(annoAcademico);
 		}
 	}
 
@@ -312,17 +312,6 @@ public class FTC {
 		}
 	}
 
-	//Eliminar Profesor
-
-
-
-	public void eliminarProfesor(String nombreProf){
-		for(int i=0; i<profesores.size(); i++){
-			if(profesores.get(i).getNombre()==nombreProf){
-				profesores.remove(i);
-			}
-		}
-	}
 	//Modificar Profesor
 	public void modificarProfesor(String nombre, String ci,
 			String direccion, String centroLaboral, String organismoCentro,
@@ -348,13 +337,6 @@ public class FTC {
 	}
 
 	//Buscar CI Profesor
-	public Profesor buscarProfesor(String ci) {
-		Profesor pr=null;
-		for (int i=0; i<profesores.size(); i++) {
-			if (profesores.get(i).ci.equals(ci)) {
-				pr=profesores.get(i);
-			}
-		}
 	public void eliminarProfesor(String id) {
 
 	    for (int i = 0; i < profesores.size(); i++) {
@@ -401,23 +383,6 @@ Profesor pr=null;
 
 		return pr;
 	}
-
-	//Buscar que no exista ya ese profesor
-	public boolean comprobarNombreModificar(String nombre, String ci) {
-
-		for (int i=0; i<profesores.size(); i++) {
-
-			if (profesores.get(i).getNombre().equalsIgnoreCase(nombre)
-					&& !profesores.get(i).getCi().equals(ci)) {
-				return false;
-			}
-		}
-
-		return true;
-	}
-
-	
-	
 	
 	//crear no docentes
 	// CREAR NO DOCENTE

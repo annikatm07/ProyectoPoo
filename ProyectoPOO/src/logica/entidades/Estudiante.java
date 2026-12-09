@@ -17,7 +17,7 @@ public class Estudiante extends Persona {
 		super(nombre, ci, direccion);
 		this.id = UUID.randomUUID().toString();
 		this.setCentroLaboral(centroLaboral);
-		this.setAño(año);
+		this.setAnno(año);
 		this.setOrganismoCentro(organismoCentro);
 		this.evaluaciones = new ArrayList<Evaluacion>();
 	}
@@ -38,7 +38,7 @@ public class Estudiante extends Persona {
 		return año;
 	}
 	
-	public void setAño(AnnoAcademico año) {
+	public void setAnno(AnnoAcademico año) {
 		this.año = año;
 	}
 	

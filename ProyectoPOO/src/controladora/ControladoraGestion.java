@@ -65,12 +65,6 @@ public class ControladoraGestion {
 		valido=UtilesDeValidaciones.getInstancia().validarLetras(str);
 		return valido;
 	}
-	
-
-	public void crearEstudiante(String nombre, String ci, String direccion,String centroLaboral, String organismoCentro, AnnoAcademico annoAcademico){
-        FTC.getInstancia().crearEstudiante(nombre, ci, direccion,centroLaboral, organismoCentro, annoAcademico);
-    }
-	
 	//public boolean comprobarNuevo(String str){//no terminado
 		//boolean valido=false;
 		//valido=UtilesDeValidaciones.

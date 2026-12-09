@@ -11,16 +11,6 @@ public class UtilesDeValidaciones {
         }
         return instancia;
     }
-
-    public boolean validarEspacio(String str) {
-        boolean valido = false;
-
-        if (str != null && !str.trim().isEmpty()) {
-            valido = true;
-        }
-
-		return instancia;
-	}
 	
 	public boolean validarEspacio(String str){
 		boolean valido=false;
@@ -29,9 +19,7 @@ public class UtilesDeValidaciones {
 		}
 		return valido;
 	}
-        return valido;
-    }
-
+  
     public boolean validarLetras(String str) {
         boolean valido = false;
 
@@ -41,4 +29,5 @@ public class UtilesDeValidaciones {
 
         return valido;
     }
+
 }
