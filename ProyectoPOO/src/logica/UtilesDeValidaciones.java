@@ -9,7 +9,6 @@ public class UtilesDeValidaciones {
             instancia = new UtilesDeValidaciones();
             System.out.println("Se creo una instancia.");
         }
-
         return instancia;
     }
 
@@ -20,6 +19,16 @@ public class UtilesDeValidaciones {
             valido = true;
         }
 
+		return instancia;
+	}
+	
+	public boolean validarEspacio(String str){
+		boolean valido=false;
+		if(str != null && (!str.isEmpty() || !str.trim().isEmpty())){
+			valido=true;	
+		}
+		return valido;
+	}
         return valido;
     }
 

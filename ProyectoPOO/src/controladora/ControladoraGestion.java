@@ -18,6 +18,40 @@ public class ControladoraGestion {
                 centroLaboral, organismoCentro, salario, categoriaDocente,
                 cargoConsejo, categoriaCientifica,id);
     }
+	//Estudiante
+	public Estudiante buscarEstudiante(String nombre){  
+		Estudiante estudiante = null;
+		for (int i=0; i< FTC.getInstancia().getEstudiantes().size();i++){
+			Estudiante e=FTC.getInstancia().getEstudiantes().get(i);
+			if(e.getNombre().equalsIgnoreCase(nombre)){
+				estudiante = e;
+				break;
+			}
+		}
+		return estudiante; 
+	}
+
+	public void crearEstudiante(String nombre, String ci, String direccion,String centroLaboral, String organismoCentro, AnnoAcademico annoAcademico){
+        FTC.getInstancia().crearEstudiante(nombre, ci, direccion,centroLaboral, organismoCentro, annoAcademico);
+    }
+	
+	public ArrayList<Estudiante> obtenerEstudiantes(){
+		ArrayList<Estudiante> estudiantes = FTC.getInstancia().getEstudiantes();
+		return estudiantes;
+	}
+	
+	public void modificarEstudiante(String id, String nombre, String ci, String direccion,String centroLaboral, String organismoCentro, AnnoAcademico annoAcademico){
+	    FTC.getInstancia().modificarEstudiante(id,nombre, ci, direccion, centroLaboral, organismoCentro, annoAcademico);
+	}
+
+	
+	public boolean comprobarCiModificarEstudiante(String ci, String id) {
+	    return FTC.getInstancia().comprobarCiModificarEstudiante(ci, id);
+	}
+	
+	public void eliminarEstudiante(String id){
+		FTC.getInstancia().eliminarEstudiante(id);
+	}
 //VALIDAR
 	
 	public boolean validarEspacio(String str){
@@ -59,10 +93,7 @@ public class ControladoraGestion {
 		return profesores;
 	}
 	
-	public ArrayList<Estudiante> obtenerEstudiantes(){
-		ArrayList<Estudiante> estudiantes = FTC.getInstancia().getEstudiantes();
-		return estudiantes;
-	}
+	
 	
 //MODIFICAR Profesor
 	public void modificarProfesor(String nombre, String ci,
@@ -81,7 +112,6 @@ public class ControladoraGestion {
 
         FTC.getInstancia().crearNoDocente(nombre, ci, direccion,  areaLaboral, salario, id);
 	}
-	
 	// BUSCAR NO DOCENTE POR ID
 
 	public NoDocente buscarNoDocente(String id) {

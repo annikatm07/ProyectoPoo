@@ -1,11 +1,13 @@
 package logica.entidades;
 
 import java.util.ArrayList;
+import java.util.UUID;
 
 import logica.entidades.*;
 import logica.enumerados.AnnoAcademico;
 
 public class Estudiante extends Persona {
+	private String id;
 	private String centroLaboral;
 	private AnnoAcademico año;
 	private String organismoCentro;
@@ -13,12 +15,17 @@ public class Estudiante extends Persona {
 	
 	public Estudiante(String nombre, String ci, String direccion, String centroLaboral, AnnoAcademico año, String organismoCentro){
 		super(nombre, ci, direccion);
+		this.id = UUID.randomUUID().toString();
 		this.setCentroLaboral(centroLaboral);
 		this.setAño(año);
 		this.setOrganismoCentro(organismoCentro);
 		this.evaluaciones = new ArrayList<Evaluacion>();
 	}
 	
+	public String getId() {
+		return id;
+	}
+
 	public String getCentroLaboral() {
 		return centroLaboral;
 	}

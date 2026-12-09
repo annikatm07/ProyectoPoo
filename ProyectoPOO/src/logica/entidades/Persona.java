@@ -25,8 +25,6 @@ public abstract class Persona {
 		if(ci == null || ci.isEmpty()){
 			throw new IllegalArgumentException("ERROR : El carnet de identidad no puede ser nulo o vacío.");
 		}if(ci.length() != 11){
-			System.out.println("CI recibido: [" + ci + "]");
-			System.out.println("Cantidad de caracteres: " + ci.length());
 			throw new IllegalArgumentException("ERROR : El carnet debe contener 11 caracteres.");
 		}for(int i = 0;i<ci.length();i++){
 			char c = ci.charAt(i);

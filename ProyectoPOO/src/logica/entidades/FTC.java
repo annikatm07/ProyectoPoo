@@ -262,12 +262,99 @@ public class FTC {
 		estudiantesA.add(lista3);
 		return estudiantesA;
 	}
-
+	// Estudiante
 	public void crearEstudiante(String nombre, String ci, String direccion,String centroLaboral, String organismoCentro,AnnoAcademico annoAcademico) {
 		Estudiante nuevo = new Estudiante(nombre, ci, direccion,centroLaboral, annoAcademico, organismoCentro);
 		this.estudiantes.add(nuevo);
+	}
+
+	public void modificarEstudiante(String id, String nombre, String ci, String direccion,String centroLaboral, String organismoCentro, AnnoAcademico annoAcademico){
+		Estudiante estudiante = buscarEstudiante(id);
+		if (estudiante != null) {
+			estudiante.setNombre(nombre);
+			estudiante.setCi(ci);
+			estudiante.setDireccion(direccion);
+			estudiante.setCentroLaboral(centroLaboral);
+			estudiante.setOrganismoCentro(organismoCentro);
+			estudiante.setA�o(annoAcademico);
+		}
+	}
+
+	public Estudiante buscarEstudiante(String id) {
+		Estudiante estudiante = null;
+		for (int i = 0; i < this.estudiantes.size(); i++) {
+			Estudiante e = this.estudiantes.get(i);
+			if (e != null && e.getId() != null && e.getId().equals(id)) {
+				estudiante = e;
+				break;
+			}
+		}
+		return estudiante;
+	}
+	
+	public boolean comprobarCiModificarEstudiante(String ci, String id) {
+	    for (int i = 0; i < estudiantes.size(); i++) {
+	        Estudiante e = estudiantes.get(i);
+	        if (e != null && e.getCi() != null && e.getId() != null) {
+	            if (e.getCi().equals(ci) && !e.getId().equals(id)) {
+	                return false;
+	            }
+	        }
+	    }
+	    return true;
+	}
+	
+	public void eliminarEstudiante(String id) {
+		for(int i = 0; i < estudiantes.size(); i++){
+			if(estudiantes.get(i).getId().equals(id)){
+				estudiantes.remove(i);
+			}
+		}
+	}
+
 	//Eliminar Profesor
 
+
+
+	public void eliminarProfesor(String nombreProf){
+		for(int i=0; i<profesores.size(); i++){
+			if(profesores.get(i).getNombre()==nombreProf){
+				profesores.remove(i);
+			}
+		}
+	}
+	//Modificar Profesor
+	public void modificarProfesor(String nombre, String ci,
+			String direccion, String centroLaboral, String organismoCentro,
+			float salario, CategoriaDocente categoriaDocente,
+			CargoConsejo cargoConsejo, CategoriaCientifica categoriaCientifica) {
+
+		Profesor profesor = buscarProfesor(ci);
+
+		if (profesor != null) {
+
+
+
+			profesor.setNombre(nombre);
+			profesor.setDireccion(direccion);
+			profesor.setCentroLaboral(centroLaboral);
+			profesor.setOrganismoCentro(organismoCentro);
+			profesor.setSalario(salario);
+			profesor.setCategoriaDocente(categoriaDocente);
+			profesor.setCargoConsejo(cargoConsejo);
+			profesor.setCategoriaCientifica(categoriaCientifica);
+
+		}
+	}
+
+	//Buscar CI Profesor
+	public Profesor buscarProfesor(String ci) {
+		Profesor pr=null;
+		for (int i=0; i<profesores.size(); i++) {
+			if (profesores.get(i).ci.equals(ci)) {
+				pr=profesores.get(i);
+			}
+		}
 	public void eliminarProfesor(String id) {
 
 	    for (int i = 0; i < profesores.size(); i++) {
@@ -312,8 +399,24 @@ Profesor pr=null;
 	        }
 	    }
 
-	    return pr;
+		return pr;
 	}
+
+	//Buscar que no exista ya ese profesor
+	public boolean comprobarNombreModificar(String nombre, String ci) {
+
+		for (int i=0; i<profesores.size(); i++) {
+
+			if (profesores.get(i).getNombre().equalsIgnoreCase(nombre)
+					&& !profesores.get(i).getCi().equals(ci)) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	
 	
 	
 	//crear no docentes
