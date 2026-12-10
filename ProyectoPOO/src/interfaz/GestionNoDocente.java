@@ -344,8 +344,8 @@ public class GestionNoDocente extends JDialog {
 	    for (int i = 0; i < lista.size(); i++) {
 
 	        Object[] fila = {
-	                lista.get(i).getNombre(),
-	                lista.get(i).getId()
+	            lista.get(i).getNombre(),
+	            lista.get(i).getId()
 	        };
 
 	        modelo.addRow(fila);
@@ -353,7 +353,6 @@ public class GestionNoDocente extends JDialog {
 
 	    table.setModel(modelo);
 
-	    // Ocultar la columna ID
 	    table.getColumnModel().getColumn(1).setMinWidth(0);
 	    table.getColumnModel().getColumn(1).setMaxWidth(0);
 	    table.getColumnModel().getColumn(1).setWidth(0);
