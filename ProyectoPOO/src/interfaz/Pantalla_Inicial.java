@@ -92,7 +92,7 @@ public class Pantalla_Inicial extends JFrame {
 		JMenuItem menuItem_9 = new JMenuItem("4-Mostrar la planificaci\u00F3n...");
 		menuItem_9.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				 Reporte4 ventana = new Reporte4(new ControladoraReporte4(), new UtilesDeValidaciones());
+				 Reporte4 ventana = new Reporte4(new ControladoraReporte4());
 			        ventana.setLocationRelativeTo(null);
 			        ventana.setVisible(true);
 			}
@@ -109,7 +109,7 @@ public class Pantalla_Inicial extends JFrame {
 		JMenuItem menuItem_2 = new JMenuItem("Profesor");
 		menuItem_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				GestionProfesor ventana= new GestionProfesor(new ControladoraGestion(),new UtilesDeValidaciones(),new ControladoraReporte4());
+				GestionProfesor ventana= new GestionProfesor(new ControladoraGestion(),new UtilesDeValidaciones());
 				ventana.setVisible(true);
 				
 			}
@@ -130,7 +130,7 @@ public class Pantalla_Inicial extends JFrame {
 		JMenuItem menuItem_4 = new JMenuItem("NoDocente");
 		menuItem_4.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				GestionNoDocente ventana= new GestionNoDocente(new ControladoraGestion(),new UtilesDeValidaciones(),new ControladoraReporte4());
+				GestionNoDocente ventana= new GestionNoDocente(new ControladoraGestion(),new UtilesDeValidaciones());
 				ventana.setVisible(true);
 			}
 		});
@@ -152,10 +152,22 @@ public class Pantalla_Inicial extends JFrame {
 		mnGestin.add(menuItem_6);
 		
 		JMenuItem menuItem_7 = new JMenuItem("PlanEstudio");
+		menuItem_7.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				GestionPlanEstudio ventana= new GestionPlanEstudio(new ControladoraGestion(),new UtilesDeValidaciones());
+				ventana.setVisible(true);
+			}
+		});
 		menuItem_7.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnGestin.add(menuItem_7);
 		
 		JMenuItem menuItem_8 = new JMenuItem("Asignatura");
+		menuItem_8.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				GestionAsignatura ventana= new GestionAsignatura(new ControladoraGestion(),new UtilesDeValidaciones());
+				ventana.setVisible(true);
+			}
+		});
 		menuItem_8.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnGestin.add(menuItem_8);
 		

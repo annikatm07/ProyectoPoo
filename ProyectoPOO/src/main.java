@@ -53,29 +53,51 @@ public class main {
 
 		// ASIGNATURAS
 
-		Asignatura a1 = new Asignatura("Programacion I",AnnoAcademico.PRIMERO, Semestre.PRIMER, 64);
-		Asignatura a2 = new Asignatura("Matematica I", AnnoAcademico.PRIMERO, Semestre.PRIMER, 48);
-		Asignatura a3 = new Asignatura("Matematica Discreta", AnnoAcademico.PRIMERO, Semestre.PRIMER, 34);
-		Asignatura a4 = new Asignatura("Educacion Fisica I", AnnoAcademico.PRIMERO, Semestre.PRIMER, 22);
-		Asignatura a5 = new Asignatura("Introduccion a la Informatica", AnnoAcademico.PRIMERO, Semestre.SEGUNDO, 48);
-		Asignatura a6 = new Asignatura("Programacion II", AnnoAcademico.PRIMERO, Semestre.SEGUNDO, 64);
-		Asignatura a7 = new Asignatura("Algebra", AnnoAcademico.PRIMERO, Semestre.SEGUNDO, 48);
-		Asignatura a8 = new Asignatura("Fisica I", AnnoAcademico.PRIMERO, Semestre.SEGUNDO, 48);
-		Asignatura a9 = new Asignatura("Programacion III", AnnoAcademico.SEGUNDO, Semestre.PRIMER, 64);
-		Asignatura a10 = new Asignatura("Base de Datos", AnnoAcademico.SEGUNDO, Semestre.PRIMER, 64);
-		Asignatura a11 = new Asignatura("Estructuras de Datos", AnnoAcademico.SEGUNDO, Semestre.PRIMER, 48);
-		Asignatura a12 = new Asignatura("Sistemas Operativos", AnnoAcademico.SEGUNDO, Semestre.SEGUNDO, 48);
-		Asignatura a13 = new Asignatura("Ingenieria de Software", AnnoAcademico.TERCERO, Semestre.PRIMER, 64);
-		Asignatura a14 = new Asignatura("Redes de Computadoras", AnnoAcademico.TERCERO, Semestre.PRIMER, 48);
-		Asignatura a15 = new Asignatura("Inteligencia Artificial", AnnoAcademico.CUARTO, Semestre.SEGUNDO, 64);
-		Asignatura a16 = new Asignatura("Arquitectura de Computadoras", AnnoAcademico.CUARTO, Semestre.PRIMER, 64);
-		Asignatura a17 = new Asignatura("Seguridad Informatica", AnnoAcademico.CUARTO, Semestre.SEGUNDO, 48);
-		Asignatura a18 = new Asignatura("Gestion de Proyectos Informaticos", AnnoAcademico.CUARTO, Semestre.PRIMER, 48);
-		Asignatura a19 = new Asignatura("Auditoria Informatica", AnnoAcademico.CUARTO, Semestre.SEGUNDO, 48);
-		Asignatura a20 = new Asignatura("Inteligencia de Negocios", AnnoAcademico.QUINTO, Semestre.SEGUNDO, 64);
-		Asignatura a21 = new Asignatura("Practica Profesional", AnnoAcademico.SEXTO, Semestre.SEGUNDO, 96);
+		Asignatura a1 = new Asignatura("Programacion I",AnnoAcademico.PRIMERO, Semestre.PRIMER, 64,"as1");
+		Asignatura a2 = new Asignatura("Matematica I", AnnoAcademico.PRIMERO, Semestre.PRIMER, 48,"as2");
+		Asignatura a3 = new Asignatura("Matematica Discreta", AnnoAcademico.PRIMERO, Semestre.PRIMER, 34,"as3");
+		Asignatura a4 = new Asignatura("Educacion Fisica I", AnnoAcademico.PRIMERO, Semestre.PRIMER, 22,"as4");
+		Asignatura a5 = new Asignatura("Introduccion a la Informatica", AnnoAcademico.PRIMERO, Semestre.SEGUNDO, 48,"as5");
+		Asignatura a6 = new Asignatura("Programacion II", AnnoAcademico.PRIMERO, Semestre.SEGUNDO, 64,"as6");
+		Asignatura a7 = new Asignatura("Algebra", AnnoAcademico.PRIMERO, Semestre.SEGUNDO, 48,"as7");
+		Asignatura a8 = new Asignatura("Fisica I", AnnoAcademico.PRIMERO, Semestre.SEGUNDO, 48,"as8");
+		Asignatura a9 = new Asignatura("Programacion III", AnnoAcademico.SEGUNDO, Semestre.PRIMER, 64,"as9");
+		Asignatura a10 = new Asignatura("Base de Datos", AnnoAcademico.SEGUNDO, Semestre.PRIMER, 64,"as1o");
+		Asignatura a11 = new Asignatura("Estructuras de Datos", AnnoAcademico.SEGUNDO, Semestre.PRIMER, 48,"as11");
+		Asignatura a12 = new Asignatura("Sistemas Operativos", AnnoAcademico.SEGUNDO, Semestre.SEGUNDO, 48,"as12");
+		Asignatura a13 = new Asignatura("Ingenieria de Software", AnnoAcademico.TERCERO, Semestre.PRIMER, 64,"as13");
+		Asignatura a14 = new Asignatura("Redes de Computadoras", AnnoAcademico.TERCERO, Semestre.PRIMER, 48,"as14");
+		Asignatura a15 = new Asignatura("Inteligencia Artificial", AnnoAcademico.CUARTO, Semestre.SEGUNDO, 64,"as15");
+		Asignatura a16 = new Asignatura("Arquitectura de Computadoras", AnnoAcademico.CUARTO, Semestre.PRIMER, 64,"as16");
+		Asignatura a17 = new Asignatura("Seguridad Informatica", AnnoAcademico.CUARTO, Semestre.SEGUNDO, 48,"as17");
+		Asignatura a18 = new Asignatura("Gestion de Proyectos Informaticos", AnnoAcademico.CUARTO, Semestre.PRIMER, 48,"as18");
+		Asignatura a19 = new Asignatura("Auditoria Informatica", AnnoAcademico.CUARTO, Semestre.SEGUNDO, 48,"as19");
+		Asignatura a20 = new Asignatura("Inteligencia de Negocios", AnnoAcademico.QUINTO, Semestre.SEGUNDO, 64,"as20");
+		Asignatura a21 = new Asignatura("Practica Profesional", AnnoAcademico.SEXTO, Semestre.SEGUNDO, 96,"as21");
 
+		// REGISTRAR TODAS LAS ASIGNATURAS
 
+		FTC.getInstancia().agregarAsignatura(a1);
+		FTC.getInstancia().agregarAsignatura(a2);
+		FTC.getInstancia().agregarAsignatura(a3);
+		FTC.getInstancia().agregarAsignatura(a4);
+		FTC.getInstancia().agregarAsignatura(a5);
+		FTC.getInstancia().agregarAsignatura(a6);
+		FTC.getInstancia().agregarAsignatura(a7);
+		FTC.getInstancia().agregarAsignatura(a8);
+		FTC.getInstancia().agregarAsignatura(a9);
+		FTC.getInstancia().agregarAsignatura(a10);
+		FTC.getInstancia().agregarAsignatura(a11);
+		FTC.getInstancia().agregarAsignatura(a12);
+		FTC.getInstancia().agregarAsignatura(a13);
+		FTC.getInstancia().agregarAsignatura(a14);
+		FTC.getInstancia().agregarAsignatura(a15);
+		FTC.getInstancia().agregarAsignatura(a16);
+		FTC.getInstancia().agregarAsignatura(a17);
+		FTC.getInstancia().agregarAsignatura(a18);
+		FTC.getInstancia().agregarAsignatura(a19);
+		FTC.getInstancia().agregarAsignatura(a20);
+		FTC.getInstancia().agregarAsignatura(a21);
 		// PLANES DE ESTUDIO
 
 		// PRIMER AÑO
@@ -91,12 +113,19 @@ public class main {
 
 		//PLAN DE ESTUDIO
 
-		PlanEstudio pe1 = new PlanEstudio(1);
-		PlanEstudio pe2 = new PlanEstudio(2);
-		PlanEstudio pe3 = new PlanEstudio(3);
-		PlanEstudio pe4 = new PlanEstudio(4);
-		PlanEstudio pe5 = new PlanEstudio(5);
-		PlanEstudio pe6 = new PlanEstudio(6);
+		PlanEstudio pe1 = new PlanEstudio("1", "Plan de estudio 1er año");
+		PlanEstudio pe2 = new PlanEstudio("2", "Plan de estudio 2do año");
+		PlanEstudio pe3 = new PlanEstudio("3", "Plan de estudio 3er año");
+		PlanEstudio pe4 = new PlanEstudio("4", "Plan de estudio 4to año");
+		PlanEstudio pe5 = new PlanEstudio("5", "Plan de estudio 5to año");
+		PlanEstudio pe6 = new PlanEstudio("6", "Plan de estudio 6to año");
+		
+		FTC.getInstancia().agregarPlanEstudio(pe1);
+		FTC.getInstancia().agregarPlanEstudio(pe2);
+		FTC.getInstancia().agregarPlanEstudio(pe3);
+		FTC.getInstancia().agregarPlanEstudio(pe4);
+		FTC.getInstancia().agregarPlanEstudio(pe5);
+		FTC.getInstancia().agregarPlanEstudio(pe6);
 
 		//PRIMER AÑO
 		pe1.agregarAsignatura(a1);

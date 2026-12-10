@@ -158,13 +158,10 @@ public class Agregar_Estudiante extends JDialog {
 				}else if(UtilesDeValidaciones.getInstancia().validarLetras(organismoCentro) == false){
 					JOptionPane.showMessageDialog(null,"El organismo del centro solo debe contener letras.");
 
-				}else if(ci.length() != 11){
+				}else if (control.validarCarnet(ci) == false) {
 
-					JOptionPane.showMessageDialog(null,"El carnet debe contener 11 caracteres.");
-
-				}else if(UtilesDeValidaciones.getInstancia().validarCarnet(ci) == false){
-
-					JOptionPane.showMessageDialog(null,"Caracter inválido,solo se permiten dígitos del 0-9.");
+				    JOptionPane.showMessageDialog(null,
+				            "El carnet de identidad debe tener 11 dígitos, solo válidos del 0-9.");
 
 				}else{
 					control.crearEstudiante(nombre, ci, direccion,centroLaboral,organismoCentro,annoAcademico);

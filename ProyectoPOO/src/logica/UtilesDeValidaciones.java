@@ -14,7 +14,7 @@ public class UtilesDeValidaciones {
 	
 	public boolean validarEspacio(String str){
 		boolean valido=false;
-		if(str != null && (!str.isEmpty() || !str.trim().isEmpty())){
+		if(str != null && !str.trim().isEmpty()){
 			valido=true;	
 		}
 		return valido;
