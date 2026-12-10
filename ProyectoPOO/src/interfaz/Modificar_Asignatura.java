@@ -118,8 +118,6 @@ public class Modificar_Asignatura extends JDialog {
         comboSemestre.setBounds(483, 248, 274, 26);
         contentPanel.add(comboSemestre);
 
-        // BOTÓN GUARDAR
-
         JButton btnGuardar = new JButton("Guardar");
         btnGuardar.setFont(new Font("Sylfaen", Font.PLAIN, 16));
         btnGuardar.setBounds(675, 474, 115, 29);
@@ -127,107 +125,112 @@ public class Modificar_Asignatura extends JDialog {
         btnGuardar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
 
-                String nombre = textNombre.getText().trim();
-                String horasTexto = textHoras.getText().trim();
 
-                // CONVERTIR AÑO ACADÉMICO
+String nombre = textNombre.getText().trim();
+String horasTexto = textHoras.getText().trim();
+String añoTexto = (String) comboAnno.getSelectedItem();
 
-                String añoTexto = (String) comboAnno.getSelectedItem();
+AnnoAcademico año = null;
 
-                AnnoAcademico año = null;
+if (añoTexto.equals("Primero")) {
+    año = AnnoAcademico.PRIMERO;
+}
+else if (añoTexto.equals("Segundo")) {
+    año = AnnoAcademico.SEGUNDO;
+}
+else if (añoTexto.equals("Tercero")) {
+    año = AnnoAcademico.TERCERO;
+}
+else if (añoTexto.equals("Cuarto")) {
+    año = AnnoAcademico.CUARTO;
+}
+else if (añoTexto.equals("Quinto")) {
+    año = AnnoAcademico.QUINTO;
+}
+else if (añoTexto.equals("Sexto")) {
+    año = AnnoAcademico.SEXTO;
+}
 
-                if (añoTexto.equals("Primero")) {
-                    año = AnnoAcademico.PRIMERO;
-                }
-                else if (añoTexto.equals("Segundo")) {
-                    año = AnnoAcademico.SEGUNDO;
-                }
-                else if (añoTexto.equals("Tercero")) {
-                    año = AnnoAcademico.TERCERO;
-                }
-                else if (añoTexto.equals("Cuarto")) {
-                    año = AnnoAcademico.CUARTO;
-                }
-                else if (añoTexto.equals("Quinto")) {
-                    año = AnnoAcademico.QUINTO;
-                }
-                else if (añoTexto.equals("Sexto")) {
-                    año = AnnoAcademico.SEXTO;
-                }
+String semestreTexto = (String) comboSemestre.getSelectedItem();
 
-                // CONVERTIR SEMESTRE
+Semestre semestre = null;
 
-                String semestreTexto = (String) comboSemestre.getSelectedItem();
+if (semestreTexto.equals("Primero")) {
+    semestre = Semestre.PRIMER;
+}
+else if (semestreTexto.equals("Segundo")) {
+    semestre = Semestre.SEGUNDO;
+}
 
-                Semestre semestre = null;
+if (control.validarEspacio(nombre) == false ||
+        control.validarEspacio(horasTexto) == false ||
+        comboAnno.getSelectedIndex() == 0 ||
+        comboSemestre.getSelectedIndex() == 0) {
 
-                if (semestreTexto.equals("Primero")) {
-                    semestre = Semestre.PRIMER;
-                }
-                else if (semestreTexto.equals("Segundo")) {
-                    semestre = Semestre.SEGUNDO;
-                }
+    JOptionPane.showMessageDialog(null,
+            "Debe completar todos los campos para modificar la asignatura.");
 
-                // VALIDACIONES
+}
+else if (control.validarNumeros(horasTexto) == false) {
 
-                if (control.validarEspacio(nombre) == false ||
-                        control.validarEspacio(horasTexto) == false ||
-                        comboAnno.getSelectedIndex() == 0 ||
-                        comboSemestre.getSelectedIndex() == 0) {
+    JOptionPane.showMessageDialog(null,
+            "Las horas de clase deben ser un número entero.");
 
-                    JOptionPane.showMessageDialog(null,
-                            "Debe completar todos los campos para modificar la asignatura.");
+}
+else {
 
-                }
-                else if (control.validarNumeros(horasTexto) == false) {
+    try {
 
-                    JOptionPane.showMessageDialog(null,
-                            "Las horas de clase deben ser un número entero.");
+        int horas = Integer.parseInt(horasTexto);
 
-                }
-                else if (Integer.parseInt(horasTexto) <= 0) {
+        if (horas <= 0) {
 
-                    JOptionPane.showMessageDialog(null,
-                            "Las horas de clase deben ser mayores que cero.");
+            JOptionPane.showMessageDialog(null,
+                    "Las horas de clase deben ser mayores que cero.");
 
-                }
-                else {
+        }
+        else {
 
-                    int horas = Integer.parseInt(horasTexto);
+            boolean huboCambios = false;
 
-                    boolean huboCambios = false;
+            if (!nombre.equals(asignatura.getNombre())
+                    || año != asignatura.getAño()
+                    || semestre != asignatura.getSemestre()
+                    || horas != asignatura.getHorasClase()) {
 
-                    if (!nombre.equals(asignatura.getNombre())
-                            || año != asignatura.getAño()
-                            || semestre != asignatura.getSemestre()
-                            || horas != asignatura.getHorasClase()) {
+                huboCambios = true;
+            }
 
-                        huboCambios = true;
-                    }
+            if (huboCambios == false) {
 
-                    if (huboCambios == false) {
+                JOptionPane.showMessageDialog(null,
+                        "No se realizó ningún cambio.");
 
-                        JOptionPane.showMessageDialog(null,
-                                "No se realizó ningún cambio.");
+            }
+            else {
 
-                    }
-                    else {
+                control.modificarAsignatura(nombre, año, semestre,
+                        horas, asignatura.getId());
 
-                        control.modificarAsignatura(nombre, año, semestre,
-                                horas, asignatura.getId());
+                JOptionPane.showMessageDialog(null,
+                        "Asignatura modificada correctamente.");
 
-                        JOptionPane.showMessageDialog(null,
-                                "Asignatura modificada correctamente.");
+                dispose();
+            }
+        }
 
-                        dispose();
-                    }
-                }
+    } catch (NumberFormatException ex) {
+
+        JOptionPane.showMessageDialog(null,
+                "La cantidad de horas introducida es demasiado grande.");
+    }
+}
+
             }
         });
 
         contentPanel.add(btnGuardar);
 
-        // BOTÓN CANCELAR
 
         JButton btnCancelar = new JButton("Cancelar");
         btnCancelar.setFont(new Font("Sylfaen", Font.PLAIN, 16));
@@ -244,7 +247,6 @@ public class Modificar_Asignatura extends JDialog {
         cargarDatos();
     }
 
-    // CARGAR DATOS DE LA ASIGNATURA
 
     private void cargarDatos() {
 

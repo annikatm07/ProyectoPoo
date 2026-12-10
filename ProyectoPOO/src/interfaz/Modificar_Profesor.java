@@ -279,7 +279,12 @@ public class Modificar_Profesor extends JDialog {
 						if (salario <= 0) {
 							JOptionPane.showMessageDialog(null,
 									"El salario debe ser mayor que cero.");
-						}else {
+						}else if (salario <= 0 || salario > 100000) {
+
+							    JOptionPane.showMessageDialog(null,
+							        "El salario debe ser mayor que cero y no superar los 100000.");
+
+							} else {
 						boolean huboCambios = false;
 
 							if (!nombre.equals(profesor.getNombre())
@@ -293,7 +298,6 @@ public class Modificar_Profesor extends JDialog {
 							        || categoriaCientifica != profesor.getCategoriaCientifica()) {
 
 							    huboCambios = true;
-								
 							}
 							if (!huboCambios) {
 								JOptionPane.showMessageDialog(null, "No se realizó ningún cambio.");
