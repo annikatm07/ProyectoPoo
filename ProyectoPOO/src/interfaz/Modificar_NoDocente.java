@@ -53,42 +53,42 @@ public class Modificar_NoDocente extends JDialog {
         contentPanel.setLayout(null);
 
         JLabel label = new JLabel("Nombre:");
-        label.setBounds(44, 61, 69, 20);
+        label.setBounds(44, 93, 69, 20);
         label.setFont(new Font("Sylfaen", Font.PLAIN, 18));
         contentPanel.add(label);
 
         textField = new JTextField();
-        textField.setBounds(44, 99, 274, 26);
+        textField.setBounds(44, 131, 274, 26);
         textField.setColumns(10);
         contentPanel.add(textField);
 
         JLabel label_1 = new JLabel("Carnet de Identidad:");
-        label_1.setBounds(44, 161, 152, 20);
+        label_1.setBounds(44, 211, 152, 20);
         label_1.setFont(new Font("Sylfaen", Font.PLAIN, 18));
         contentPanel.add(label_1);
 
         textField_1 = new JTextField();
-        textField_1.setBounds(44, 197, 274, 26);
+        textField_1.setBounds(44, 247, 274, 26);
         textField_1.setColumns(10);
         contentPanel.add(textField_1);
 
         JLabel label_2 = new JLabel("Dirección:");
-        label_2.setBounds(44, 259, 80, 20);
+        label_2.setBounds(44, 329, 80, 20);
         label_2.setFont(new Font("Sylfaen", Font.PLAIN, 18));
         contentPanel.add(label_2);
 
         textField_2 = new JTextField();
-        textField_2.setBounds(44, 295, 274, 26);
+        textField_2.setBounds(44, 365, 274, 26);
         textField_2.setColumns(10);
         contentPanel.add(textField_2);
 
         JLabel lblSalario = new JLabel("Salario:");
-        lblSalario.setBounds(44, 448, 125, 20);
+        lblSalario.setBounds(482, 211, 125, 20);
         lblSalario.setFont(new Font("Sylfaen", Font.PLAIN, 18));
         contentPanel.add(lblSalario);
 
         textField_5 = new JTextField();
-        textField_5.setBounds(44, 484, 274, 26);
+        textField_5.setBounds(482, 247, 274, 26);
         textField_5.setColumns(10);
         contentPanel.add(textField_5);
 
@@ -118,7 +118,7 @@ public class Modificar_NoDocente extends JDialog {
         });
 
         JLabel lblAreaLaboral = new JLabel("Área Laboral:");
-        lblAreaLaboral.setBounds(483, 161, 152, 20);
+        lblAreaLaboral.setBounds(482, 93, 152, 20);
         lblAreaLaboral.setFont(new Font("Sylfaen", Font.PLAIN, 18));
         contentPanel.add(lblAreaLaboral);
 
@@ -128,9 +128,9 @@ public class Modificar_NoDocente extends JDialog {
                 "Seleccione un área",
                 "Secretaría Docente",
                 "Biblioteca",
-                "Laboratorio"
+                "Laboratorio",
         }));
-        comboBox.setBounds(483, 197, 274, 26);
+        comboBox.setBounds(482, 129, 274, 26);
         contentPanel.add(comboBox);
 
         JButton btnGuardar = new JButton("Guardar");
@@ -166,9 +166,12 @@ public class Modificar_NoDocente extends JDialog {
 
                     JOptionPane.showMessageDialog(null,
                             "Debe completar todos los campos para modificar el miembro del personal.");
+                }else if (control.validarCarnet(ci) == false) {
 
-                }
-                else if (control.validarLetras(nombre) == false) {
+				    JOptionPane.showMessageDialog(null,
+				            "El carnet de identidad debe tener 11 dígitos, solo válidos del 0-9.");
+
+                } else if (control.validarLetras(nombre) == false) {
 
                     JOptionPane.showMessageDialog(null,
                             "El nombre solo debe contener letras.");
