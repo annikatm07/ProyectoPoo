@@ -71,10 +71,10 @@ public class Reporte4 extends JDialog {
 
 		JButton btnBuscar = new JButton("Buscar");
 
-public void actionPerformed(ActionEvent arg0) {
+		public void actionPerformed(ActionEvent arg0) {
 
-    String nombre = textField.getText().trim();
-    boolean valido = util.validarEspacio(nombre);
+			String nombre = textField.getText().trim();
+			boolean valido = util.validarEspacio(nombre);
 
     if (valido == false) {
 

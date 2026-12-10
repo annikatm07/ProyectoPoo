@@ -118,22 +118,22 @@ public class Agregar_Estudiante extends JDialog {
 
 				String categoria = (String) comboBox.getSelectedItem();
 				AnnoAcademico annoAcademico = null;
-				if (categoria.equals("PRIMERO")){
+				if (categoria.equals("Primerp")){
 					annoAcademico = AnnoAcademico.PRIMERO;
 				}
-				else if (categoria.equals("SEGUNDO")){
+				else if (categoria.equals("Segundo")){
 					annoAcademico = AnnoAcademico.SEGUNDO;
 				}
-				else if  (categoria.equals("TERCERO")) {
+				else if  (categoria.equals("Tercero")) {
 					annoAcademico = AnnoAcademico.TERCERO;
 				}
-				else if (categoria.equals("CUARTO")) {
+				else if (categoria.equals("Cuarto")) {
 					annoAcademico = AnnoAcademico.CUARTO;
 				}
-				else if (categoria.equals("QUINTO")) {
+				else if (categoria.equals("Quinto")) {
 					annoAcademico = AnnoAcademico.QUINTO;
 				}
-				else if (categoria.equals("SEXTO")) {
+				else if (categoria.equals("Sexto")) {
 					annoAcademico = AnnoAcademico.SEXTO;
 				}
 

@@ -173,7 +173,7 @@ public class Modificar_Estudiante extends JDialog {
 					boolean huboCambios = false;
 					if (!nombre.equals(estudiante.getNombre()) || !ci.equals(estudiante.getCi())|| !direccion.equals(estudiante.getDireccion())
 							|| !centroLaboral.equals(estudiante.getCentroLaboral())|| !organismoCentro.equals(estudiante.getOrganismoCentro())
-							|| annoAcademico != estudiante.getAño()) {
+							|| annoAcademico != estudiante.getAnno()) {
 						huboCambios = true;	
 					}
 					if (!huboCambios) {
@@ -217,17 +217,17 @@ public class Modificar_Estudiante extends JDialog {
 		textField_3.setText(estudiante.getDireccion());
 		textField_4.setText(estudiante.getOrganismoCentro());
 
-		if (estudiante.getAño() == AnnoAcademico.PRIMERO) {
+		if (estudiante.getAnno() == AnnoAcademico.PRIMERO) {
 			comboBox.setSelectedItem("Primero");
-		} else if (estudiante.getAño() == AnnoAcademico.SEGUNDO) {
+		} else if (estudiante.getAnno() == AnnoAcademico.SEGUNDO) {
 			comboBox.setSelectedItem("Segundo");
-		} else if (estudiante.getAño() == AnnoAcademico.TERCERO) {
+		} else if (estudiante.getAnno() == AnnoAcademico.TERCERO) {
 			comboBox.setSelectedItem("Tercero");
-		} else if (estudiante.getAño() == AnnoAcademico.CUARTO) {
+		} else if (estudiante.getAnno() == AnnoAcademico.CUARTO) {
 			comboBox.setSelectedItem("Cuarto");
-		} else if (estudiante.getAño() == AnnoAcademico.QUINTO){
+		} else if (estudiante.getAnno() == AnnoAcademico.QUINTO){
 			comboBox.setSelectedItem("Quinto");
-		}else if(estudiante.getAño() == AnnoAcademico.SEXTO){
+		}else if(estudiante.getAnno() == AnnoAcademico.SEXTO){
 			comboBox.setSelectedItem("Sexto");
 		}
 	}

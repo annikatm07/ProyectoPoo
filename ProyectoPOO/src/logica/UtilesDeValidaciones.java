@@ -30,4 +30,14 @@ public class UtilesDeValidaciones {
         return valido;
     }
 
+public boolean validarCarnet(String ci){
+	boolean valido = true;
+	for(int i = 0;i < ci.length();i++){
+		char c = ci.charAt(i);
+		if(c < '0' || c > '9'){
+			valido = false;
+		}
+	}
+	return valido;
+}
 }
