@@ -396,18 +396,6 @@ public class FTC {
 
 		}
 	}
-
-	//Buscar CI Profesor
-	public void eliminarProfesor(String id) {
-
-		for (int i = 0; i < profesores.size(); i++) {
-
-			if (profesores.get(i).getId().equals(id)) {
-				profesores.remove(i);
-				break;
-			}
-		}
-	}
   
 	//Modificar Profesor
 	public void modificarProfesor(String nombre, String ci,
@@ -600,12 +588,12 @@ public class FTC {
 		}
 		// CREAR ASIGNATURA
 
-		public void crearAsignatura(String nombre, AnnoAcademico año,
+		public void crearAsignatura(String nombre, AnnoAcademico anno,
 		        Semestre semestre, int horasClase, String id) {
 
 		    if (existeIdAsignatura(id) == false) {
 
-		        Asignatura nueva = new Asignatura(nombre, año, semestre, horasClase, id);
+		        Asignatura nueva = new Asignatura(nombre, anno, semestre, horasClase, id);
 
 		        asignaturas.add(nueva);
 		    }
@@ -647,7 +635,7 @@ public class FTC {
 
 		// MODIFICAR ASIGNATURA
 
-		public void modificarAsignatura(String nombre, AnnoAcademico año,
+		public void modificarAsignatura(String nombre, AnnoAcademico anno,
 		        Semestre semestre, int horasClase, String id) {
 
 		    Asignatura asignatura = buscarAsignatura(id);
@@ -655,7 +643,7 @@ public class FTC {
 		    if (asignatura != null) {
 
 		        asignatura.setNombre(nombre);
-		        asignatura.setAnno(año);
+		        asignatura.setAnno(anno);
 		        asignatura.setSemestre(semestre);
 		        asignatura.setHorasClase(horasClase);
 		    }
