@@ -23,10 +23,7 @@ public class Reporte3 extends JDialog {
 
 	private final JPanel contentPanel = new JPanel();
 	private JTable tablaEst;
-	/**
-	 * Create the dialog.
-	 
-	 */
+
 	public Reporte3(java.awt.Frame parent ,ControladoraReporte3 controlR3) {
 		setBounds(100, 100, 790, 648);
 		getContentPane().setLayout(new BorderLayout());

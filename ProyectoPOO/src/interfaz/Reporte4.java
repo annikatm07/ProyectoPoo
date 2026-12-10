@@ -50,7 +50,7 @@ public class Reporte4 extends JDialog {
         contentPanel.setLayout(null);
 
         JLabel lblBsquedaDePlanes = new JLabel(
-                "Búsqueda de Planes Docentes");
+                "BÃºsqueda de Planes Docentes");
         lblBsquedaDePlanes.setFont(new Font("Ravie", Font.PLAIN, 16));
         lblBsquedaDePlanes.setBounds(257, 30, 335, 20);
         contentPanel.add(lblBsquedaDePlanes);
@@ -86,7 +86,7 @@ public class Reporte4 extends JDialog {
                     if (valido == false) {
 
                         JOptionPane.showMessageDialog(Reporte4.this,
-                                "Un nombre no puede contener números");
+                                "Un nombre no puede contener nÃºmeros");
 
                     } else {
 
@@ -101,7 +101,7 @@ public class Reporte4 extends JDialog {
                         if (profesores.isEmpty()) {
 
                             JOptionPane.showMessageDialog(Reporte4.this,
-                                    "No existe ningún profesor con ese nombre");
+                                    "No existe ningÃºn profesor con ese nombre");
 
                         } else {
 
@@ -145,7 +145,7 @@ public class Reporte4 extends JDialog {
         btnBuscar.setBounds(550, 134, 115, 29);
         contentPanel.add(btnBuscar);
 
-        JButton btnAtrs = new JButton("Atrás");
+        JButton btnAtrs = new JButton("AtrÃ¡s");
         btnAtrs.setFont(new Font("Sylfaen", Font.PLAIN, 16));
         btnAtrs.setBounds(660, 516, 115, 29);
 

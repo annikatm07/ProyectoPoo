@@ -2,39 +2,28 @@ package interfaz;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.border.EmptyBorder;
+import javax.swing.JTable;
+import javax.swing.JTextField;
 import javax.swing.border.BevelBorder;
-
-import java.awt.SystemColor;
-
 import javax.swing.border.MatteBorder;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.JLabel;
-
-import java.awt.Font;
-
-import javax.swing.JTextField;
-import javax.swing.JTable;
-
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import java.util.ArrayList;
-
-
-
-
 
 import logica.UtilesDeValidaciones;
 import logica.entidades.Estudiante;
+import logica.entidades.FTC;
 import logica.entidades.Profesor;
 import controladora.ControladoraGestion;
 
@@ -51,7 +40,7 @@ public class GestionEstudiante extends JDialog {
 	private JButton btnEliminar;
 	private JButton btnLimpiar;
 	private JButton btnAgregar;
-	
+
 	public GestionEstudiante(ControladoraGestion controlG, UtilesDeValidaciones objetoUtil) {
 		setModal(true);
 		this.util = objetoUtil;
@@ -62,7 +51,7 @@ public class GestionEstudiante extends JDialog {
 		contentPanel.setBorder(new MatteBorder(2, 2, 2, 2, (Color) new Color(160, 160, 160)));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		contentPanel.setLayout(null);
-		
+
 		{
 			JLabel lblGestinDeEstudiantes = new JLabel("Gesti\u00F3n de Estudiantes\r\n");
 			lblGestinDeEstudiantes.setFont(new Font("Ravie", Font.PLAIN, 16));
@@ -94,22 +83,32 @@ public class GestionEstudiante extends JDialog {
 					if(valido == false){
 						JOptionPane.showMessageDialog(GestionEstudiante.this,"Un nombre no puede contener n\u00fameros");
 					}else{
-						Estudiante e = control.buscarEstudiante(nombre);
-						if (e == null) {
+						DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+						modelo.setRowCount(0);
+
+						ArrayList<Estudiante> lista = control.obtenerEstudiantes();
+						int encontrados = 0;
+						for (int i = 0; i < lista.size(); i++) {
+							Estudiante estudiante = lista.get(i);
+							if (estudiante.getNombre().equalsIgnoreCase(nombre)) {
+								Object[] fila = {
+										estudiante.getNombre(),
+										lista.get(i).getCi(),
+										estudiante.getId()
+								};
+								modelo.addRow(fila);
+								encontrados++;
+							}
+						}
+						if (encontrados == 0) {
 							JOptionPane.showMessageDialog(GestionEstudiante.this,"El estudiante no existe");
-						} else {
-							btnLimpiar.setEnabled(true);
-							DefaultTableModel modelo = (DefaultTableModel) table.getModel();
-							modelo.setRowCount(0);
-							modelo.addRow(new Object[] {
-							    e.getNombre()
-							});
 						}
 					}
 				}
 			}
+
 		});
-		
+
 		button.setFont(new Font("Sylfaen", Font.PLAIN, 17));
 		button.setBounds(379, 135, 115, 29);
 		contentPanel.add(button);
@@ -123,7 +122,7 @@ public class GestionEstudiante extends JDialog {
 		scrollPane.setViewportView(table);
 		contentPanel.add(scrollPane);
 		actualizarTabla();		
-		
+
 		btnAgregar = new JButton("+ Agregar");
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -143,11 +142,16 @@ public class GestionEstudiante extends JDialog {
 		btnModificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				int fila = table.getSelectedRow();
-				String nombre = table.getValueAt(fila, 0).toString();
-				Estudiante estudiante = control.buscarEstudiante(nombre);
-				Modificar_Estudiante ventana = new Modificar_Estudiante(estudiante);
-				ventana.setVisible(true);
-				actualizarTabla();
+				if (fila != -1) {
+					String id = table.getValueAt(fila, 2).toString();
+					Estudiante estudiante = FTC.getInstancia().buscarEstudiante(id);
+
+					if (estudiante != null) {
+						Modificar_Estudiante ventana = new Modificar_Estudiante(estudiante);
+						ventana.setVisible(true);
+						actualizarTabla();
+					}
+				}
 			}
 		});
 		btnModificar.setForeground(Color.WHITE);
@@ -161,8 +165,15 @@ public class GestionEstudiante extends JDialog {
 		btnMostrar = new JButton("Mostrar");
 		btnMostrar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				Mostrar_Estudiante ventana = new Mostrar_Estudiante();
-				ventana.setVisible(true);
+				int fila = table.getSelectedRow();
+				if (fila != -1) {
+					String id = table.getValueAt(fila, 2).toString();
+					Estudiante seleccionado = FTC.getInstancia().buscarEstudiante(id);
+					if (seleccionado != null) {
+						Mostrar_Estudiante ventana = new Mostrar_Estudiante(seleccionado);
+						ventana.setVisible(true);
+					}
+				}
 			}
 		});
 		btnMostrar.setForeground(Color.WHITE);
@@ -171,31 +182,31 @@ public class GestionEstudiante extends JDialog {
 		btnMostrar.setBackground(new Color(148, 0, 211));
 		btnMostrar.setBounds(434, 431, 115, 29);
 		contentPanel.add(btnMostrar);
-		btnModificar.setEnabled(false);
-		
+		btnMostrar.setEnabled(false);
+
 		btnEliminar = new JButton("Eliminar");
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-					int fila = table.getSelectedRow();
-					if (fila == -1) {
-					    JOptionPane.showMessageDialog(GestionEstudiante.this,
-					            "Debe seleccionar un estudiante");
-					} else {
+				int fila = table.getSelectedRow();
+				if (fila == -1) {
+					JOptionPane.showMessageDialog(GestionEstudiante.this,
+							"Debe seleccionar un estudiante");
+				} else {
 
-					    int opcion = JOptionPane.showConfirmDialog(
-					            GestionEstudiante.this,
-					            "¿Estás seguro de que deseas eliminar a este estudiante",
-					            "Confirmar eliminación",
-					            JOptionPane.YES_NO_OPTION,
-					            JOptionPane.QUESTION_MESSAGE
-					    );
-					    if (opcion == JOptionPane.YES_OPTION) {
-					        String id =  control.obtenerEstudiantes().get(fila).getId();
-					        control.eliminarEstudiante(id);
-					        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
-					        modelo.removeRow(fila);
-					    }
+					int opcion = JOptionPane.showConfirmDialog(
+							GestionEstudiante.this,
+							"¿Estás seguro de que deseas eliminar a este estudiante",
+							"Confirmar eliminación",
+							JOptionPane.YES_NO_OPTION,
+							JOptionPane.QUESTION_MESSAGE
+							);
+					if (opcion == JOptionPane.YES_OPTION) {
+						String id =  control.obtenerEstudiantes().get(2).getId();
+						control.eliminarEstudiante(id);
+						DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+						modelo.removeRow(fila);
 					}
+				}
 			}
 		});
 		btnEliminar.setForeground(Color.WHITE);
@@ -204,6 +215,7 @@ public class GestionEstudiante extends JDialog {
 		btnEliminar.setBackground(new Color(220, 20, 60));
 		btnEliminar.setBounds(617, 431, 115, 29);
 		contentPanel.add(btnEliminar);
+		btnEliminar.setEnabled(false);
 
 		JButton button_1 = new JButton("Atr\u00E1s");
 		button_1.addActionListener(new ActionListener() {
@@ -214,7 +226,7 @@ public class GestionEstudiante extends JDialog {
 		button_1.setFont(new Font("Sylfaen", Font.PLAIN, 16));
 		button_1.setBounds(674, 515, 115, 29);
 		contentPanel.add(button_1);
-		
+
 		btnLimpiar = new JButton("Limpiar");
 		btnLimpiar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -233,7 +245,7 @@ public class GestionEstudiante extends JDialog {
 		btnLimpiar.setEnabled(false);
 		btnLimpiar.setBounds(544, 137, 115, 29);
 		contentPanel.add(btnLimpiar);
-		
+
 		table.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
 
 			public void valueChanged(ListSelectionEvent e) {
@@ -251,26 +263,28 @@ public class GestionEstudiante extends JDialog {
 			}
 		});
 	}
-	
+
 	public void actualizarTabla(){
 		ArrayList <Estudiante> lista = control.obtenerEstudiantes();
-		String[] columnas = {"Nombres"};
+		String[] columnas = {"Nombres","Carnet de identidad","ID"};
 		DefaultTableModel modelo = new DefaultTableModel(columnas, 0){
 			@Override
-	        public boolean isCellEditable(int fila, int columna) {
-	            return false;
-	        }
-	    };
-		System.out.println(lista.size());
+			public boolean isCellEditable(int fila, int columna) {
+				return false;
+			}
+		};
 		for(int i=0;i<lista.size();i++){
 			Object[] fila = {
 					lista.get(i).getNombre(),
+					lista.get(i).getCi(),
+					lista.get(i).getId(),
 			};
 			modelo.addRow(fila);
 		}
 		table.setModel(modelo);
+
+		table.getColumnModel().getColumn(2).setMinWidth(0);
+		table.getColumnModel().getColumn(2).setMaxWidth(0);
+		table.getColumnModel().getColumn(2).setPreferredWidth(0);
 	}
 }
-		
-	
-

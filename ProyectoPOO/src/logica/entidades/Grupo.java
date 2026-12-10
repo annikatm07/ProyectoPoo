@@ -1,24 +1,29 @@
 package logica.entidades;
 
 import java.util.ArrayList;
+import java.util.UUID;
 
 import logica.enumerados.AnnoAcademico;
 
 public class Grupo {
+	private String id;
 	private String nombre;
-	private AnnoAcademico año;
+	private AnnoAcademico anno;
 	private boolean grupoDeArrastre;
 	private ArrayList<Estudiante> estudiantes;
 	
-	public Grupo(String nombre, AnnoAcademico año, boolean grupoArrastre, ArrayList<Estudiante>estudiantes){
+	public Grupo(String nombre, AnnoAcademico anno, boolean grupoArrastre, ArrayList<Estudiante> estudiantes){
+		this.id = UUID.randomUUID().toString();
 		this.setNombre(nombre);
-		this.setAño(año);
+		this.setAnno(anno);
 		this.setGrupoDeArrastre(isGrupoDeArrastre());
 		this.setGrupoDeArrastre(grupoArrastre);
 		this.setEstudiantes(estudiantes);
-		
 	}
 	
+	public String getId(){
+		return id;
+	}
 	public String getNombre() {
 		return nombre;
 	}
@@ -27,12 +32,12 @@ public class Grupo {
 		this.nombre = nombre;
 	}
 	
-	public AnnoAcademico getAño() {
-		return año;
+	public AnnoAcademico getAnno() {
+		return anno;
 	}
 
-	public void setAño(AnnoAcademico año) {
-		this.año = año;
+	public void setAnno(AnnoAcademico anno) {
+		this.anno = anno;
 	}
 
 	public boolean isGrupoDeArrastre(){
