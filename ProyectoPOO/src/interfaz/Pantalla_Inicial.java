@@ -25,7 +25,7 @@ import controladora.ControladoraReporte4;
 public class Pantalla_Inicial extends JFrame {
 
 	private JPanel contentPane;
-
+	
 	public Pantalla_Inicial() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 790, 600);
@@ -138,6 +138,12 @@ public class Pantalla_Inicial extends JFrame {
 		mnGestin.add(menuItem_4);
 		
 		JMenuItem menuItem_5 = new JMenuItem("Grupo");
+		menuItem_5.addActionListener(new ActionListener() {
+		public void actionPerformed(ActionEvent arg0) {
+			GestionGrupo ventana= new GestionGrupo(new ControladoraGestion(),new UtilesDeValidaciones());
+			ventana.setVisible(true);
+		}
+	});	
 		menuItem_5.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnGestin.add(menuItem_5);
 		
@@ -164,5 +170,15 @@ public class Pantalla_Inicial extends JFrame {
 		});
 		menuItem_8.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnGestin.add(menuItem_8);
+		
+		JMenuItem mntmEvaluacin = new JMenuItem("Evaluaci\u00F3n");
+		mntmEvaluacin.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				GestionEvaluacion1 ventana= new GestionEvaluacion1(new ControladoraGestion(),new UtilesDeValidaciones());
+				ventana.setVisible(true);	
+			}
+		});
+		mntmEvaluacin.setFont(new Font("Sylfaen", Font.PLAIN, 18));
+		mnGestin.add(mntmEvaluacin);
 	}
 }
