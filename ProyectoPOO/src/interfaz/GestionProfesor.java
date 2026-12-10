@@ -30,6 +30,7 @@ import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 
 import logica.UtilesDeValidaciones;
+import logica.entidades.Estudiante;
 import logica.entidades.FTC;
 import logica.entidades.Profesor;
 import controladora.ControladoraGestion;
@@ -40,7 +41,6 @@ public class GestionProfesor extends JDialog {
 	private final JPanel contentPanel = new JPanel();
 	private JTextField textField;
 	private JTable table;
-	private ControladoraReporte4 cR4;
 	private UtilesDeValidaciones util;
 	private ControladoraGestion control;
 	private JButton btnModificar;
@@ -48,8 +48,7 @@ public class GestionProfesor extends JDialog {
 	private JButton btnEliminar;
 	private JButton btnLimpiar;
 
-	public GestionProfesor(ControladoraGestion objetoControl, UtilesDeValidaciones objetoUtil, ControladoraReporte4 objetoCR4) {
-		this.cR4=objetoCR4;
+	public GestionProfesor(ControladoraGestion objetoControl, UtilesDeValidaciones objetoUtil) {
 		this.util=objetoUtil;
 		this.control =objetoControl;
 		setBounds(100, 100, 826, 616);
@@ -79,55 +78,55 @@ public class GestionProfesor extends JDialog {
 
 		JButton button = new JButton("Buscar");
 		button.addActionListener(new ActionListener() {
-		    public void actionPerformed(ActionEvent arg0) {
+			public void actionPerformed(ActionEvent arg0) {
 
-		        String nombre = textField.getText().trim();
-		        boolean valido = util.validarEspacio(nombre);
+				String nombre = textField.getText().trim();
+				boolean valido = util.validarEspacio(nombre);
 
-		        if (valido == false) {
-		            JOptionPane.showMessageDialog(GestionProfesor.this,
-		                    "Debe introducir el nombre de un profesor");
-		        } else {
-		            valido = util.validarLetras(nombre);
+				if (valido == false) {
+					JOptionPane.showMessageDialog(GestionProfesor.this,
+							"Debe introducir el nombre de un profesor");
+				} else {
+					valido = util.validarLetras(nombre);
 
-		            if (valido == false) {
-		                JOptionPane.showMessageDialog(GestionProfesor.this,
-		                        "Un nombre no puede contener números");
-		            } else {
+					if (valido == false) {
+						JOptionPane.showMessageDialog(GestionProfesor.this,
+								"Un nombre no puede contener números");
+					} else {
 
-		                DefaultTableModel modelo = (DefaultTableModel) table.getModel();
-		                modelo.setRowCount(0);
+						DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+						modelo.setRowCount(0);
 
-		                ArrayList<Profesor> lista = control.obtenerProfesores();
-		                int encontrados = 0;
+						ArrayList<Profesor> lista = control.obtenerProfesores();
+						int encontrados = 0;
 
-		                for (int i = 0; i < lista.size(); i++) {
+						for (int i = 0; i < lista.size(); i++) {
 
-		                    Profesor profesor = lista.get(i);
+							Profesor profesor = lista.get(i);
 
-		                    if (profesor.getNombre().equalsIgnoreCase(nombre)) {
+							if (profesor.getNombre().equalsIgnoreCase(nombre)) {
 
-		                        Object[] fila = {
-		                                profesor.getNombre(),
-		                                profesor.getId()
-		                        };
+								Object[] fila = {
+										profesor.getNombre(),
+										profesor.getId()
+								};
 
-		                        modelo.addRow(fila);
-		                        encontrados++;
-		                    }
-		                }
+								modelo.addRow(fila);
+								encontrados++;
+							}
+						}
 
-		                btnLimpiar.setEnabled(true);
+						btnLimpiar.setEnabled(true);
 
-		                if (encontrados == 0) {
-		                    JOptionPane.showMessageDialog(GestionProfesor.this,
-		                            "No existe ningún profesor con ese nombre");
-		                }
-		            }
-		        }
-		    }
+						if (encontrados == 0) {
+							JOptionPane.showMessageDialog(GestionProfesor.this,
+									"No existe ningún profesor con ese nombre");
+						}
+					}
+				}
+			}
 		});
-		
+
 		button.setFont(new Font("Sylfaen", Font.PLAIN, 17));
 		button.setBounds(379, 135, 115, 29);
 		contentPanel.add(button);
@@ -154,19 +153,21 @@ public class GestionProfesor extends JDialog {
 		System.out.println(lista.size());
 		for(int i=0;i<lista.size();i++){
 			Object[] fila = {
-				    lista.get(i).getNombre(),
-				    lista.get(i).getId()
-				};
+					lista.get(i).getNombre(),
+					lista.get(i).getId()
+			};
 
-				modelo.addRow(fila);
+			modelo.addRow(fila);
 		}
 		table.setModel(modelo);
 
 		JButton btnAgregar = new JButton("+ Agregar");
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				Agregar_Profesor ventana= new Agregar_Profesor();
+				Agregar_Profesor ventana = new Agregar_Profesor();
+				ventana.setModal(true);
 				ventana.setVisible(true);
+				actualizarTabla();
 			}
 		});
 		btnAgregar.setBorder(new BevelBorder(BevelBorder.LOWERED, new Color(255, 255, 255), Color.WHITE, new Color(192, 192, 192), Color.LIGHT_GRAY));
@@ -183,13 +184,15 @@ public class GestionProfesor extends JDialog {
 
 				if (fila != -1) {
 
-				    String id = table.getValueAt(fila, 1).toString();
-				    Profesor profesor = FTC.getInstancia().buscarProfesor(id);
+					String id = table.getValueAt(fila, 1).toString();
+					Profesor profesor = FTC.getInstancia().buscarProfesor(id);
 
-				    if (profesor != null) {
-				        Modificar_Profesor ventana = new Modificar_Profesor(profesor);
-				        ventana.setVisible(true);
-				    }
+					if (profesor != null) {
+						Modificar_Profesor ventana = new Modificar_Profesor(profesor);
+						ventana.setModal(true);
+						ventana.setVisible(true);
+						actualizarTabla();
+					}
 				}
 			}
 		});
@@ -207,13 +210,13 @@ public class GestionProfesor extends JDialog {
 				int fila = table.getSelectedRow();
 
 				if (fila != -1) {
-				    String id = table.getValueAt(fila, 1).toString();
-				    Profesor seleccionado = FTC.getInstancia().buscarProfesor(id);
+					String id = table.getValueAt(fila, 1).toString();
+					Profesor seleccionado = FTC.getInstancia().buscarProfesor(id);
 
-				    if (seleccionado != null) {
-				        Mostrar_Profesor ventana = new Mostrar_Profesor(seleccionado);
-				        ventana.setVisible(true);
-				    }
+					if (seleccionado != null) {
+						Mostrar_Profesor ventana = new Mostrar_Profesor(seleccionado);
+						ventana.setVisible(true);
+					}
 				}
 			}
 		});
@@ -224,32 +227,32 @@ public class GestionProfesor extends JDialog {
 		btnMostrar.setBounds(434, 431, 115, 29);
 		contentPanel.add(btnMostrar);
 		btnMostrar.setEnabled(false);
-		
+
 
 		btnEliminar = new JButton("Eliminar");
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				int fila = table.getSelectedRow();
 				if (fila == -1) {
-				    JOptionPane.showMessageDialog(GestionProfesor.this,
-				            "Debe seleccionar un profesor");
+					JOptionPane.showMessageDialog(GestionProfesor.this,
+							"Debe seleccionar un profesor");
 				} else {
 
-				    int opcion = JOptionPane.showConfirmDialog(
-				            GestionProfesor.this,
-				            "¿Estás seguro de que deseas eliminar a este profesor?",
-				            "Confirmar eliminación",
-				            JOptionPane.YES_NO_OPTION,
-				            JOptionPane.QUESTION_MESSAGE
-				    );
+					int opcion = JOptionPane.showConfirmDialog(
+							GestionProfesor.this,
+							"¿Estás seguro de que deseas eliminar a este profesor?",
+							"Confirmar eliminación",
+							JOptionPane.YES_NO_OPTION,
+							JOptionPane.QUESTION_MESSAGE
+							);
 
-				    if (opcion == JOptionPane.YES_OPTION) {
-				    	String id = table.getValueAt(fila, 1).toString();
-				    	control.eliminarProfesor(id);
+					if (opcion == JOptionPane.YES_OPTION) {
+						String id = table.getValueAt(fila, 1).toString();
+						control.eliminarProfesor(id);
 
-				        DefaultTableModel modelo = (DefaultTableModel) table.getModel();
-				        modelo.removeRow(fila);
-				    }
+						DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+						modelo.removeRow(fila);
+					}
 				}
 			}
 		});
@@ -285,9 +288,9 @@ public class GestionProfesor extends JDialog {
 
 				for (int i = 0; i < lista.size(); i++) {
 					Object[] fila = {
-						    lista.get(i).getNombre(),
-						    lista.get(i).getId()
-						};
+							lista.get(i).getNombre(),
+							lista.get(i).getId()
+					};
 					modelo.addRow(fila);
 				}
 
@@ -300,29 +303,59 @@ public class GestionProfesor extends JDialog {
 		btnLimpiar.setBounds(555, 135, 115, 29);
 		contentPanel.add(btnLimpiar);
 		btnLimpiar.setEnabled(false);
-	
-	table.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
-		
 
-		public void valueChanged(ListSelectionEvent e) {
+		table.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
 
-			if (!e.getValueIsAdjusting()) {
 
-				if (table.getSelectedRow() != -1) {
-					btnModificar.setEnabled(true);
-					btnMostrar.setEnabled(true);
-					btnEliminar.setEnabled(true);
-				}
-				else {
-					btnModificar.setEnabled(false);
-					btnMostrar.setEnabled(false);
-					btnEliminar.setEnabled(false);
+			public void valueChanged(ListSelectionEvent e) {
+
+				if (!e.getValueIsAdjusting()) {
+
+					if (table.getSelectedRow() != -1) {
+						btnModificar.setEnabled(true);
+						btnMostrar.setEnabled(true);
+						btnEliminar.setEnabled(true);
+					}
+					else {
+						btnModificar.setEnabled(false);
+						btnMostrar.setEnabled(false);
+						btnEliminar.setEnabled(false);
+					}
 				}
 			}
+		});
+
+	}
+	public void actualizarTabla() {
+
+		ArrayList<Profesor> lista = control.obtenerProfesores();
+
+		String[] columnas = {"Nombres", "ID"};
+
+		DefaultTableModel modelo = new DefaultTableModel(columnas, 0) {
+
+			@Override
+			public boolean isCellEditable(int fila, int columna) {
+				return false;
+			}
+		};
+
+		for (int i = 0; i < lista.size(); i++) {
+
+			Object[] fila = {
+					lista.get(i).getNombre(),
+					lista.get(i).getId()
+			};
+
+			modelo.addRow(fila);
 		}
-	});
-	
-}
+
+		table.setModel(modelo);
+
+		table.getColumnModel().getColumn(1).setMinWidth(0);
+		table.getColumnModel().getColumn(1).setMaxWidth(0);
+		table.getColumnModel().getColumn(1).setWidth(0);
+	}
 }
 
 

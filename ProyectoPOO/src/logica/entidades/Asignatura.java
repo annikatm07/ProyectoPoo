@@ -8,12 +8,14 @@ public class Asignatura {
 	private AnnoAcademico año;
 	private Semestre semestre;
 	private int horasClase;
+	private String id;
 	
-	public Asignatura(String nombre, AnnoAcademico año, Semestre semestre, int horasClase) {
+	public Asignatura(String nombre, AnnoAcademico año, Semestre semestre, int horasClase, String id) {
 		this.setNombre(nombre);
 		this.setAnno(año);
 		this.setSemestre(semestre);
 		this.setHorasClase(horasClase);
+		this.setId(id);
 	}
 	
 	public String getNombre() {
@@ -45,5 +47,13 @@ public class Asignatura {
 	}
 	public void setHorasClase(int horasClase) {
 		this.horasClase = horasClase;
+	}
+
+	public String getId() {
+		return id;
+	}
+
+	public void setId(String id) {
+		this.id = id;
 	}
 }

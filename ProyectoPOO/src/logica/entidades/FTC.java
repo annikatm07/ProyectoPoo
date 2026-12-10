@@ -11,6 +11,7 @@ public class FTC {
 	private ArrayList<NoDocente>noDocentes;
 	private ArrayList<PlanDocente>planesDocentes;
 	private ArrayList<PlanEstudio> planesEstudio;
+	private ArrayList<Asignatura> asignaturas;
 	static private FTC instancia = null;
 
 	private FTC(){
@@ -20,6 +21,8 @@ public class FTC {
 		estudiantes= new ArrayList<Estudiante>();
 		grupos= new ArrayList<Grupo>();
 		planesEstudio= new ArrayList<PlanEstudio>();
+		asignaturas = new ArrayList<Asignatura>();
+		
 	}
 
 	public static FTC getInstancia() {
@@ -99,6 +102,14 @@ public class FTC {
 	}
 	public void agregarPlanEstudio(PlanEstudio planEstudio){
 		planesEstudio.add(planEstudio);
+	}
+	
+	public ArrayList<Asignatura> getAsignaturas() {
+	    return asignaturas;
+	}
+
+	public void agregarAsignatura(Asignatura asignatura) {
+	    asignaturas.add(asignatura);
 	}
 
 	//Reporte4
@@ -314,15 +325,17 @@ public class FTC {
 
 	//Eliminar Profesor
 
+	public void eliminarProfesor(String id) {
 
+	    for (int i = 0; i < profesores.size(); i++) {
 
-	public void eliminarProfesor(String nombreProf){
-		for(int i=0; i<profesores.size(); i++){
-			if(profesores.get(i).getNombre()==nombreProf){
-				profesores.remove(i);
-			}
-		}
+	        if (profesores.get(i).getId().equals(id)) {
+	            profesores.remove(i);
+	            break;
+	        }
+	    }
 	}
+
 	//Modificar Profesor
 	public void modificarProfesor(String nombre, String ci,
 			String direccion, String centroLaboral, String organismoCentro,
@@ -347,24 +360,7 @@ public class FTC {
 		}
 	}
 
-	//Buscar CI Profesor
-	public Profesor buscarProfesor(String ci) {
-		Profesor pr=null;
-		for (int i=0; i<profesores.size(); i++) {
-			if (profesores.get(i).ci.equals(ci)) {
-				pr=profesores.get(i);
-			}
-		}
-	public void eliminarProfesor(String id) {
 
-	    for (int i = 0; i < profesores.size(); i++) {
-
-	        if (profesores.get(i).getId().equals(id)) {
-	            profesores.remove(i);
-	            break;
-	        }
-	    }
-	}
 	//Modificar Profesor
 	public void modificarProfesor(String nombre, String ci,
 	        String direccion, String centroLaboral, String organismoCentro,
@@ -417,9 +413,6 @@ Profesor pr=null;
 	}
 
 	
-	
-	
-	//crear no docentes
 	// CREAR NO DOCENTE
 
 	public void crearNoDocente(String nombre, String ci, String direccion,
@@ -502,6 +495,149 @@ Profesor pr=null;
 		    }
 
 		    return valido;
+		}
+		
+		// CREAR PLAN DE ESTUDIO
+
+		public void crearPlanEstudio(String id, String nombre) {
+
+		    if (existeIdPlanEstudio(id) == false) {
+
+		        PlanEstudio nuevo = new PlanEstudio(id, nombre);
+
+		        planesEstudio.add(nuevo);
+		    }
+		}
+
+		// BUSCAR PLAN DE ESTUDIO
+
+		public PlanEstudio buscarPlanEstudio(String id) {
+
+		    PlanEstudio plan = null;
+
+		    for (int i = 0; i < planesEstudio.size(); i++) {
+
+		        if (planesEstudio.get(i).getId().equals(id)) {
+		            plan = planesEstudio.get(i);
+		            break;
+		        }
+		    }
+
+		    return plan;
+		}
+
+		// COMPROBAR ID
+		public boolean existeIdPlanEstudio(String id) {
+
+		    boolean existe = false;
+
+		    for (int i = 0; i < planesEstudio.size(); i++) {
+
+		        if (planesEstudio.get(i).getId().equals(id)) {
+		            existe = true;
+		            break;
+		        }
+		    }
+
+		    return existe;
+		}
+
+		// MODIFICAR PLAN DE ESTUDIO
+
+		public void modificarPlanEstudio(String id, String nombre) {
+
+		    PlanEstudio plan = buscarPlanEstudio(id);
+
+		    if (plan != null) {
+		        plan.setNombre(nombre);
+		    }
+		}
+
+		// ELIMINAR PLAN DE ESTUDIO
+
+		public void eliminarPlanEstudio(String id) {
+
+		    for (int i = 0; i < planesEstudio.size(); i++) {
+
+		    	if (planesEstudio.get(i).getId().equals(id)) {
+		            break;
+		        }
+		    }
+		}
+		// CREAR ASIGNATURA
+
+		public void crearAsignatura(String nombre, AnnoAcademico año,
+		        Semestre semestre, int horasClase, String id) {
+
+		    if (existeIdAsignatura(id) == false) {
+
+		        Asignatura nueva = new Asignatura(nombre, año, semestre, horasClase, id);
+
+		        asignaturas.add(nueva);
+		    }
+		}
+
+		// BUSCAR ASIGNATURA
+
+		public Asignatura buscarAsignatura(String id) {
+
+		    Asignatura asignatura = null;
+
+		    for (int i = 0; i < asignaturas.size(); i++) {
+
+		        if (asignaturas.get(i).getId().equals(id)) {
+		            asignatura = asignaturas.get(i);
+		            break;
+		        }
+		    }
+
+		    return asignatura;
+		}
+
+		// COMPROBAR ID
+
+		public boolean existeIdAsignatura(String id) {
+
+		    boolean existe = false;
+
+		    for (int i = 0; i < asignaturas.size(); i++) {
+
+		        if (asignaturas.get(i).getId().equals(id)) {
+		            existe = true;
+		            break;
+		        }
+		    }
+
+		    return existe;
+		}
+
+		// MODIFICAR ASIGNATURA
+
+		public void modificarAsignatura(String nombre, AnnoAcademico año,
+		        Semestre semestre, int horasClase, String id) {
+
+		    Asignatura asignatura = buscarAsignatura(id);
+
+		    if (asignatura != null) {
+
+		        asignatura.setNombre(nombre);
+		        asignatura.setAnno(año);
+		        asignatura.setSemestre(semestre);
+		        asignatura.setHorasClase(horasClase);
+		    }
+		}
+
+		// ELIMINAR ASIGNATURA
+
+		public void eliminarAsignatura(String id) {
+
+		    for (int i = 0; i < asignaturas.size(); i++) {
+
+		        if (asignaturas.get(i).getId().equals(id)) {
+		            asignaturas.remove(i);
+		            break;
+		        }
+		    }
 		}
 }
 

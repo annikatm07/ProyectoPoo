@@ -30,6 +30,7 @@ import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 
 import logica.UtilesDeValidaciones;
+import logica.entidades.Estudiante;
 import logica.entidades.FTC;
 import logica.entidades.NoDocente;
 import logica.entidades.Profesor;
@@ -41,7 +42,6 @@ public class GestionNoDocente extends JDialog {
 	private final JPanel contentPanel = new JPanel();
 	private JTextField textField;
 	private JTable table;
-	private ControladoraReporte4 cR4;
 	private UtilesDeValidaciones util;
 	private ControladoraGestion control;
 	private JButton btnModificar;
@@ -49,8 +49,7 @@ public class GestionNoDocente extends JDialog {
 	private JButton btnEliminar;
 	private JButton btnLimpiar;
 
-	public GestionNoDocente(ControladoraGestion objetoControl, UtilesDeValidaciones objetoUtil, ControladoraReporte4 objetoCR4) {
-		this.cR4=objetoCR4;
+	public GestionNoDocente(ControladoraGestion objetoControl, UtilesDeValidaciones objetoUtil) {
 		this.util=objetoUtil;
 		this.control =objetoControl;
 		setBounds(100, 100, 826, 616);
@@ -167,7 +166,9 @@ public class GestionNoDocente extends JDialog {
 		btnAgregar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				Agregar_NoDocente ventana= new Agregar_NoDocente();
+				ventana.setModal(true);
 				ventana.setVisible(true);
+				actualizarTabla();
 			}
 		});
 		btnAgregar.setBorder(new BevelBorder(BevelBorder.LOWERED, new Color(255, 255, 255), Color.WHITE, new Color(192, 192, 192), Color.LIGHT_GRAY));
@@ -188,7 +189,9 @@ public class GestionNoDocente extends JDialog {
 
 				    if (noDocente != null) {
 				        Modificar_NoDocente ventana = new Modificar_NoDocente(noDocente);
-				        ventana.setVisible(true);
+				    	ventana.setModal(true);
+						ventana.setVisible(true);
+						actualizarTabla();
 				    }
 				}
 
@@ -324,6 +327,37 @@ public class GestionNoDocente extends JDialog {
 	});
 	
 }
+	public void actualizarTabla() {
+
+	    ArrayList<NoDocente> lista = control.obtenerNoDocente();
+
+	    String[] columnas = {"Nombres", "ID"};
+
+	    DefaultTableModel modelo = new DefaultTableModel(columnas, 0) {
+
+	        @Override
+	        public boolean isCellEditable(int fila, int columna) {
+	            return false;
+	        }
+	    };
+
+	    for (int i = 0; i < lista.size(); i++) {
+
+	        Object[] fila = {
+	                lista.get(i).getNombre(),
+	                lista.get(i).getId()
+	        };
+
+	        modelo.addRow(fila);
+	    }
+
+	    table.setModel(modelo);
+
+	    // Ocultar la columna ID
+	    table.getColumnModel().getColumn(1).setMinWidth(0);
+	    table.getColumnModel().getColumn(1).setMaxWidth(0);
+	    table.getColumnModel().getColumn(1).setWidth(0);
+	}
 }
 
 

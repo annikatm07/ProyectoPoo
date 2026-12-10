@@ -257,7 +257,10 @@ public class Agregar_Profesor extends JDialog {
 				{
 					JOptionPane.showMessageDialog(null,
 							"Debe completar todos los campos para poder guardar el profesor");
+				}else if (control.validarCarnet(ci) == false) {
 
+				    JOptionPane.showMessageDialog(null,
+				            "El carnet de identidad debe tener 11 dígitos, solo válidos del 0-9.");
 
 				}else if(control.validarLetras(nombre)==false){
 					JOptionPane.showMessageDialog(null,
@@ -291,10 +294,6 @@ public class Agregar_Profesor extends JDialog {
 
 							JOptionPane.showMessageDialog(null,
 									"Profesor agregado correctamente.");
-							
-							
-							
-
 							dispose();
 						}
 
