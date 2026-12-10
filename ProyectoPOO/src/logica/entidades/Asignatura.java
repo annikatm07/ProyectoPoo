@@ -5,14 +5,14 @@ import logica.enumerados.Semestre;
 
 public class Asignatura {
 	private String nombre;
-	private AnnoAcademico año;
+	private AnnoAcademico anno;
 	private Semestre semestre;
 	private int horasClase;
 	private String id;
 	
-	public Asignatura(String nombre, AnnoAcademico año, Semestre semestre, int horasClase, String id) {
+	public Asignatura(String nombre, AnnoAcademico anno, Semestre semestre, int horasClase, String id) {
 		this.setNombre(nombre);
-		this.setAnno(año);
+		this.setAnno(anno);
 		this.setSemestre(semestre);
 		this.setHorasClase(horasClase);
 		this.setId(id);
@@ -26,12 +26,12 @@ public class Asignatura {
 		this.nombre = nombre;
 	}
 	
-	public AnnoAcademico getAño() {
-		return año;
+	public AnnoAcademico getAnno() {
+		return anno;
 	}
 
-	public void setAnno(AnnoAcademico año) {
-		this.año = año;
+	public void setAnno(AnnoAcademico anno) {
+		this.anno = anno;
 	}
 
 	public Semestre getSemestre() {

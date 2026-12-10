@@ -108,7 +108,7 @@ public class GestionAsignatura extends JDialog {
 
                             Object[] fila = {
                                     asignatura.getNombre(),
-                                    asignatura.getAño(),
+                                    asignatura.getAnno(),
                                     asignatura.getSemestre(),
                                     asignatura.getHorasClase(),
                                     asignatura.getId()
@@ -380,7 +380,7 @@ public class GestionAsignatura extends JDialog {
 
             Object[] fila = {
                     lista.get(i).getNombre(),
-                    lista.get(i).getAño(),
+                    lista.get(i).getAnno(),
                     lista.get(i).getSemestre(),
                     lista.get(i).getHorasClase(),
                     lista.get(i).getId()

@@ -44,13 +44,13 @@ public class Modificar_PlanEstudio extends JDialog {
 		asignaturasDisponibles = new ArrayList<Asignatura>();
 		casillas = new ArrayList<JCheckBox>();
 
-		AnnoAcademico annoPlan = plan.getAsignaturas().get(0).getAño();
+		AnnoAcademico annoPlan = plan.getAsignaturas().get(0).getAnno();
 
 		ArrayList<Asignatura> todasLasAsignaturas = control.obtenerAsignaturas();
 
 		for (int i = 0; i < todasLasAsignaturas.size(); i++) {
 
-		    if (todasLasAsignaturas.get(i).getAño().equals(annoPlan)) {
+		    if (todasLasAsignaturas.get(i).getAnno().equals(annoPlan)) {
 
 		        asignaturasDisponibles.add(todasLasAsignaturas.get(i));
 		    }
@@ -220,7 +220,7 @@ public class Modificar_PlanEstudio extends JDialog {
 			JLabel nombre = new JLabel(asignatura.getNombre());
 			nombre.setBounds(35, 3, 330, 25);
 
-			JLabel anno = new JLabel(asignatura.getAño().toString());
+			JLabel anno = new JLabel(asignatura.getAnno().toString());
 			anno.setBounds(365, 3, 100, 25);
 
 			JLabel semestre = new JLabel(asignatura.getSemestre().toString());

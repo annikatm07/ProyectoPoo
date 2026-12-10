@@ -135,7 +135,7 @@ public class Mostrar_PlanEstudio extends JDialog {
 
             Object[] fila = {
                 plan.getAsignaturas().get(i).getNombre(),
-                plan.getAsignaturas().get(i).getAño(),
+                plan.getAsignaturas().get(i).getAnno(),
                 plan.getAsignaturas().get(i).getSemestre(),
                 plan.getAsignaturas().get(i).getHorasClase()
             };

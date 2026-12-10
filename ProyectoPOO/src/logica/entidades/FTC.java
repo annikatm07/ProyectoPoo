@@ -22,7 +22,7 @@ public class FTC {
 		grupos= new ArrayList<Grupo>();
 		planesEstudio= new ArrayList<PlanEstudio>();
 		asignaturas = new ArrayList<Asignatura>();
-		
+
 	}
 
 	public static FTC getInstancia() {
@@ -103,13 +103,13 @@ public class FTC {
 	public void agregarPlanEstudio(PlanEstudio planEstudio){
 		planesEstudio.add(planEstudio);
 	}
-	
+
 	public ArrayList<Asignatura> getAsignaturas() {
-	    return asignaturas;
+		return asignaturas;
 	}
 
 	public void agregarAsignatura(Asignatura asignatura) {
-	    asignaturas.add(asignatura);
+		asignaturas.add(asignatura);
 	}
 
 	//Reporte4
@@ -360,19 +360,55 @@ public class FTC {
 		}
 	}
 
-	
+
 
 	public void eliminarProfesor(String id) {
 
-	    for (int i = 0; i < profesores.size(); i++) {
+		for (int i = 0; i < profesores.size(); i++) {
 
-	        if (profesores.get(i).getId().equals(id)) {
-	            profesores.remove(i);
-	            break;
-	        }
-	    }
+			if (profesores.get(i).getId().equals(id)) {
+				profesores.remove(i);
+				break;
+			}
+		}
+	}
+	//PLAN DOCENTE
+	public void crearPlanDocente(Semestre semestre, Profesor profesor, Asignatura asignatura, Grupo grupo) {
+		PlanDocente nuevo = new PlanDocente(semestre,  profesor,  asignatura, grupo);
+		this.planesDocentes.add(nuevo);
 	}
 
+	public void modificarPlanDocente(String id, Semestre semestre, Profesor profesor, Asignatura asignatura, Grupo grupo){
+		PlanDocente planDocente = buscarPlanDocente(id);
+		if (planDocente != null) {
+			planDocente.setSemestre(semestre);
+			planDocente.setProfesor(profesor);
+			planDocente.setGrupo(grupo);
+			planDocente.setAsignatura(asignatura);
+		}
+	}
+
+	public PlanDocente buscarPlanDocente(String id) {
+		PlanDocente planDocente = null;
+		for (int i = 0; i < this.planesDocentes.size(); i++) {
+			PlanDocente pd = this.planesDocentes.get(i);
+			if (pd!= null && pd.getId() != null && pd.getId().equals(id)) {
+				planDocente = pd;
+				break;
+			}
+		}
+		return planDocente;
+	}
+
+
+	public void eliminarPlanDocente(String id) {
+		for(int i = 0; i < planesDocentes.size(); i++){
+			if(planesDocentes.get(i).getId().equals(id)){
+				planesDocentes.remove(i);
+			}
+		}
+	}
+	
 	//Modificar Profesor
 	public void modificarProfesor(String nombre, String ci,
 			String direccion, String centroLaboral, String organismoCentro,
@@ -397,18 +433,6 @@ public class FTC {
 		}
 	}
 
-	//Buscar CI Profesor
-	public void eliminarProfesor(String id) {
-
-		for (int i = 0; i < profesores.size(); i++) {
-
-			if (profesores.get(i).getId().equals(id)) {
-				profesores.remove(i);
-				break;
-			}
-		}
-	}
-  
 	//Modificar Profesor
 	public void modificarProfesor(String nombre, String ci,
 			String direccion, String centroLaboral, String organismoCentro,
@@ -445,7 +469,7 @@ public class FTC {
 
 		return pr;
 	}
-  
+
 	// CREAR NO DOCENTE
 
 	public void crearNoDocente(String nombre, String ci, String direccion,
@@ -530,149 +554,149 @@ public class FTC {
 	}
 
 
-		
-		// CREAR PLAN DE ESTUDIO
 
-		public void crearPlanEstudio(String id, String nombre) {
+	// CREAR PLAN DE ESTUDIO
 
-		    if (existeIdPlanEstudio(id) == false) {
+	public void crearPlanEstudio(String id, String nombre) {
 
-		        PlanEstudio nuevo = new PlanEstudio(id, nombre);
+		if (existeIdPlanEstudio(id) == false) {
 
-		        planesEstudio.add(nuevo);
-		    }
+			PlanEstudio nuevo = new PlanEstudio(id, nombre);
+
+			planesEstudio.add(nuevo);
+		}
+	}
+
+	// BUSCAR PLAN DE ESTUDIO
+
+	public PlanEstudio buscarPlanEstudio(String id) {
+
+		PlanEstudio plan = null;
+
+		for (int i = 0; i < planesEstudio.size(); i++) {
+
+			if (planesEstudio.get(i).getId().equals(id)) {
+				plan = planesEstudio.get(i);
+				break;
+			}
 		}
 
-		// BUSCAR PLAN DE ESTUDIO
+		return plan;
+	}
 
-		public PlanEstudio buscarPlanEstudio(String id) {
+	// COMPROBAR ID
+	public boolean existeIdPlanEstudio(String id) {
 
-		    PlanEstudio plan = null;
+		boolean existe = false;
 
-		    for (int i = 0; i < planesEstudio.size(); i++) {
+		for (int i = 0; i < planesEstudio.size(); i++) {
 
-		        if (planesEstudio.get(i).getId().equals(id)) {
-		            plan = planesEstudio.get(i);
-		            break;
-		        }
-		    }
-
-		    return plan;
+			if (planesEstudio.get(i).getId().equals(id)) {
+				existe = true;
+				break;
+			}
 		}
 
-		// COMPROBAR ID
-		public boolean existeIdPlanEstudio(String id) {
+		return existe;
+	}
 
-		    boolean existe = false;
+	// MODIFICAR PLAN DE ESTUDIO
 
-		    for (int i = 0; i < planesEstudio.size(); i++) {
+	public void modificarPlanEstudio(String id, String nombre) {
 
-		        if (planesEstudio.get(i).getId().equals(id)) {
-		            existe = true;
-		            break;
-		        }
-		    }
+		PlanEstudio plan = buscarPlanEstudio(id);
 
-		    return existe;
+		if (plan != null) {
+			plan.setNombre(nombre);
+		}
+	}
+
+	// ELIMINAR PLAN DE ESTUDIO
+
+	public void eliminarPlanEstudio(String id) {
+
+		for (int i = 0; i < planesEstudio.size(); i++) {
+
+			if (planesEstudio.get(i).getId().equals(id)) {
+				break;
+			}
+		}
+	}
+	// CREAR ASIGNATURA
+
+	public void crearAsignatura(String nombre, AnnoAcademico anno,
+			Semestre semestre, int horasClase, String id) {
+
+		if (existeIdAsignatura(id) == false) {
+
+			Asignatura nueva = new Asignatura(nombre, anno, semestre, horasClase, id);
+
+			asignaturas.add(nueva);
+		}
+	}
+
+	// BUSCAR ASIGNATURA
+
+	public Asignatura buscarAsignatura(String id) {
+
+		Asignatura asignatura = null;
+
+		for (int i = 0; i < asignaturas.size(); i++) {
+
+			if (asignaturas.get(i).getId().equals(id)) {
+				asignatura = asignaturas.get(i);
+				break;
+			}
 		}
 
-		// MODIFICAR PLAN DE ESTUDIO
+		return asignatura;
+	}
 
-		public void modificarPlanEstudio(String id, String nombre) {
+	// COMPROBAR ID
 
-		    PlanEstudio plan = buscarPlanEstudio(id);
+	public boolean existeIdAsignatura(String id) {
 
-		    if (plan != null) {
-		        plan.setNombre(nombre);
-		    }
+		boolean existe = false;
+
+		for (int i = 0; i < asignaturas.size(); i++) {
+
+			if (asignaturas.get(i).getId().equals(id)) {
+				existe = true;
+				break;
+			}
 		}
 
-		// ELIMINAR PLAN DE ESTUDIO
+		return existe;
+	}
 
-		public void eliminarPlanEstudio(String id) {
+	// MODIFICAR ASIGNATURA
 
-		    for (int i = 0; i < planesEstudio.size(); i++) {
+	public void modificarAsignatura(String nombre, AnnoAcademico anno,
+			Semestre semestre, int horasClase, String id) {
 
-		    	if (planesEstudio.get(i).getId().equals(id)) {
-		            break;
-		        }
-		    }
+		Asignatura asignatura = buscarAsignatura(id);
+
+		if (asignatura != null) {
+
+			asignatura.setNombre(nombre);
+			asignatura.setAnno(anno);
+			asignatura.setSemestre(semestre);
+			asignatura.setHorasClase(horasClase);
 		}
-		// CREAR ASIGNATURA
+	}
 
-		public void crearAsignatura(String nombre, AnnoAcademico año,
-		        Semestre semestre, int horasClase, String id) {
+	// ELIMINAR ASIGNATURA
 
-		    if (existeIdAsignatura(id) == false) {
+	public void eliminarAsignatura(String id) {
 
-		        Asignatura nueva = new Asignatura(nombre, año, semestre, horasClase, id);
+		for (int i = 0; i < asignaturas.size(); i++) {
 
-		        asignaturas.add(nueva);
-		    }
+			if (asignaturas.get(i).getId().equals(id)) {
+				asignaturas.remove(i);
+				break;
+			}
 		}
-
-		// BUSCAR ASIGNATURA
-
-		public Asignatura buscarAsignatura(String id) {
-
-		    Asignatura asignatura = null;
-
-		    for (int i = 0; i < asignaturas.size(); i++) {
-
-		        if (asignaturas.get(i).getId().equals(id)) {
-		            asignatura = asignaturas.get(i);
-		            break;
-		        }
-		    }
-
-		    return asignatura;
-		}
-
-		// COMPROBAR ID
-
-		public boolean existeIdAsignatura(String id) {
-
-		    boolean existe = false;
-
-		    for (int i = 0; i < asignaturas.size(); i++) {
-
-		        if (asignaturas.get(i).getId().equals(id)) {
-		            existe = true;
-		            break;
-		        }
-		    }
-
-		    return existe;
-		}
-
-		// MODIFICAR ASIGNATURA
-
-		public void modificarAsignatura(String nombre, AnnoAcademico año,
-		        Semestre semestre, int horasClase, String id) {
-
-		    Asignatura asignatura = buscarAsignatura(id);
-
-		    if (asignatura != null) {
-
-		        asignatura.setNombre(nombre);
-		        asignatura.setAnno(año);
-		        asignatura.setSemestre(semestre);
-		        asignatura.setHorasClase(horasClase);
-		    }
-		}
-
-		// ELIMINAR ASIGNATURA
-
-		public void eliminarAsignatura(String id) {
-
-		    for (int i = 0; i < asignaturas.size(); i++) {
-
-		        if (asignaturas.get(i).getId().equals(id)) {
-		            asignaturas.remove(i);
-		            break;
-		        }
-		    }
-		}
+	}
 }
 
 

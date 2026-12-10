@@ -40,4 +40,9 @@ public boolean validarCarnet(String ci){
 	}
 	return valido;
 }
+
+public boolean validarNumeros(String texto) {
+	// TODO Auto-generated method stub
+	return false;
+}
 }

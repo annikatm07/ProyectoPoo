@@ -111,7 +111,7 @@ public class Modificar_Grupo extends JDialog {
 					JOptionPane.showMessageDialog(null,"Debe completar todos los campos para poder guardar el grupo.");	
 				}else{
 					boolean huboCambios = false;
-					if (!nombre.equals(grupo.getNombre()) || annoAcademico != grupo.getAnno()) {
+					if (!nombre.equals(grupo.getNombre()) || annoAcademico != grupo.getAnno() ) {
 						huboCambios = true;	
 					}
 					if (!huboCambios) {

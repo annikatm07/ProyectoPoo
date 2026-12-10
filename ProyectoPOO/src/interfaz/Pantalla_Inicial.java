@@ -148,6 +148,12 @@ public class Pantalla_Inicial extends JFrame {
 		mnGestin.add(menuItem_5);
 		
 		JMenuItem menuItem_6 = new JMenuItem("PlanDocente");
+		menuItem_6.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				GestionPlanificacionDocente ventana= new GestionPlanificacionDocente(new ControladoraGestion(),new UtilesDeValidaciones());
+				ventana.setVisible(true);
+			}
+		});
 		menuItem_6.setFont(new Font("Sylfaen", Font.PLAIN, 18));
 		mnGestin.add(menuItem_6);
 		

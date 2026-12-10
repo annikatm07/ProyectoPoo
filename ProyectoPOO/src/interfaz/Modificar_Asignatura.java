@@ -198,7 +198,7 @@ public class Modificar_Asignatura extends JDialog {
                     boolean huboCambios = false;
 
                     if (!nombre.equals(asignatura.getNombre())
-                            || año != asignatura.getAño()
+                            || año != asignatura.getAnno()
                             || semestre != asignatura.getSemestre()
                             || horas != asignatura.getHorasClase()) {
 
@@ -251,22 +251,22 @@ public class Modificar_Asignatura extends JDialog {
         textNombre.setText(asignatura.getNombre());
         textHoras.setText(String.valueOf(asignatura.getHorasClase()));
 
-        if (asignatura.getAño() == AnnoAcademico.PRIMERO) {
+        if (asignatura.getAnno() == AnnoAcademico.PRIMERO) {
             comboAnno.setSelectedItem("Primero");
         }
-        else if (asignatura.getAño() == AnnoAcademico.SEGUNDO) {
+        else if (asignatura.getAnno() == AnnoAcademico.SEGUNDO) {
             comboAnno.setSelectedItem("Segundo");
         }
-        else if (asignatura.getAño() == AnnoAcademico.TERCERO) {
+        else if (asignatura.getAnno() == AnnoAcademico.TERCERO) {
             comboAnno.setSelectedItem("Tercero");
         }
-        else if (asignatura.getAño() == AnnoAcademico.CUARTO) {
+        else if (asignatura.getAnno() == AnnoAcademico.CUARTO) {
             comboAnno.setSelectedItem("Cuarto");
         }
-        else if (asignatura.getAño() == AnnoAcademico.QUINTO) {
+        else if (asignatura.getAnno() == AnnoAcademico.QUINTO) {
             comboAnno.setSelectedItem("Quinto");
         }
-        else if (asignatura.getAño() == AnnoAcademico.SEXTO) {
+        else if (asignatura.getAnno() == AnnoAcademico.SEXTO) {
             comboAnno.setSelectedItem("Sexto");
         }
 
