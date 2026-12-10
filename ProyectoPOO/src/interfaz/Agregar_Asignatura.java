@@ -116,20 +116,20 @@ public class Agregar_Asignatura extends JDialog {
         btnGuardar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
             	String añoTexto = (String) comboAnno.getSelectedItem();
-    			AnnoAcademico año = null;
+    			AnnoAcademico anno = null;
 
     			if (añoTexto.equals("Primero")) {
-    				año = AnnoAcademico.PRIMERO;
+    				anno = AnnoAcademico.PRIMERO;
     			} else if (añoTexto.equals("Segundo")) {
-    				año = AnnoAcademico.SEGUNDO;
+    				anno = AnnoAcademico.SEGUNDO;
     			} else if (añoTexto.equals("Tercero")) {
-    				año = AnnoAcademico.TERCERO;
+    				anno = AnnoAcademico.TERCERO;
     			} else if (añoTexto.equals("Cuarto")) {
-    				año = AnnoAcademico.CUARTO;
+    				anno = AnnoAcademico.CUARTO;
     			} else if (añoTexto.equals("Quinto")) {
-    				año = AnnoAcademico.QUINTO;
+    				anno = AnnoAcademico.QUINTO;
     			} else if (añoTexto.equals("Sexto")) {
-    				año = AnnoAcademico.SEXTO;
+    				anno = AnnoAcademico.SEXTO;
     			}
 
     			String semestreTexto = (String) comboSemestre.getSelectedItem();
@@ -178,7 +178,7 @@ public class Agregar_Asignatura extends JDialog {
 
     					} else {
 
-    						control.crearAsignatura(nombre, año, semestre, horas, id);
+    						control.crearAsignatura(nombre, anno, semestre, horas, id);
 
     						JOptionPane.showMessageDialog(Agregar_Asignatura.this,
     								"Asignatura agregada correctamente");

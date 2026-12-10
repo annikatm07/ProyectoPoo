@@ -155,10 +155,6 @@ public class ControladoraGestion {
 		return valido;
 	}
 
-	public boolean comprobarNombreModificar(String nombre, String ci) {
-		return FTC.getInstancia().comprobarNombreModificar(nombre, ci);
-	}
-
 	//ELIMINAR Profesor
 
 	public void eliminarProfesor(String str){
@@ -248,7 +244,7 @@ public class ControladoraGestion {
 
 		boolean valido = true;
 
-		if (UtilesDeValidaciones.getInstancia().validarCi(ci) == false) {
+		if (UtilesDeValidaciones.getInstancia().validarCarnet(ci) == false) {
 			valido = false;
 		}
 
@@ -309,10 +305,10 @@ public class ControladoraGestion {
 	}
 	// CREAR ASIGNATURA
 
-	public void crearAsignatura(String nombre, AnnoAcademico año,
+	public void crearAsignatura(String nombre, AnnoAcademico anno,
 	        Semestre semestre, int horasClase, String id) {
 
-	    FTC.getInstancia().crearAsignatura(nombre, año, semestre, horasClase, id);
+	    FTC.getInstancia().crearAsignatura(nombre, anno, semestre, horasClase, id);
 	}
 
 	// BUSCAR ASIGNATURA
@@ -341,10 +337,10 @@ public class ControladoraGestion {
 
 	// MODIFICAR ASIGNATURA
 
-	public void modificarAsignatura(String nombre, AnnoAcademico año,
+	public void modificarAsignatura(String nombre, AnnoAcademico anno,
 	        Semestre semestre, int horasClase, String id) {
 
-	    FTC.getInstancia().modificarAsignatura(nombre, año, semestre, horasClase, id);
+	    FTC.getInstancia().modificarAsignatura(nombre, anno, semestre, horasClase, id);
 	}
 
 	// ELIMINAR ASIGNATURA
