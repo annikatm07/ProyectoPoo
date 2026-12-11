@@ -432,7 +432,7 @@ public class FTC {
 
 		}
 	}
-
+  
 	//Modificar Profesor
 	public void modificarProfesor(String nombre, String ci,
 			String direccion, String centroLaboral, String organismoCentro,
@@ -624,12 +624,12 @@ public class FTC {
 	}
 	// CREAR ASIGNATURA
 
-	public void crearAsignatura(String nombre, AnnoAcademico anno,
-			Semestre semestre, int horasClase, String id) {
+		public void crearAsignatura(String nombre, AnnoAcademico anno,
+		        Semestre semestre, int horasClase, String id) {
 
 		if (existeIdAsignatura(id) == false) {
 
-			Asignatura nueva = new Asignatura(nombre, anno, semestre, horasClase, id);
+		        Asignatura nueva = new Asignatura(nombre, anno, semestre, horasClase, id);
 
 			asignaturas.add(nueva);
 		}
@@ -671,17 +671,18 @@ public class FTC {
 
 	// MODIFICAR ASIGNATURA
 
-	public void modificarAsignatura(String nombre, AnnoAcademico anno,
-			Semestre semestre, int horasClase, String id) {
+		public void modificarAsignatura(String nombre, AnnoAcademico anno,
+		        Semestre semestre, int horasClase, String id) {
 
 		Asignatura asignatura = buscarAsignatura(id);
 
 		if (asignatura != null) {
 
-			asignatura.setNombre(nombre);
-			asignatura.setAnno(anno);
-			asignatura.setSemestre(semestre);
-			asignatura.setHorasClase(horasClase);
+		        asignatura.setNombre(nombre);
+		        asignatura.setAnno(anno);
+		        asignatura.setSemestre(semestre);
+		        asignatura.setHorasClase(horasClase);
+		    }
 		}
 	}
 

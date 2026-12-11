@@ -40,9 +40,22 @@ public boolean validarCarnet(String ci){
 	}
 	return valido;
 }
+// VALIDAR QUE SEA UN NÚMERO ENTERO
 
 public boolean validarNumeros(String texto) {
-	// TODO Auto-generated method stub
-	return false;
+
+    boolean valido = true;
+
+    if (texto == null || texto.isEmpty()) {
+        valido = false;
+    } else {
+        for (int i = 0; i < texto.length(); i++) {
+            if (Character.isDigit(texto.charAt(i)) == false) {
+                valido = false;
+            }
+        }
+    }
+
+    return valido;
 }
 }

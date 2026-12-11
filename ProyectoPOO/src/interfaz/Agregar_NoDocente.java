@@ -182,7 +182,6 @@ public class Agregar_NoDocente extends JDialog {
 					JOptionPane.showMessageDialog(null,
 							"El nombre solo debe contener letras.");
 				}else if(control.validarIdNoDocente(id)==false){
-				}else if(control.validarIdNoDocente(id)==false){
 
 					JOptionPane.showMessageDialog(null,
 							"Ya existe un miembro del personal con ese ID.");
