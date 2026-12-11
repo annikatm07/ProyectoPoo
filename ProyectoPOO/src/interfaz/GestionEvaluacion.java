@@ -120,8 +120,7 @@ public class GestionEvaluacion extends JDialog {
 
         table = new JTable();
         scrollPane.setViewportView(table);
-
-        // ✅ actualizarTabla al final, cuando table ya existe
+        
         actualizarTabla();
 
         btnAgregar = new JButton("+ Agregar");
@@ -198,7 +197,7 @@ public class GestionEvaluacion extends JDialog {
                             JOptionPane.YES_NO_OPTION,
                             JOptionPane.QUESTION_MESSAGE);
                     if (opcion == JOptionPane.YES_OPTION) {
-                        // ✅ Ahora toma el id de la fila seleccionada, no el índice 2 fijo
+                       
                         String id = table.getValueAt(fila, 3).toString();
                         control.eliminarEvaluacion(estudiante, id);
                         actualizarTabla();
@@ -227,7 +226,6 @@ public class GestionEvaluacion extends JDialog {
         btnLimpiar = new JButton("Limpiar");
         btnLimpiar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                // ✅ Simplificado: solo refresca la tabla y limpia el campo
                 textField.setText("");
                 actualizarTabla();
                 btnLimpiar.setEnabled(false);
@@ -256,7 +254,6 @@ public class GestionEvaluacion extends JDialog {
     }
 
     public void actualizarTabla() {
-        // ✅ Guardas defensivas
         if (table == null) {
             System.err.println("ERROR: table es null en actualizarTabla()");
             return;

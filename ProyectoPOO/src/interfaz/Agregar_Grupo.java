@@ -215,6 +215,7 @@ public class Agregar_Grupo extends JDialog {
 	}
 	public void actualizarTablaGAcademico(){
 		ArrayList<Estudiante> lista = control.obtenerEstudiantesSinGrupoAcademico();
+		
 		cargarTabla(lista);
 	}
 	

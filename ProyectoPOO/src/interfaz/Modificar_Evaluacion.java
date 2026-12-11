@@ -143,6 +143,7 @@ public class Modificar_Evaluacion extends JDialog {
 						if (comboBox.getSelectedIndex() == 0 || comboBox_1.getSelectedIndex() == 0 || comboBox.getSelectedIndex() == 0 || (fila == -1)){
 							JOptionPane.showMessageDialog(null,"Debe completar todos los campos para poder guardar el grupo.");	
 						}else{
+							
 							String id = table.getValueAt(fila, 3).toString();
 							a = FTC.getInstancia().buscarAsignatura(id);
 
@@ -151,6 +152,7 @@ public class Modificar_Evaluacion extends JDialog {
 							dispose();
 						}
 						}
+				}
 					
 				});
 
@@ -235,7 +237,7 @@ public class Modificar_Evaluacion extends JDialog {
 			comboBox_2.setSelectedItem("Abonada");
 		}
 		else if (evaluacion.getEstadoAsignatura() == EstadoAsignatura.ARRASTRE){
-			comboBox_2.setSelectedItem("Arraste");
+			comboBox_2.setSelectedItem("Arrastre");
 		}
 		else if (evaluacion.getEstadoAsignatura() == EstadoAsignatura.NORMAL) {
 			comboBox_2.setSelectedItem("Normal");
@@ -250,8 +252,7 @@ public class Modificar_Evaluacion extends JDialog {
 		    }
 		}
 	}
-
-			
+	
 		public void actualizarTabla() {
 
 	        ArrayList<Asignatura> lista = control.obtenerAsignaturas();
