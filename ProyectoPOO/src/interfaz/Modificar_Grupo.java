@@ -111,15 +111,15 @@ public class Modificar_Grupo extends JDialog {
 					JOptionPane.showMessageDialog(null,"Debe completar todos los campos para poder guardar el grupo.");	
 				}else{
 					boolean huboCambios = false;
-					if (!nombre.equals(grupo.getNombre()) || annoAcademico != grupo.getAnno()) {
+					if (!nombre.equals(grupo.getNombre()) || annoAcademico != grupo.getAnno() || cambiaronMarcados(obtenerEstudiantesSeleccionados()) ) {
 						huboCambios = true;	
 					}
 					if (!huboCambios) {
 						JOptionPane.showMessageDialog(null, "No se realizó ningún cambio.");
 					}else{
 						estudiantes = obtenerEstudiantesSeleccionados();
-						control.crearGrupo(nombre,annoAcademico,grupoArrastre,estudiantes);
-						JOptionPane.showMessageDialog(null,"Grupo agregado correctamente.");
+						control.modificarGrupo(grupo.getId(),nombre,annoAcademico,grupoArrastre,estudiantes);
+						JOptionPane.showMessageDialog(null,"Grupo modificado correctamente.");
 						dispose();
 					}
 				}
@@ -206,6 +206,28 @@ public class Modificar_Grupo extends JDialog {
 		return haySeleccion;
 	}
 	
+	private boolean cambiaronMarcados(ArrayList<Estudiante> seleccionados) {
+	    ArrayList<Estudiante> originales = grupo.getEstudiantes();
+	    if (seleccionados.size() != originales.size()) {
+	        return true;
+	    }
+	    for (Estudiante original : originales) {
+	        boolean encontrado = false;
+	        for (Estudiante seleccionado : seleccionados) {
+	            if (original.getId() == seleccionado.getId()) {
+	                encontrado = true;
+	                break;
+	            }
+	        }
+
+	        if (!encontrado) {
+	            return true;
+	        }
+	    }
+
+	    return false;
+	}
+
 	public ArrayList<Estudiante> obtenerEstudiantesSeleccionados() {
 	    ArrayList<Estudiante> estudiantes = new ArrayList<>();
 	    DefaultTableModel modelo = (DefaultTableModel) table.getModel();

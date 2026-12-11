@@ -23,7 +23,9 @@ import javax.swing.table.DefaultTableModel;
 
 import logica.UtilesDeValidaciones;
 import logica.entidades.Estudiante;
+import logica.entidades.FTC;
 import logica.entidades.Grupo;
+import logica.entidades.Profesor;
 import controladora.ControladoraGestion;
 
 public class GestionGrupo extends JDialog {
@@ -123,8 +125,8 @@ public class GestionGrupo extends JDialog {
 		btnModificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				int fila = table.getSelectedRow();
-				String nombre = table.getValueAt(fila, 0).toString();
-				Grupo grupo = control.buscarGrupo(nombre);
+				String id = table.getValueAt(fila, 1).toString();
+				Grupo grupo = control.buscarGrupo(id);
 				Modificar_Grupo ventana = new Modificar_Grupo(grupo);
 				ventana.setVisible(true);
 				actualizarTabla();
@@ -138,12 +140,20 @@ public class GestionGrupo extends JDialog {
 		contentPanel.add(btnModificar);
 		btnModificar.setEnabled(false);
 
-		btnMostrar = new JButton("Mostrar");//IMPLEMENTAR Y PASAR POR PARAMETROS GRUPO
+		btnMostrar = new JButton("Mostrar");
 		btnMostrar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				Mostrar_Grupo ventana = new Mostrar_Grupo();
-				ventana.setVisible(true);
-			}
+
+					int fila = table.getSelectedRow();
+					if (fila != -1) {
+						String id = table.getValueAt(fila, 1).toString();
+						Grupo seleccionado = FTC.getInstancia().buscarGrupo(id);
+						if (seleccionado != null) {
+							Mostrar_Grupo ventana = new Mostrar_Grupo(seleccionado);
+							ventana.setVisible(true);
+						}
+					}
+				}
 		});
 		btnMostrar.setForeground(Color.WHITE);
 		btnMostrar.setFont(new Font("Sylfaen", Font.PLAIN, 16));

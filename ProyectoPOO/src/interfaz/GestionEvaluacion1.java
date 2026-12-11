@@ -122,7 +122,7 @@ public class GestionEvaluacion1 extends JDialog {
 		contentPanel.add(scrollPane);
 		actualizarTabla();
 
-		btnSeleccionar = new JButton("Acceder a las Evaluaciones");//ME lleva a otra ventana donde muestrro las evaluaciones del estudiante y el puede seleccionar una
+		btnSeleccionar = new JButton("Evaluaciones");
 		btnSeleccionar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				int fila = table.getSelectedRow();
@@ -142,7 +142,7 @@ public class GestionEvaluacion1 extends JDialog {
 		btnSeleccionar.setFont(new Font("Sylfaen", Font.PLAIN, 16));
 		btnSeleccionar.setBorder(new BevelBorder(BevelBorder.LOWERED, new Color(255, 255, 255), Color.WHITE, new Color(192, 192, 192), Color.LIGHT_GRAY));
 		btnSeleccionar.setBackground(new Color(0, 0, 205));
-		btnSeleccionar.setBounds(29, 433, 337, 29);
+		btnSeleccionar.setBounds(322, 384, 142, 34);
 		contentPanel.add(btnSeleccionar);
 		btnSeleccionar.setEnabled(false);
 

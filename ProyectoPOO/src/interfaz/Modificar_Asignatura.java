@@ -80,9 +80,9 @@ public class Modificar_Asignatura extends JDialog {
         textHoras.setColumns(10);
         contentPanel.add(textHoras);
 
-        // AÑO ACADÉMICO
+        // AÃ‘O ACADÃ‰MICO
 
-        JLabel lblAnno = new JLabel("Año académico:");
+        JLabel lblAnno = new JLabel("AÃ±o acadÃ©mico:");
         lblAnno.setBounds(483, 86, 180, 20);
         lblAnno.setFont(new Font("Sylfaen", Font.PLAIN, 18));
         contentPanel.add(lblAnno);
@@ -90,7 +90,7 @@ public class Modificar_Asignatura extends JDialog {
         comboAnno = new JComboBox();
         comboAnno.setFont(new Font("Sylfaen", Font.PLAIN, 17));
         comboAnno.setModel(new DefaultComboBoxModel(new String[] {
-                "Seleccione un año",
+                "Seleccione un aÃ±o",
                 "Primero",
                 "Segundo",
                 "Tercero",
@@ -128,27 +128,27 @@ public class Modificar_Asignatura extends JDialog {
 
 String nombre = textNombre.getText().trim();
 String horasTexto = textHoras.getText().trim();
-String añoTexto = (String) comboAnno.getSelectedItem();
+String aÃ±oTexto = (String) comboAnno.getSelectedItem();
 
-AnnoAcademico año = null;
+AnnoAcademico aÃ±o = null;
 
-if (añoTexto.equals("Primero")) {
-    año = AnnoAcademico.PRIMERO;
+if (aÃ±oTexto.equals("Primero")) {
+    aÃ±o = AnnoAcademico.PRIMERO;
 }
-else if (añoTexto.equals("Segundo")) {
-    año = AnnoAcademico.SEGUNDO;
+else if (aÃ±oTexto.equals("Segundo")) {
+    aÃ±o = AnnoAcademico.SEGUNDO;
 }
-else if (añoTexto.equals("Tercero")) {
-    año = AnnoAcademico.TERCERO;
+else if (aÃ±oTexto.equals("Tercero")) {
+    aÃ±o = AnnoAcademico.TERCERO;
 }
-else if (añoTexto.equals("Cuarto")) {
-    año = AnnoAcademico.CUARTO;
+else if (aÃ±oTexto.equals("Cuarto")) {
+    aÃ±o = AnnoAcademico.CUARTO;
 }
-else if (añoTexto.equals("Quinto")) {
-    año = AnnoAcademico.QUINTO;
+else if (aÃ±oTexto.equals("Quinto")) {
+    aÃ±o = AnnoAcademico.QUINTO;
 }
-else if (añoTexto.equals("Sexto")) {
-    año = AnnoAcademico.SEXTO;
+else if (aÃ±oTexto.equals("Sexto")) {
+    aÃ±o = AnnoAcademico.SEXTO;
 }
 
 String semestreTexto = (String) comboSemestre.getSelectedItem();
@@ -174,7 +174,7 @@ if (control.validarEspacio(nombre) == false ||
 else if (control.validarNumeros(horasTexto) == false) {
 
     JOptionPane.showMessageDialog(null,
-            "Las horas de clase deben ser un número entero.");
+            "Las horas de clase deben ser un nÃºmero entero.");
 
 }
 else {
@@ -194,22 +194,26 @@ else {
             boolean huboCambios = false;
 
             if (!nombre.equals(asignatura.getNombre())
-                    || año != asignatura.getAño()
+                    || aÃ±o != asignatura.getAÃ±o()
                     || semestre != asignatura.getSemestre()
                     || horas != asignatura.getHorasClase()) {
 
                 huboCambios = true;
             }
 
+                    if (!nombre.equals(asignatura.getNombre())
+                            || aÃ±o != asignatura.getAnno()
+                            || semestre != asignatura.getSemestre()
+                            || horas != asignatura.getHorasClase()) {
             if (huboCambios == false) {
 
                 JOptionPane.showMessageDialog(null,
-                        "No se realizó ningún cambio.");
+                        "No se realizÃ³ ningÃºn cambio.");
 
             }
             else {
 
-                control.modificarAsignatura(nombre, año, semestre,
+                control.modificarAsignatura(nombre, aÃ±o, semestre,
                         horas, asignatura.getId());
 
                 JOptionPane.showMessageDialog(null,
@@ -253,22 +257,22 @@ else {
         textNombre.setText(asignatura.getNombre());
         textHoras.setText(String.valueOf(asignatura.getHorasClase()));
 
-        if (asignatura.getAño() == AnnoAcademico.PRIMERO) {
+        if (asignatura.getAnno() == AnnoAcademico.PRIMERO) {
             comboAnno.setSelectedItem("Primero");
         }
-        else if (asignatura.getAño() == AnnoAcademico.SEGUNDO) {
+        else if (asignatura.getAnno() == AnnoAcademico.SEGUNDO) {
             comboAnno.setSelectedItem("Segundo");
         }
-        else if (asignatura.getAño() == AnnoAcademico.TERCERO) {
+        else if (asignatura.getAnno() == AnnoAcademico.TERCERO) {
             comboAnno.setSelectedItem("Tercero");
         }
-        else if (asignatura.getAño() == AnnoAcademico.CUARTO) {
+        else if (asignatura.getAnno() == AnnoAcademico.CUARTO) {
             comboAnno.setSelectedItem("Cuarto");
         }
-        else if (asignatura.getAño() == AnnoAcademico.QUINTO) {
+        else if (asignatura.getAnno() == AnnoAcademico.QUINTO) {
             comboAnno.setSelectedItem("Quinto");
         }
-        else if (asignatura.getAño() == AnnoAcademico.SEXTO) {
+        else if (asignatura.getAnno() == AnnoAcademico.SEXTO) {
             comboAnno.setSelectedItem("Sexto");
         }
 

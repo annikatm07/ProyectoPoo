@@ -248,7 +248,7 @@ public class Agregar_PlanEstudio extends JDialog {
 
 				Asignatura asignatura = todasLasAsignaturas.get(i);
 
-				if (asignatura.getAño().equals(annoSeleccionado)) {
+				if (asignatura.getAnno().equals(annoSeleccionado)) {
 
 					asignaturasDisponibles.add(asignatura);
 
@@ -270,7 +270,7 @@ public class Agregar_PlanEstudio extends JDialog {
 					fila.add(nombre);
 
 					JLabel anno = new JLabel(
-							asignatura.getAño().toString());
+							asignatura.getAnno().toString());
 					anno.setBounds(365, 3, 100, 25);
 					fila.add(anno);
 

@@ -19,15 +19,8 @@ public class ControladoraGestion {
 				cargoConsejo, categoriaCientifica,id);
 	}
 	//ESTUDIANTE
-	public Estudiante buscarEstudiante(String nombre){  
-		Estudiante estudiante = null;
-		for (int i=0; i< FTC.getInstancia().getEstudiantes().size();i++){
-			Estudiante e = FTC.getInstancia().getEstudiantes().get(i);
-			if(e.getNombre().equalsIgnoreCase(nombre)){
-				estudiante = e;
-				break;
-			}
-		}
+	public Estudiante buscarEstudiante(String id){  
+		Estudiante estudiante = FTC.getInstancia().buscarEstudiante(id);
 		return estudiante; 
 	}
 
@@ -53,15 +46,8 @@ public class ControladoraGestion {
 		FTC.getInstancia().eliminarEstudiante(id);
 	}
 	//GRUPO
-	public Grupo buscarGrupo(String nombre){  
-		Grupo grupo = null;
-		for (int i=0; i< FTC.getInstancia().getGrupos().size();i++){
-			Grupo g = FTC.getInstancia().getGrupos().get(i);
-			if(g.getNombre().equalsIgnoreCase(nombre)){
-				grupo = g;
-				break;
-			}
-		}
+	public Grupo buscarGrupo(String id){  
+		Grupo grupo = FTC.getInstancia().buscarGrupo(id);
 		return grupo; 
 	}
 	
@@ -123,6 +109,10 @@ public class ControladoraGestion {
 	}
 	
 	//EVALUACION
+	public Evaluacion buscarEvaluacion(Estudiante e,String id){  
+		Evaluacion evaluacion = FTC.getInstancia().buscarEstudiante(e.getId()).buscarEvaluacion(id);
+		return evaluacion; 
+	}
     
 	public void crearEvaluacion(Estudiante e,Nota nota1, Nota nota2, EstadoAsignatura estadoAsignatura, Asignatura asignatura){
         FTC.getInstancia().buscarEstudiante(e.getId()).crearEvaluacion(nota1, nota2, estadoAsignatura, asignatura);;
@@ -140,6 +130,30 @@ public class ControladoraGestion {
 	public void eliminarEvaluacion(Estudiante e,String id){
 		FTC.getInstancia().buscarEstudiante(e.getId()).eliminarEvaluacion(id);;
 	}	
+	
+	//PLAN DOCENTE
+	
+	public PlanDocente buscarPlanDocente(String id){  
+		PlanDocente planDocente = FTC.getInstancia().buscarPlanDocente(id);
+		return planDocente; 
+	}
+
+	public void crearPlanDocente(Semestre semestre, Profesor profesor, Asignatura asignatura, Grupo grupo){
+		FTC.getInstancia().crearPlanDocente(semestre, profesor, asignatura, grupo);
+	}
+
+	public ArrayList<PlanDocente> obtenerPlanesDocentes(){
+		ArrayList<PlanDocente> planesDocentes = FTC.getInstancia().getPlanesDocentes();
+		return planesDocentes;
+	}
+
+	public void modificarPlanDocente(String id,Semestre semestre, Profesor profesor, Asignatura asignatura, Grupo grupo){
+		FTC.getInstancia().modificarPlanDocente(id,semestre, profesor, asignatura, grupo);
+	}
+
+	public void eliminarPlanDocente(String id){
+		FTC.getInstancia().eliminarPlanDocente(id);
+	}
 	
 //VALIDAR
 	

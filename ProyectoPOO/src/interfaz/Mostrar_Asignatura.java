@@ -126,7 +126,7 @@ public class Mostrar_Asignatura extends JDialog {
 
         lblValorNombre.setText(asignatura.getNombre());
 
-        lblValorAnno.setText(asignatura.getAño().toString());
+        lblValorAnno.setText(asignatura.getAnno().toString());
 
         lblValorSemestre.setText(asignatura.getSemestre().toString());
 
